@@ -103,6 +103,10 @@ services:
     restart: unless-stopped
     command: ["node", "selfhost/core-server.mjs"]
     environment:
+      AI_PROVIDER: ${AI_PROVIDER:-groq}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       PUBLIC_ORIGIN: https://${APP_HOST:?}
       DX_CORE_TOKEN: ${DX_CORE_TOKEN:?}
       WEBHOOK_URL: ${WEBHOOK_URL:-}

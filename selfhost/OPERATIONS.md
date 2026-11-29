@@ -135,19 +135,12 @@ Rollback về trước v0.0.5 cần cả mã cũ và backup trước migration. 
 | --- | --- |
 | `WEBHOOK_URL`, `WEBHOOK_WORKSPACE`, `WEBHOOK_SECRET` | Compose đã truyền vào Core; HTTPS, secret ít nhất 32 ký tự, một workspace mỗi worker. [Hợp đồng webhook](../docs/PLATFORM.md#nhật-ký-và-webhook). |
 | `FILE_SCAN_URL`, `FILE_SCAN_TOKEN` | Compose đã truyền vào Core; dịch vụ do người triển khai cung cấp, nhận byte tệp và trả `{clean:true}`. |
-| `AI_API_KEY`, `AI_MODEL` | Runtime hỗ trợ Groq nhưng Compose mặc định chưa truyền; cần override environment của Core, không chỉ thêm `.env`. |
+| `AI_PROVIDER`, `AI_MODEL` | Core hỗ trợ `groq` (mặc định) và `openrouter`. |
+| `OPENROUTER_API_KEY`, `AI_API_KEY` | Khóa riêng cho OpenRouter và Groq tương ứng. Thiếu khóa của nhà cung cấp đã chọn thì trợ lý tra cứu cục bộ. |
 
-Ví dụ override AI, chỉ khi đơn vị chấp nhận gửi ngữ cảnh kho/SOP sang nhà cung cấp:
+Để dùng OpenRouter, đặt `AI_PROVIDER=openrouter` và `OPENROUTER_API_KEY` trong `selfhost/.env` (quyền 600), rồi triển khai lại Core. Để trống `AI_MODEL` để dùng `openrouter/auto` hoặc đặt mã model OpenRouter. Câu hỏi, thống kê kho, cảnh báo và trích đoạn SOP được gửi tới nhà cung cấp khi hỏi trợ lý.
 
-```yaml
-services:
-  core:
-    environment:
-      AI_API_KEY: ${AI_API_KEY:?}
-      AI_MODEL: ${AI_MODEL:-llama-3.3-70b-versatile}
-```
-
-Lưu thành file override riêng, thêm `-f` vào mọi lệnh Compose tương ứng và giữ khóa trong `.env` được bảo vệ. Không có AI thì trợ lý vẫn tra SOP cục bộ. Không có scanner thì tệp mới bị cách ly và không tải xuống; bật scanner không tự quét lại tệp cũ.
+Không có scanner thì tệp mới bị cách ly và không tải xuống; bật scanner không tự quét lại tệp cũ.
 
 ## 7. Chẩn đoán
 
