@@ -24,11 +24,11 @@ An open-source headless DX-OS for building digital applications and verifying bu
 
 ## Follow a lot through a recall
 
-[![Recall workbench showing 50 boxes delivered, 17 returned and 33 outstanding.](landing/assets/workbench-en.jpg)](https://dxtrace.hieuds.com/en/lab/)
+[![Eight readings five minutes apart. The final three reach 8.4, 9.6 and 10.8 °C, above the 8 °C limit.](landing/assets/sua-005-temperature.png)](https://dxtrace.hieuds.com/docs/en/demo/)
 
 **SUA-005 · Practice warehouse.** The last three readings exceed the lot limit. Of 50 boxes delivered, Long Biên has returned 17. That leaves 33 to recover and a separate reservation of 12 boxes to resolve.
 
-[Run the practice warehouse without signing in](https://dxtrace.hieuds.com/en/lab/) · [Explore the case](https://dxtrace.hieuds.com/en/#quy-trinh) · [Inspect fixture data](lib/demo.mjs) · [Inspect recall rules](lib/domain.mjs)
+[Explore the case](https://dxtrace.hieuds.com/docs/en/demo/) · [Inspect fixture data](lib/demo.mjs) · [Inspect recall rules](lib/domain.mjs)
 
 A store has already received part of a lot when an inspection fails. The warehouse needs to identify stock it can still hold, destinations that have received goods and the person authorised to approve a recall. To follow the case on `main`, use the same practice workspace and lot throughout.
 

@@ -8,4 +8,4 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 - Trang giới thiệu tiếng Việt và tiếng Anh dẫn vào hồ sơ thu hồi, hướng dẫn trải nghiệm và sáu nhóm chức năng của nền tảng.
 - Tổng quan kho hiển thị số phiếu theo ngày và ưu tiên xuất theo hạn dùng. Kho thực hành mở rộng lên 64 lô và 184 phiếu, có diễn tập cách ly, thu hồi từng phần và thu hồi đã đối soát.
-- Bàn điều hành công khai ở `/lab/` và `/en/lab/` dùng bộ mẫu cùng quy tắc kho để diễn tập cách ly, từ chối xuất, phân quyền duyệt và đối soát thu hồi trong trình duyệt. Tiến độ lưu trong tab. Kho có đăng nhập hỗ trợ tìm lô theo mã, mã vạch, vị trí và tên tiếng Việt không dấu.
+- Cổng kho có đăng nhập dùng giao diện bàn điều hành. Trang giới thiệu dẫn vào ứng dụng và tài liệu. Kho thực hành vẫn nằm trong không gian có đăng nhập.

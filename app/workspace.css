@@ -1,0 +1,92 @@
+/* SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+ * SPDX-License-Identifier: MIT
+ */
+
+/* Keep the paper trace report independent of the interactive workspace. */
+@media screen {
+  :root {
+    --bg: #eef3f6;
+    --ink: #152c43;
+    --line: #cad8e0;
+    --muted: #486174;
+    --workbench-navy: #123954;
+    --workbench-teal: #196e66;
+  }
+
+  .sidebar {
+    background: #fff;
+    color: var(--ink);
+    border-inline-end: 1px solid var(--line);
+    scrollbar-color: #adc3cb #fff;
+  }
+  .sidebar .brand, .profile, .profile b { color: var(--ink); }
+  .sidebar .nav-label { color: #426269; letter-spacing: .055em; }
+  .warehouse-nav-group a, .settings-link {
+    color: #2e4b5d;
+    border-radius: 8px;
+  }
+  .warehouse-nav-group a svg, .settings-link svg, .profile a { color: #496774; }
+  .warehouse-nav-group a:hover, .settings-link:hover { background: #f0f5f6; color: #163851; }
+  .warehouse-nav-group a[aria-current], .settings-link[aria-current] {
+    background: #dfefef;
+    box-shadow: inset 3px 0 var(--workbench-teal);
+    color: #134b48;
+  }
+  .warehouse-nav-group a[aria-current] svg, .settings-link[aria-current] svg { color: var(--workbench-teal); }
+  .warehouse-nav-group a i { color: #813d13; background: #ffedcd; border-radius: 5px; padding-inline: 6px; }
+  .sidebar-bottom, .sidebar .profile { border-color: var(--line); }
+  .profile > span { color: #174c41; background: #cdebe2; }
+  .sidebar .profile small { color: var(--muted); }
+  .area-switch { border-color: #c0d2d8; background: #e4edef; }
+  .area-switch a[aria-current] { color: #14564f; border-color: #b6ceca; }
+  .page-heading h1 { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.08; }
+
+  .stats {
+    background: var(--workbench-navy);
+    border-radius: 15px;
+    padding: 1px;
+    gap: 1px;
+    overflow: hidden;
+  }
+  .stats > .stat, .stats > .stat:nth-child(n) {
+    background: var(--workbench-navy);
+    border: 0;
+    border-radius: 0;
+    padding: clamp(14px, 2vw, 24px);
+    box-shadow: inset 1px 0 #46657a;
+  }
+  .stats > .stat:first-child { box-shadow: none; }
+  .stats > .stat strong { color: white; }
+  .stats > .stat label, .stats > .stat small { color: #d0e2ed; }
+  .stats > .stat label svg { color: #9de1d4; }
+
+  .dispatch-chart, .dispatch-next, .panel, .warehouse-dialog { border-radius: 15px; }
+  .dispatch-chart { background: white; border: 1px solid var(--line); color: var(--ink); }
+  .dispatch-chart header h2, .dispatch-total strong { color: var(--ink); }
+  .dispatch-chart header p, .dispatch-total span, .dispatch-plot b, .dispatch-plot time { color: var(--muted); }
+  .dispatch-chart header a { color: #195953; border-color: #afc9c6; }
+  .dispatch-chart header a:hover { background: #e0f0ec; }
+  .dispatch-plot .bar-track { background: #e5eff0; }
+  .dispatch-plot .bar-track i { background: #548c88; }
+  .dispatch-plot li:last-child .bar-track i { background: #12645c; }
+  .dispatch-next { border-inline-start: 4px solid var(--workbench-teal); }
+  .panel-head { background: #f8fafb; }
+  .panel-head:first-child { border-radius: 14px 14px 0 0; }
+  .table-scroll thead th { background: #edf4f4; }
+  .table-scroll tbody tr:hover { background: #f2f8f7; }
+
+  .lot-dossier { border-top: 0; }
+  .lot-dossier .lot-head {
+    background: var(--workbench-navy);
+    border-radius: 14px 14px 0 0;
+    padding: clamp(18px, 2.2vw, 30px);
+  }
+  .lot-head h2 { color: white; font-size: clamp(1.55rem, 2.8vw, 2.45rem); }
+  .lot-head .mono { color: #c7eef0; }
+  .lot-head .product-symbol { background: #d5efe9; color: #124e47; }
+  .training-paths a { border-top-color: var(--workbench-teal); }
+}
+@media screen and (max-width: 900px) {
+  .stats > .stat:nth-child(n) { box-shadow: none; }
+  .stats { background: #46657a; }
+}
