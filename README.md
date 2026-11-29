@@ -28,6 +28,41 @@ Nền tảng DX-OS mã nguồn mở để xây ứng dụng số và kiểm ch�
 
 DX-TRACE do **Đặng Nhật Minh** và **Nguyễn Ngọc Hiếu** cùng phát triển. Cả hai là sinh viên ngành Khoa học dữ liệu tại **Trường Đại học Khoa học và Công nghệ Hà Nội (USTH)**.
 
+## Theo dấu một lô hàng
+
+[![Bàn điều hành SUA-005 với 50 hộp đã giao, 17 hộp đã trả và 33 hộp còn phải thu.](landing/assets/workbench-vi.jpg)](https://dxtrace.hieuds.com/lab/)
+
+**SUA-005 · Kho thực hành.** Ba điểm cuối vượt ngưỡng của lô. Trong 50 hộp đã giao, Long Biên đã trả 17. Còn 33 hộp cần thu hồi và một phiếu 12 hộp chưa giao cần xử lý riêng.
+
+[Tự thử kho mẫu, không cần tài khoản](https://dxtrace.hieuds.com/lab/) · [Xem hồ sơ tương tác](https://dxtrace.hieuds.com/#quy-trinh) · [Đối chiếu dữ liệu mẫu](lib/demo.mjs) · [Kiểm tra quy tắc thu hồi](lib/domain.mjs)
+
+Một cửa hàng đã nhận một phần lô hàng thì kết quả kiểm định báo không đạt. Người trực kho cần biết **phần nào còn có thể chặn giao, phần nào đã tới cửa hàng và ai có quyền quyết định thu hồi**. Có thể lần theo cùng một mã lô qua các bước dưới đây trên nhánh `main`.
+
+| Bước | Người thực hiện và thao tác | Kết quả cần đối chiếu |
+| --- | --- | --- |
+| 1 · Nhận hàng | Nhân viên kho chọn **Kho thực hành**, mở **Lô hàng**, ghi lại mã lô, lượng nhập và hạn dùng | Tra cứu lại đúng lô. Nếu nhiều lô cùng một sản phẩm, dùng mã lô để phân biệt. |
+| 2 · Giao nhận | Tạo phiếu xuất cho điểm nhận, giữ hàng rồi xác nhận giao | Kiểm tra điểm đến, số lượng và trạng thái phiếu trước khi chuyển sang kiểm định. |
+| 3 · Kiểm định | Trong Quality Portal, chọn lô của kho hiện tại và gửi phiếu. Người thẩm định khác người lập ghi kết quả **Không đạt** | Phiếu lưu lý do. Quyết định cách ly là một thao tác riêng của quản lý. |
+| 4 · Khoanh vùng | Quản lý chọn **Cách ly & mở sự cố**, sau đó tra lại lô trong kho | Phiếu liên kết với sự cố. Lô bị chặn xuất mới và chặn xác nhận giao đối với phiếu đang giữ hàng. |
+| 5 · Đối soát | Người có quyền duyệt thu hồi, ghi lượng trả của từng điểm nhận rồi xem nhật ký | Đối chiếu lượng đã giao với lượng đã thu về. Giữ mốc kiểm chứng riêng khi xuất nhật ký. |
+
+[Hướng dẫn thao tác](docs/OPERATING-WORKFLOWS.md) · [Quyền trong Quality Portal](docs/QUALITY-PORTAL.md) · [Kiểm tra nhật ký độc lập](docs/AUDIT-EVIDENCE.md)
+
+### Tự kiểm tra từ mã nguồn
+
+Sau khi cài các gói phụ thuộc, chạy từng lệnh tại thư mục chứa `package.json`. Mỗi lệnh kiểm tra một ranh giới khác nhau của ứng dụng.
+
+| Câu hỏi | Lệnh kiểm tra |
+| --- | --- |
+| Bộ nhận dạng xử lý dữ liệu quét thế nào? | `node --test tests/scan.test.mjs` |
+| Phiếu không đạt có được cách ly đúng kho và đúng quyền? | `node --test tests/quality-portal.test.mjs` |
+| Hai nhánh quy trình và bộ hẹn giờ chạy thế nào? | `node --test tests/process-platform.test.mjs tests/process-timer.test.mjs` |
+| Có thể phát hiện thay đổi trong gói nhật ký đã xuất? | `node --test tests/audit-proof.test.mjs` |
+| Bằng chứng quyết định có phát hiện sửa tệp, thay khóa và viết lại chuỗi? | `node --test tests/business-evidence.test.mjs` |
+| Mẫu tương tác có phân biệt chữ ký manifest với dữ liệu bị sửa? | `node --test tests/evidence-demo.test.mjs` |
+
+Kiểm tra camera bằng tem in và điện thoại qua HTTPS. Kiểm tra đăng nhập bằng hai tài khoản trên bản triển khai có Keycloak. Hai phép thử này cần thiết bị hoặc phiên đăng nhập thật. [Quy trình nghiệm thu](docs/ACCEPTANCE-2026.md)
+
 ## Kiểm tra bản phát hành v0.2.0
 
 Bản v0.2.0 dùng APISIX làm cổng API mặc định. Dịch vụ Flowable tùy chọn xử lý quy trình thẩm định. Có thể chạy thử kho trên máy cá nhân bằng Node.js 24. Để kiểm tra đăng nhập một lần và phân quyền giữa hai người, dùng bản triển khai Docker Compose với Keycloak.
@@ -84,34 +119,6 @@ Theo [đề thi PMNM OLP 2026 do VFOSSA công bố, mục 1 và 4](https://vfoss
 
 [Thực hành H-P-D-I với một lô hàng](website/content/hdpi.md) · [Chi tiết bốn nguyên lý](docs/DXOS-GOVERNANCE.md). Đây là bản đồ năng lực và giới hạn, không phải chứng nhận đáp ứng toàn bộ đề thi.
 
-## Theo dấu một lô hàng
-
-Một cửa hàng đã nhận một phần lô hàng thì kết quả kiểm định báo không đạt. Người trực kho cần biết **phần nào còn có thể chặn giao, phần nào đã tới cửa hàng và ai có quyền quyết định thu hồi**. Có thể lần theo cùng một mã lô qua các bước dưới đây trên nhánh `main`.
-
-| Bước | Người thực hiện và thao tác | Kết quả cần đối chiếu |
-| --- | --- | --- |
-| 1 · Nhận hàng | Nhân viên kho chọn **Kho thực hành**, mở **Lô hàng**, ghi lại mã lô, lượng nhập và hạn dùng | Tra cứu lại đúng lô. Nếu nhiều lô cùng một sản phẩm, dùng mã lô để phân biệt. |
-| 2 · Giao nhận | Tạo phiếu xuất cho điểm nhận, giữ hàng rồi xác nhận giao | Kiểm tra điểm đến, số lượng và trạng thái phiếu trước khi chuyển sang kiểm định. |
-| 3 · Kiểm định | Trong Quality Portal, chọn lô của kho hiện tại và gửi phiếu. Người thẩm định khác người lập ghi kết quả **Không đạt** | Phiếu lưu lý do. Quyết định cách ly là một thao tác riêng của quản lý. |
-| 4 · Khoanh vùng | Quản lý chọn **Cách ly & mở sự cố**, sau đó tra lại lô trong kho | Phiếu liên kết với sự cố. Lô bị chặn xuất mới và chặn xác nhận giao đối với phiếu đang giữ hàng. |
-| 5 · Đối soát | Người có quyền duyệt thu hồi, ghi lượng trả của từng điểm nhận rồi xem nhật ký | Đối chiếu lượng đã giao với lượng đã thu về. Giữ mốc kiểm chứng riêng khi xuất nhật ký. |
-
-[Hướng dẫn thao tác](docs/OPERATING-WORKFLOWS.md) · [Quyền trong Quality Portal](docs/QUALITY-PORTAL.md) · [Kiểm tra nhật ký độc lập](docs/AUDIT-EVIDENCE.md)
-
-### Tự kiểm tra từ mã nguồn
-
-Sau khi cài các gói phụ thuộc, chạy từng lệnh tại thư mục chứa `package.json`. Mỗi lệnh kiểm tra một ranh giới khác nhau của ứng dụng.
-
-| Câu hỏi | Lệnh kiểm tra |
-| --- | --- |
-| Bộ nhận dạng xử lý dữ liệu quét thế nào? | `node --test tests/scan.test.mjs` |
-| Phiếu không đạt có được cách ly đúng kho và đúng quyền? | `node --test tests/quality-portal.test.mjs` |
-| Hai nhánh quy trình và bộ hẹn giờ chạy thế nào? | `node --test tests/process-platform.test.mjs tests/process-timer.test.mjs` |
-| Có thể phát hiện thay đổi trong gói nhật ký đã xuất? | `node --test tests/audit-proof.test.mjs` |
-| Bằng chứng quyết định có phát hiện sửa tệp, thay khóa và viết lại chuỗi? | `node --test tests/business-evidence.test.mjs` |
-| Mẫu tương tác có phân biệt chữ ký manifest với dữ liệu bị sửa? | `node --test tests/evidence-demo.test.mjs` |
-
-Kiểm tra camera bằng tem in và điện thoại qua HTTPS. Kiểm tra đăng nhập bằng hai tài khoản trên bản triển khai có Keycloak. Hai phép thử này cần thiết bị hoặc phiên đăng nhập thật. [Quy trình nghiệm thu](docs/ACCEPTANCE-2026.md)
 
 ## Quy trình liên thông trên nhánh main
 

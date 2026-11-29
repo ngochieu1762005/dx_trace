@@ -15,11 +15,11 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
   <meta property="og:description" content="A self-hosted digital platform with shared identity, declarative data, workflows and verifiable decision evidence.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://dxtrace.hieuds.com/assets/food-distribution.webp">
+  <meta property="og:image" content="https://dxtrace.hieuds.com/assets/workbench-en.jpg">
   <link rel="alternate" hreflang="vi" href="https://dxtrace.hieuds.com/">
   <link rel="alternate" hreflang="en" href="https://dxtrace.hieuds.com/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <link rel="stylesheet" href="/assets/site.css?v=16">
   <script defer src="/assets/site.js?v=11"></script>
 </head>
 <body>
@@ -37,56 +37,58 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
     </nav>
   </div></header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="hero wrap product-cover" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="section-label">OPEN SOURCE · HEADLESS DX-OS</p>
-        <h1 id="hero-title">Build digital applications.<br><em>Verify business decisions.</em></h1>
-        <p class="intro">A self-hosted digital platform with shared identity, declarative data, workflows and verifiable decision evidence.</p>
-        <div class="hero-actions"><a class="button" href="/en/olp/">View competition entry</a><a class="underlink" href="/en/developers/">Developer docs</a></div>
+        <p class="section-label">DX-TRACE · OPEN-SOURCE DX-OS</p>
+        <h1 id="hero-title">When a lot overheats,<br><em>who received it?</em></h1>
+        <p class="intro">Follow a lot from its temperature probe to its recall record. Warehouse staff, inspectors and managers share one data and workflow core.</p>
+        <div class="hero-actions"><a class="button" href="/en/lab/">Try the practice warehouse</a><a class="underlink" href="/en/olp/">Review OLP evidence</a></div>
       </div>
-      <figure class="field-photo">
-        <img src="/assets/food-distribution.webp" width="1440" height="961" fetchpriority="high" alt="A forklift moves between storage racks at Houston Food Bank">
-        <figcaption>Houston Food Bank · Lance Cheung / USDA</figcaption>
-        <a class="case-tab" href="#quy-trinh"><div><small>Training case</small><strong>SUA-005</strong></div><div><strong>17 of 50 units returned</strong><span>Explore recall <b aria-hidden="true"></b></span></div></a>
+      <figure class="workbench-preview">
+        <a href="/en/lab/#SUA-005"><img src="/assets/workbench-en.jpg" width="1348" height="926" fetchpriority="high" alt="Recall workbench showing 50 boxes delivered, 17 returned and 33 outstanding.">
+        <span>Open lot SUA-005 in the workbench</span></a>
       </figure>
     </section>
+    <section class="wrap lab-invitations" id="san-pham" aria-labelledby="operations-title">
+ <div class="invitations-head"><h2 id="operations-title">Try a warehouse decision</h2><p>Sample warehouse · No sign-in required</p></div>
+ <div class="case-entries" id="kiem-chung"><a href="/en/lab/#SUA-006"><small>SUA-006</small><h3>Trigger a temperature alert</h3><p>Send three readings above 8 °C and try dispatching the same lot.</p></a>
+<a href="/en/lab/#SUA-005"><small>SUA-005</small><h3>Recover the remaining 33 boxes</h3><p>Register returns from Long Biên and Tây Hồ and cancel the Thanh Xuân reservation.</p></a>
+<a href="/en/lab/#DAU-101"><small>DAU-101</small><h3>Switch the reviewer’s role</h3><p>Try approving a recall as warehouse staff, then switch to a manager.</p></a>
+</div></section>
     <nav class="capability-band wrap" aria-label="Explore the platform"><a href="/en/platform/"><strong>Identity &amp; Access</strong><span>Keycloak · RBAC</span></a><a href="/en/platform/"><strong>Workflow</strong><span>BPMN · Flowable</span></a><a href="/en/applications/"><strong>AppKit</strong><span>Manifest · CLI</span></a><a href="/en/evidence/"><strong>Evidence Engine</strong><span>Ed25519 · SHA-256</span></a><a href="/en/developers/"><strong>Developer API</strong><span>OAuth2 · TypeScript SDK</span></a><a href="/en/platform/#data"><strong>Data Platform</strong><span>Models · Records</span></a></nav>
-    <section class="case-section" id="quy-trinh" aria-labelledby="case-title"><div class="wrap case-layout">
-      <div class="case-story">
-        <p class="section-label">Practice warehouse · Sample record</p>
-        <h2 id="case-title">A lot under recall</h2>
-        <p>Strawberry yogurt lot SUA-005 had reached two stores when a storage temperature reading exceeded its limit.</p>
-        <div class="story-steps">
-          <details name="lot-story" open><summary>Sensor reading of 10.8 °C</summary><p>The yogurt lot has an 8 °C storage limit. Staff open an incident, quarantine the lot and hold undelivered shipments.</p></details>
-          <details name="lot-story"><summary>Trace two delivery destinations</summary><p>Long Biên received 30 boxes and Tây Hồ received 20. A separate reservation of 12 boxes is still at the warehouse.</p></details>
-          <details name="lot-story"><summary>Reconcile each return</summary><p>Long Biên has returned 17 boxes. Staff reconcile the remaining 13 there and 20 at Tây Hồ before closing the incident.</p></details>
-        </div>
-        <div class="hero-actions"><a class="button" href="/docs/en/demo/">Explore the training warehouse</a><a class="underlink" href="/docs/en/recall-guide/">Read the recall procedure</a></div>
-      </div>
-      <article class="manifest" aria-labelledby="manifest-title">
-        <header class="manifest-head"><span>Recall reconciliation</span><span class="lot-code">SUA-005</span></header>
-        <div class="manifest-main">
-          <h3 id="manifest-title">Strawberry yogurt</h3>
-          <p>Unit: boxes</p>
-          <table><caption class="sr-only">Shipped and returned quantities by destination</caption>
+    <section class="case-section dossier" id="quy-trinh" aria-labelledby="case-title"><div class="wrap">
+ <p class="section-label">Practice warehouse · Sample data</p>
+ <div class="dossier-intro"><h2 id="case-title">Which lot should stop shipping?</h2><p>Eight readings from the SUA-005 probe rise from 4.2 to 10.8 °C. Follow the strawberry yogurt lot through the An Nhiên practice warehouse to see what quarantine means for each shipment.</p></div>
+ <fieldset class="case-reader"><legend class="sr-only">Choose a section of the SUA-005 record</legend>
+ <input class="case-choice" type="radio" name="case-view" id="view-0" aria-controls="view-panel-0" checked><label for="view-0">Temperature</label>
+<input class="case-choice" type="radio" name="case-view" id="view-1" aria-controls="view-panel-1"><label for="view-1">Shipments</label>
+<input class="case-choice" type="radio" name="case-view" id="view-2" aria-controls="view-panel-2"><label for="view-2">Returns</label>
+ <section class="case-panel" id="view-panel-0" aria-label="Temperature"><div class="case-record"><p class="case-kicker">Devices · Probe SUA-005</p><h3>Three consecutive readings above 8 °C</h3>
+ <p>In the temperature history, compare each reading with this lot’s 2–8 °C storage range. Time is measured from the first reading.</p>
+ <a class="underlink" href="/en/lab/#SUA-006">Trigger a sample alert</a></div>
+ <img class="probe-chart" width="1176" height="518" loading="lazy" src="/assets/sua-005-temperature.png" alt="Eight readings five minutes apart. The final three reach 8.4, 9.6 and 10.8 °C, above the 8 °C limit."></section>
+<section class="case-panel" id="view-panel-1" aria-label="Shipments"><div class="case-record"><p class="case-kicker">Dispatch · 3 shipments</p><h3>50 boxes delivered. Another 12 still at the warehouse.</h3>
+ <p>Staff trace the lot to its two recipients. The Thanh Xuân reservation must be cancelled separately to keep those 12 boxes in the warehouse.</p>
+ <a class="underlink" href="/docs/en/warehouse-guide/">Inspect the shipment records</a></div>
+ <table><caption>Shipments for SUA-005</caption><thead><tr><th>Destination</th><th>Boxes</th><th>Status</th></tr></thead><tbody><tr><th scope="row">Long Biên</th><td>30</td><td>Delivered</td></tr><tr><th scope="row">Tây Hồ</th><td>20</td><td>Delivered</td></tr><tr><th scope="row">Thanh Xuân</th><td>12</td><td>Reserved at warehouse</td></tr></tbody></table></section>
+<section class="case-panel" id="view-panel-2" aria-label="Returns"><div class="case-record"><p class="case-kicker">Incidents &amp; recalls · DX-INC-005</p><h3>33 boxes still outstanding</h3>
+ <p>The manager approved the recall. Long Biên still holds 13 boxes and Tây Hồ holds 20. Record each return against its shipment before closing the incident.</p>
+ <a class="underlink" href="/en/lab/#SUA-005">Reconcile the remaining boxes</a></div><div>          <table><caption class="sr-only">Shipped and returned quantities by destination</caption>
             <thead><tr><th scope="col">Destination</th><th scope="col">Sent</th><th scope="col">Back</th><th scope="col">Due</th></tr></thead>
             <tbody><tr><th scope="row">Long Biên</th><td>30</td><td>17</td><td>13</td></tr><tr><th scope="row">Tây Hồ</th><td>20</td><td>0</td><td>20</td></tr></tbody>
             <tfoot><tr><th scope="row">Total</th><td>50</td><td>17</td><td>33</td></tr></tfoot>
-          </table>
-          <div class="progress-label"><label for="returned">Recovered</label><b>17 / 50</b></div>
-          <progress id="returned" value="17" max="50">34%</progress>
-        </div>
-      </article>
-    </div></section>
-    <section class="wrap section" id="san-pham" aria-labelledby="operations-title">
-      <p class="section-label">Operations handbook</p>
-      <h2 id="operations-title">Working in the warehouse</h2>
-      <div class="resources" id="kiem-chung">
-        <a class="resource" href="/docs/en/warehouse-guide/"><h3>Warehouse operations</h3><p>Receive lots, reserve stock and confirm delivery at each destination.</p></a>
-        <a class="resource" href="/docs/en/quality-portal/"><h3>Quality inspection</h3><p>Record findings against a lot, submit them for review and link failed inspections to incidents.</p></a>
-        <a class="resource" href="/docs/en/audit/"><h3>Audit evidence</h3><p>Review who acted, when they acted and which records support the decision.</p></a>
-      </div>
-    </section>
+          </table></div></section>
+ </fieldset></div></section>
+
+    <section class="extension wrap" aria-labelledby="extension-title">
+ <div><p class="section-label">AppKit SDK &amp; CLI</p><h2 id="extension-title">Install a maintenance application</h2>
+ <p>Developers declare permissions, models and workflows in a manifest. The workspace owner installs the package, opens /maintenance and checks its registered version on the Core.</p>
+ <div class="hero-actions"><a class="underlink" href="/en/developers/">Developer guide</a><a class="underlink" href="/en/applications/">Explore the applications</a></div></div>
+ <div class="terminal"><p>CLI session · After installing DX-TRACE</p>
+ <pre><code>dxtrace app init maintenance
+dxtrace app validate ./maintenance
+dxtrace app install ./maintenance
+dxtrace app list</code></pre></div></section>
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">
       <div><p class="section-label">Open source · MIT</p><h2>Self-host DX-TRACE</h2><p>Run a local practice warehouse or deploy a shared core with Keycloak SSO and Apache APISIX. The optional Flowable OSS overlay executes an independent review process.</p></div>
       <nav id="nen-tang" aria-label="Deployment resources">

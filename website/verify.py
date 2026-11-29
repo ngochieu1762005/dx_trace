@@ -3,6 +3,7 @@
 # DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 # SPDX-License-Identifier: MIT
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -85,7 +86,7 @@ print("Verified",len(en_entries),"English pages; public API Explorer omitted")
 # Public product pages must keep readers in the selected language, including
 # links into the handbook. The language switch is the one cross-locale link.
 for lang, prefix, alternate in (("vi", "", "/en"), ("en", "/en", "")):
-    for route in ("platform", "developers", "applications", "evidence", "benchmarks", "olp"):
+    for route in ("platform", "developers", "applications", "evidence", "benchmarks", "olp", "lab"):
         page = root / prefix.strip("/") / route / "index.html"
         content = page.read_text(encoding="utf-8")
         assert f'<html lang="{lang}">' in content, page
@@ -102,7 +103,22 @@ for lang, prefix, alternate in (("vi", "", "/en"), ("en", "/en", "")):
             if value == switch or url.path.startswith("/assets/"):
                 continue
             assert url.path.startswith(("/en/", "/docs/en/")) == (lang == "en"), (page, value)
-print("Verified navigation for six product pages in each language")
+print("Verified navigation for seven product pages in each language")
+
+# Check the deployed module graph as well as HTML links. Missing imports otherwise
+# leave the public workbench empty even when the page itself returns HTTP 200.
+lab_assets = root / "assets/lab"
+for module in lab_assets.rglob("*.mjs"):
+    for target in re.findall(r"""from\s+['"](\.[^'"]+)['"]""", module.read_text(encoding="utf-8")):
+        imported = (module.parent / target).resolve()
+        assert imported.is_relative_to(lab_assets) and imported.is_file(), (module, target)
+for lang, prefix in (("vi", ""), ("en", "/en")):
+    home = Links()
+    home.feed((root / prefix.strip("/") / "index.html").read_text(encoding="utf-8"))
+    assert prefix + "/lab/" in home.links
+    assert all(prefix + "/lab/#" + lot in home.links for lot in ("SUA-005", "SUA-006", "DAU-101"))
+    image = "/assets/workbench-" + lang + ".jpg"
+    assert image in home.links and (root / image.lstrip("/")).is_file()
 
 # Every published language pair must have reciprocal sitemap entries.
 site = "https://dxtrace.hieuds.com"

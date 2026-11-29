@@ -22,6 +22,41 @@ An open-source headless DX-OS for building digital applications and verifying bu
 
 **Đặng Nhật Minh** and **Nguyễn Ngọc Hiếu** developed DX-TRACE together. Both study Data Science at the **University of Science and Technology of Hanoi (USTH)**.
 
+## Follow a lot through a recall
+
+[![Recall workbench showing 50 boxes delivered, 17 returned and 33 outstanding.](landing/assets/workbench-en.jpg)](https://dxtrace.hieuds.com/en/lab/)
+
+**SUA-005 · Practice warehouse.** The last three readings exceed the lot limit. Of 50 boxes delivered, Long Biên has returned 17. That leaves 33 to recover and a separate reservation of 12 boxes to resolve.
+
+[Run the practice warehouse without signing in](https://dxtrace.hieuds.com/en/lab/) · [Explore the case](https://dxtrace.hieuds.com/en/#quy-trinh) · [Inspect fixture data](lib/demo.mjs) · [Inspect recall rules](lib/domain.mjs)
+
+A store has already received part of a lot when an inspection fails. The warehouse needs to identify stock it can still hold, destinations that have received goods and the person authorised to approve a recall. To follow the case on `main`, use the same practice workspace and lot throughout.
+
+| Stage | Action | What to verify |
+| --- | --- | --- |
+| Receive | Select **Kho thực hành** (practice warehouse). Open **Lô hàng** and record the lot identifier, quantity and expiry. | Use the lot identifier to distinguish deliveries of the same product. |
+| Dispatch | Reserve stock for a destination and confirm delivery. | Check the destination, delivered quantity and shipment status. |
+| Inspect | Submit an inspection in Quality Portal. A different reviewer records a failed result. | The inspection retains the reason. Quarantine requires a separate management decision. |
+| Quarantine | Link the failed inspection to an incident. | The Core blocks new dispatches and delivery confirmation for reserved stock from the lot. |
+| Reconcile | Approve the recall with an authorised account and record returns by destination. | Compare returned quantities with deliveries. Export the audit evidence and retain its checkpoint separately. |
+
+[Operating workflow](docs/en/operating-workflows.md) · [Quality Portal](docs/en/quality-portal.md) · [Audit verification](docs/en/audit.md)
+
+### Reproduce the checks
+
+After installing dependencies, run these from the repository root.
+
+| Behaviour | Command |
+| --- | --- |
+| Scan input recognition | `node --test tests/scan.test.mjs` |
+| Inspection review and quarantine boundaries | `node --test tests/quality-portal.test.mjs` |
+| Parallel tasks and persisted timers | `node --test tests/process-platform.test.mjs tests/process-timer.test.mjs` |
+| Verification of exported audit evidence | `node --test tests/audit-proof.test.mjs` |
+| Decision tampering and offline trust boundaries | `node --test tests/business-evidence.test.mjs` |
+| Interactive synthetic evidence verification | `node --test tests/evidence-demo.test.mjs` |
+
+Use a printed label and an HTTPS camera session to test scanning on a phone. Use two distinct Keycloak accounts to verify SSO and review permissions on a deployment. [Acceptance guide](docs/en/acceptance.md)
+
 ## Verify the v0.2.0 release
 
 1. Download all the assets listed in `SHA256SUMS` from the [v0.2.0 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.2.0). Run `sha256sum -c SHA256SUMS` in the download directory.
@@ -70,34 +105,6 @@ The [VFOSSA OLP 2026 open-source competition specification, sections 1 and 4](ht
 
 [Work through the H-P-D-I case](docs/en/hdpi.md). This is a capability map with limits, not certification of full competition compliance.
 
-## Follow a lot through a recall
-
-A store has already received part of a lot when an inspection fails. The warehouse needs to identify stock it can still hold, destinations that have received goods and the person authorised to approve a recall. To follow the case on `main`, use the same practice workspace and lot throughout.
-
-| Stage | Action | What to verify |
-| --- | --- | --- |
-| Receive | Select **Kho thực hành** (practice warehouse). Open **Lô hàng** and record the lot identifier, quantity and expiry. | Use the lot identifier to distinguish deliveries of the same product. |
-| Dispatch | Reserve stock for a destination and confirm delivery. | Check the destination, delivered quantity and shipment status. |
-| Inspect | Submit an inspection in Quality Portal. A different reviewer records a failed result. | The inspection retains the reason. Quarantine requires a separate management decision. |
-| Quarantine | Link the failed inspection to an incident. | The Core blocks new dispatches and delivery confirmation for reserved stock from the lot. |
-| Reconcile | Approve the recall with an authorised account and record returns by destination. | Compare returned quantities with deliveries. Export the audit evidence and retain its checkpoint separately. |
-
-[Operating workflow](docs/en/operating-workflows.md) · [Quality Portal](docs/en/quality-portal.md) · [Audit verification](docs/en/audit.md)
-
-### Reproduce the checks
-
-After installing dependencies, run these from the repository root.
-
-| Behaviour | Command |
-| --- | --- |
-| Scan input recognition | `node --test tests/scan.test.mjs` |
-| Inspection review and quarantine boundaries | `node --test tests/quality-portal.test.mjs` |
-| Parallel tasks and persisted timers | `node --test tests/process-platform.test.mjs tests/process-timer.test.mjs` |
-| Verification of exported audit evidence | `node --test tests/audit-proof.test.mjs` |
-| Decision tampering and offline trust boundaries | `node --test tests/business-evidence.test.mjs` |
-| Interactive synthetic evidence verification | `node --test tests/evidence-demo.test.mjs` |
-
-Use a printed label and an HTTPS camera session to test scanning on a phone. Use two distinct Keycloak accounts to verify SSO and review permissions on a deployment. [Acceptance guide](docs/en/acceptance.md)
 
 ## Architecture
 

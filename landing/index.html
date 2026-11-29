@@ -15,11 +15,11 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
   <meta property="og:description" content="Nền tảng chuyển đổi số mã nguồn mở với danh tính dùng chung, dữ liệu khai báo, quy trình nghiệp vụ và bằng chứng quyết định có thể kiểm chứng.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
-  <meta property="og:image" content="https://dxtrace.hieuds.com/assets/food-distribution.webp">
+  <meta property="og:image" content="https://dxtrace.hieuds.com/assets/workbench-vi.jpg">
   <link rel="alternate" hreflang="vi" href="https://dxtrace.hieuds.com/">
   <link rel="alternate" hreflang="en" href="https://dxtrace.hieuds.com/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <link rel="stylesheet" href="/assets/site.css?v=16">
   <script defer src="/assets/site.js?v=11"></script>
 </head>
 <body>
@@ -37,56 +37,58 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
     </nav>
   </div></header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="hero wrap product-cover" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="section-label">DX-OS mã nguồn mở</p>
-        <h1 id="hero-title">Xây ứng dụng số.<br><em>Kiểm chứng quyết định nghiệp vụ.</em></h1>
-        <p class="intro">Nền tảng chuyển đổi số mã nguồn mở với danh tính dùng chung, dữ liệu khai báo, quy trình nghiệp vụ và bằng chứng quyết định có thể kiểm chứng.</p>
-        <div class="hero-actions"><a class="button" href="/olp/">Xem bản dự thi</a><a class="underlink" href="/developers/">Dành cho lập trình viên</a></div>
+        <p class="section-label">DX-TRACE · Nền tảng DX-OS mã nguồn mở</p>
+        <h1 id="hero-title">Khi lô hàng quá nhiệt,<br><em>ai đã nhận hàng?</em></h1>
+        <p class="intro">Theo dấu lô hàng từ đầu dò nhiệt độ đến phiếu thu hồi. Người vận hành, người kiểm định và quản lý làm việc trên cùng một lõi dữ liệu và quy trình.</p>
+        <div class="hero-actions"><a class="button" href="/lab/">Tự xử lý một lô hàng</a><a class="underlink" href="/olp/">Xem minh chứng OLP</a></div>
       </div>
-      <figure class="field-photo">
-        <img src="/assets/food-distribution.webp" width="1440" height="961" fetchpriority="high" alt="Xe nâng di chuyển giữa các dãy kệ tại kho Houston Food Bank">
-        <figcaption>Houston Food Bank · Lance Cheung / USDA</figcaption>
-        <a class="case-tab" href="#quy-trinh"><div><small>Hồ sơ thực hành</small><strong>SUA-005</strong></div><div><strong>Đã thu về 17 trên 50 hộp</strong><span>Xem hồ sơ thu hồi <b aria-hidden="true"></b></span></div></a>
+      <figure class="workbench-preview">
+        <a href="/lab/#SUA-005"><img src="/assets/workbench-vi.jpg" width="1348" height="926" fetchpriority="high" alt="Bàn điều hành SUA-005 với 50 hộp đã giao, 17 hộp đã trả và 33 hộp còn phải thu.">
+        <span>Mở hồ sơ SUA-005 trong bàn điều hành</span></a>
       </figure>
     </section>
+    <section class="wrap lab-invitations" id="san-pham" aria-labelledby="operations-title">
+ <div class="invitations-head"><h2 id="operations-title">Bạn sẽ xử lý ca nào?</h2><p>Kho dữ liệu mẫu · Mở trực tiếp trên trình duyệt</p></div>
+ <div class="case-entries" id="kiem-chung"><a href="/lab/#SUA-006"><small>SUA-006</small><h3>Thử cảnh báo nhiệt độ</h3><p>Gửi ba lần đo trên 8 °C rồi thử xuất cùng một lô.</p></a>
+<a href="/lab/#SUA-005"><small>SUA-005</small><h3>Thu về 33 hộp còn lại</h3><p>Nhận trả ở Long Biên, Tây Hồ và hủy phiếu đang giữ tại Thanh Xuân.</p></a>
+<a href="/lab/#DAU-101"><small>DAU-101</small><h3>Đổi vai trò người duyệt</h3><p>Thử duyệt thu hồi với quyền nhân viên, rồi chuyển sang quyền quản lý.</p></a>
+</div></section>
     <nav class="capability-band wrap" aria-label="Khám phá nền tảng"><a href="/platform/"><strong>Danh tính và phân quyền</strong><span>Keycloak · RBAC</span></a><a href="/platform/"><strong>Quy trình</strong><span>BPMN · Flowable</span></a><a href="/applications/"><strong>AppKit</strong><span>Gói khai báo · CLI</span></a><a href="/evidence/"><strong>Kiểm chứng quyết định</strong><span>Ed25519 · SHA-256</span></a><a href="/developers/"><strong>API tích hợp</strong><span>OAuth2 · SDK TypeScript</span></a><a href="/platform/#data"><strong>Nền tảng dữ liệu</strong><span>Mô hình · Hồ sơ</span></a></nav>
-    <section class="case-section" id="quy-trinh" aria-labelledby="case-title"><div class="wrap case-layout">
-      <div class="case-story">
-        <p class="section-label">Kho thực hành · Hồ sơ mẫu</p>
-        <h2 id="case-title">Một lô hàng cần thu hồi</h2>
-        <p>Lô sữa chua dâu SUA-005 đã được giao đến hai cửa hàng khi phát hiện nhiệt độ bảo quản vượt ngưỡng.</p>
-        <div class="story-steps">
-          <details name="lot-story" open><summary>Đầu dò ghi nhận 10,8 °C</summary><p>Nhiệt độ vượt giới hạn 8 °C của lô sữa chua. Nhân viên mở sự cố, cách ly lô và dừng các phiếu chưa giao.</p></details>
-          <details name="lot-story"><summary>Khoanh vùng hai điểm nhận</summary><p>Long Biên đã nhận 30 hộp, Tây Hồ nhận 20 hộp. Phiếu 12 hộp đang giữ tại kho được xử lý riêng.</p></details>
-          <details name="lot-story"><summary>Đối soát từng lần trả hàng</summary><p>Long Biên đã trả 17 hộp. Nhân viên đối chiếu 13 hộp còn lại tại Long Biên và 20 hộp tại Tây Hồ trước khi đóng hồ sơ.</p></details>
-        </div>
-        <div class="hero-actions"><a class="button" href="/docs/demo/">Khám phá kho thực hành</a><a class="underlink" href="/docs/recall-guide/">Đọc quy trình thu hồi</a></div>
-      </div>
-      <article class="manifest" aria-labelledby="manifest-title">
-        <header class="manifest-head"><span>Phiếu đối soát thu hồi</span><span class="lot-code">SUA-005</span></header>
-        <div class="manifest-main">
-          <h3 id="manifest-title">Sữa chua dâu</h3>
-          <p>Đơn vị tính: hộp</p>
-          <table><caption class="sr-only">Số lượng giao và thu hồi theo điểm nhận</caption>
+    <section class="case-section dossier" id="quy-trinh" aria-labelledby="case-title"><div class="wrap">
+ <p class="section-label">Kho thực hành · Dữ liệu mẫu</p>
+ <div class="dossier-intro"><h2 id="case-title">Lô nào phải dừng giao?</h2><p>Tám lần đo của đầu dò SUA-005 cho thấy nhiệt độ tăng từ 4,2 lên 10,8 °C. Lần theo hồ sơ sữa chua dâu tại kho An Nhiên để xem quyết định cách ly ảnh hưởng đến từng phiếu giao như thế nào.</p></div>
+ <fieldset class="case-reader"><legend class="sr-only">Chọn phần của hồ sơ SUA-005</legend>
+ <input class="case-choice" type="radio" name="case-view" id="view-0" aria-controls="view-panel-0" checked><label for="view-0">Nhiệt độ</label>
+<input class="case-choice" type="radio" name="case-view" id="view-1" aria-controls="view-panel-1"><label for="view-1">Giao nhận</label>
+<input class="case-choice" type="radio" name="case-view" id="view-2" aria-controls="view-panel-2"><label for="view-2">Thu hồi</label>
+ <section class="case-panel" id="view-panel-0" aria-label="Nhiệt độ"><div class="case-record"><p class="case-kicker">Thiết bị · Đầu dò SUA-005</p><h3>Ba lần đo liên tiếp vượt 8 °C</h3>
+ <p>Trong lịch sử nhiệt độ, so từng lần đo với khoảng bảo quản 2–8 °C của chính lô này. Trục ngang tính từ lần đo đầu tiên.</p>
+ <a class="underlink" href="/lab/#SUA-006">Thử gửi ba số đo vượt ngưỡng</a></div>
+ <img class="probe-chart" width="1176" height="518" loading="lazy" src="/assets/sua-005-temperature.png" alt="Tám lần đo cách nhau 5 phút. Ba số đo cuối là 8,4, 9,6 và 10,8 °C, vượt giới hạn 8 °C."></section>
+<section class="case-panel" id="view-panel-1" aria-label="Giao nhận"><div class="case-record"><p class="case-kicker">Giao nhận · 3 phiếu</p><h3>50 hộp đã tới cửa hàng. 12 hộp còn ở kho.</h3>
+ <p>Nhân viên kho tra mã lô để tìm hai điểm đã nhận hàng. Phiếu Thanh Xuân cần được hủy riêng để 12 hộp đang giữ không xuất khỏi kho.</p>
+ <a class="underlink" href="/docs/warehouse-guide/">Đối chiếu phiếu giao nhận</a></div>
+ <table><caption>Phiếu liên quan đến SUA-005</caption><thead><tr><th>Điểm nhận</th><th>Số hộp</th><th>Trạng thái</th></tr></thead><tbody><tr><th scope="row">Long Biên</th><td>30</td><td>Đã giao</td></tr><tr><th scope="row">Tây Hồ</th><td>20</td><td>Đã giao</td></tr><tr><th scope="row">Thanh Xuân</th><td>12</td><td>Đang giữ tại kho</td></tr></tbody></table></section>
+<section class="case-panel" id="view-panel-2" aria-label="Thu hồi"><div class="case-record"><p class="case-kicker">Sự cố &amp; thu hồi · DX-INC-005</p><h3>Còn phải thu về 33 hộp</h3>
+ <p>Quản lý đã duyệt thu hồi. Long Biên còn 13 hộp và Tây Hồ còn 20 hộp. Khi các điểm nhận trả hàng, ghi số lượng vào đúng phiếu để biết khi nào có thể đóng hồ sơ.</p>
+ <a class="underlink" href="/lab/#SUA-005">Thực hành thu về 33 hộp</a></div><div>          <table><caption class="sr-only">Số lượng giao và thu hồi theo điểm nhận</caption>
             <thead><tr><th scope="col">Điểm nhận</th><th scope="col">Đã giao</th><th scope="col">Đã trả</th><th scope="col">Còn lại</th></tr></thead>
             <tbody><tr><th scope="row">Long Biên</th><td>30</td><td>17</td><td>13</td></tr><tr><th scope="row">Tây Hồ</th><td>20</td><td>0</td><td>20</td></tr></tbody>
             <tfoot><tr><th scope="row">Tổng cộng</th><td>50</td><td>17</td><td>33</td></tr></tfoot>
-          </table>
-          <div class="progress-label"><label for="returned">Đã nhận lại</label><b>17 / 50</b></div>
-          <progress id="returned" value="17" max="50">34%</progress>
-        </div>
-      </article>
-    </div></section>
-    <section class="wrap section" id="san-pham" aria-labelledby="operations-title">
-      <p class="section-label">Sổ tay vận hành</p>
-      <h2 id="operations-title">Làm việc trong kho</h2>
-      <div class="resources" id="kiem-chung">
-        <a class="resource" href="/docs/warehouse-guide/"><h3>Quản lý kho</h3><p>Nhập lô, giữ hàng cho phiếu xuất và xác nhận giao tại điểm nhận.</p></a>
-        <a class="resource" href="/docs/quality-portal/"><h3>Kiểm định chất lượng</h3><p>Ghi kết quả trên đúng lô, chuyển người thẩm định và liên kết phiếu với sự cố.</p></a>
-        <a class="resource" href="/docs/audit/"><h3>Nhật ký và minh chứng</h3><p>Đối chiếu người thực hiện, thời điểm và hồ sơ khi cần kiểm tra một quyết định.</p></a>
-      </div>
-    </section>
+          </table></div></section>
+ </fieldset></div></section>
+
+    <section class="extension wrap" aria-labelledby="extension-title">
+ <div><p class="section-label">AppKit SDK &amp; CLI</p><h2 id="extension-title">Thêm một ứng dụng bảo trì</h2>
+ <p>Lập trình viên khai báo quyền, mô hình và quy trình trong manifest. Chủ không gian cài gói, mở ứng dụng tại /maintenance và kiểm tra phiên bản đã đăng ký trên Core.</p>
+ <div class="hero-actions"><a class="underlink" href="/developers/">Tài liệu lập trình viên</a><a class="underlink" href="/applications/">Khám phá các ứng dụng</a></div></div>
+ <div class="terminal"><p>Phiên CLI · Sau khi cài DX-TRACE</p>
+ <pre><code>dxtrace app init maintenance
+dxtrace app validate ./maintenance
+dxtrace app install ./maintenance
+dxtrace app list</code></pre></div></section>
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">
       <div><p class="section-label">Mã nguồn mở · MIT</p><h2>Tự triển khai DX-TRACE</h2><p>Chạy thử trên máy cá nhân hoặc triển khai lõi dùng chung với Keycloak SSO và Apache APISIX. Cấu hình bổ sung Flowable OSS thực thi quy trình thẩm định độc lập.</p></div>
       <nav id="nen-tang" aria-label="Tài nguyên triển khai">

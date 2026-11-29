@@ -394,3 +394,6 @@ body:has(.warehouse-dialog[open]){overflow:hidden}
 .training-paths a{position:relative;padding:18px 34px 18px 18px;border:1px solid var(--line);border-top:3px solid #507da7;border-radius:10px;background:white;color:var(--ink);text-decoration:none}
 .training-paths a:hover{border-color:#3972a7}.training-paths small{color:#235f9f;font:650 12px ui-monospace,monospace}
 .training-paths h2{font-size:18px;line-height:1.3;margin:8px 0 4px}.training-paths p{font-size:13px;color:var(--muted);margin:0}.training-paths svg{position:absolute;right:13px;top:16px;color:#366c9a}
+
+.trace-picker {display:flex;flex:1 1 26rem;flex-wrap:wrap;gap:.5rem;min-width:0}
+.trace-picker input,.trace-picker select {flex:1 1 12rem;min-width:0;max-width:100%;width:100%}

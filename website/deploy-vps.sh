@@ -35,14 +35,17 @@ if ! mv -- "$STAGE" "$ROOT/docs"; then
 fi
 # Publish shared assets before either language points to the new edition.
 install -d -m 755 "$ROOT/assets" "$ROOT/assets/fonts" "$ROOT/en"
-install -m 644 landing/assets/{brand-lockup.svg,mark.svg,food-distribution.webp,site.css,site.js,evidence-check.js} "$ROOT/assets/"
+install -m 644 landing/assets/{brand-lockup.svg,mark.svg,food-distribution.webp,workbench-vi.jpg,workbench-en.jpg,sua-005-temperature.png,site.css,site.js,evidence-check.js} "$ROOT/assets/"
 install -m 644 landing/assets/fonts/* "$ROOT/assets/fonts/"
 install -d -m 755 "$ROOT/assets/samples/v0.2.0"
 install -m 644 "$TMP/site/assets/samples/v0.2.0/"* "$ROOT/assets/samples/v0.2.0/"
 install -m 644 "$TMP/site/robots.txt" "$TMP/site/sitemap.xml" "$ROOT/"
 install -m 644 landing/404.html "$ROOT/404.html"
+install -d -m 755 "$ROOT/assets/lab/core"
+install -m 644 "$TMP/site/assets/lab/"{workbench.css,workbench.mjs} "$ROOT/assets/lab/"
+install -m 644 "$TMP/site/assets/lab/core/"*.mjs "$ROOT/assets/lab/core/"
 for lang in "" en/; do
- for route in platform developers applications evidence benchmarks olp; do
+ for route in platform developers applications evidence benchmarks olp lab; do
   install -D -m 644 "$TMP/site/$lang$route/index.html" "$ROOT/$lang$route/index.html"
  done
 done

@@ -7,6 +7,7 @@ import json
 import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from lab_page import publish_lab
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/ngochieu1762005/dx_trace"
@@ -57,6 +58,9 @@ def publish(out):
             "applications": heading("Cổng truy xuất", "Trace Portal")+docs("warehouse-guide",tr("Từ nhập kho tới thu hồi","From receiving to recall"))+heading("Cổng kiểm định", "Quality Portal")+docs("recall-guide",tr("Kiểm định và xét duyệt cách ly","Inspection and quarantine review"))+heading("Ứng dụng bảo trì", "Maintenance App")+link(REPO+"/tree/main/examples/maintenance",tr("Gói khai báo, cấu trúc dữ liệu và quy trình BPMN","Maintenance manifest, schemas and BPMN")),
             "benchmarks": "<p>"+tr("Ngày 22/11/2026 · 10.000 hồ sơ ban đầu · SQLite và HTTP loopback · 5 giây mỗi mức tải. Phép đo này chưa bao gồm HTTPS, SSO và Gateway trên VPS.","22 November 2026 · 10,000 initial records · SQLite over HTTP loopback · 5 seconds per load level. VPS HTTPS, SSO and gateway latency are outside this measurement.")+'</p><table><thead><tr><th>'+tr("Đồng thời","Concurrency")+'</th><th>req/s</th><th>p95 (ms)</th><th>'+tr("Lỗi","Errors")+'</th></tr></thead><tbody>'+table+"</tbody></table>"+link(REPO+"/blob/main/docs/benchmarks/platform-after-queue.json",tr("Dữ liệu đo gốc","Measurement data"))+" · "+docs("benchmark",tr("Phương pháp đo","Method")),
             "olp": ("<p>"+tr("Đặng Nhật Minh và Nguyễn Ngọc Hiếu cùng phát triển DX-TRACE. Cả hai là sinh viên ngành Khoa học dữ liệu tại Trường Đại học Khoa học và Công nghệ Hà Nội (USTH).","Đặng Nhật Minh and Nguyễn Ngọc Hiếu developed DX-TRACE together. Both study Data Science at the University of Science and Technology of Hanoi (USTH).")+ "</p>"
+                + heading("Tự thử một quyết định nghiệp vụ", "Try a warehouse decision")
+                + "<p>" + tr("Mở lô SUA-006, gửi ba số đo mẫu rồi thử xuất hàng. Kết quả do cùng mã quy tắc kho của DX-TRACE tính trong trình duyệt.", "Open SUA-006, submit three sample readings, then test a dispatch. The browser runs the same warehouse rules as DX-TRACE.") + "</p>"
+                + link(base+"lab/#SUA-006",tr("Mở kho mẫu công khai","Open the public practice warehouse"))
                 + heading("Bản ứng viên v0.2.0", "Release candidate v0.2.0")
                 + "<p>" + tr("Phát hành ngày 27/11/2026. Đội chưa chốt phiên bản nộp thi.", "Released on 27 November 2026. The final submission version has yet to be selected.") + " · <code>" + COMMIT[:8] + "</code></p>"
                 + link(DOWNLOAD+f"/DX-TRACE-{TAG}.tar.gz",tr("Tải bản ứng viên","Download candidate source")) + " · "
@@ -79,7 +83,8 @@ def publish(out):
             page=f'''<!doctype html><html lang="{language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · DX-TRACE</title><link rel="stylesheet" href="/assets/site.css?v=14"><header class="masthead"><div class="wrap masthead-inner"><a class="brand" href="{base}"><img width="154" height="32" src="/assets/brand-lockup.svg" alt="DX-TRACE"></a><a href="{alternate}">{tr("English","Tiếng Việt")}</a></div></header><main class="wrap product-page"><header class="product-heading"><a href="{base}">{tr("Trang chủ","Home")}</a><h1>{title}</h1></header>{content[route]}<nav>{nav}</nav></main></html>'''
             (dest/"index.html").write_text(page, encoding="utf-8")
 
-    write_sitemap(out, titles)
+    publish_lab(ROOT, out)
+    write_sitemap(out, (*titles, "lab"))
 
 
 def write_sitemap(out, product_routes):
