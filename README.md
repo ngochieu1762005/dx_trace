@@ -30,11 +30,11 @@ DX-TRACE do **Đặng Nhật Minh** và **Nguyễn Ngọc Hiếu** cùng phát t
 
 ## Theo dấu một lô hàng
 
-[![Tám lần đo cách nhau 5 phút. Ba số đo cuối là 8,4, 9,6 và 10,8 °C, vượt giới hạn 8 °C.](landing/assets/sua-005-temperature.png)](https://dxtrace.hieuds.com/#quy-trinh)
+[![Bàn điều hành SUA-005 với 50 hộp đã giao, 17 hộp đã trả và 33 hộp còn phải thu.](landing/assets/workbench-vi.jpg)](https://dxtrace.hieuds.com/lab/)
 
 **SUA-005 · Kho thực hành.** Ba điểm cuối vượt ngưỡng của lô. Trong 50 hộp đã giao, Long Biên đã trả 17. Còn 33 hộp cần thu hồi và một phiếu 12 hộp chưa giao cần xử lý riêng.
 
-[Xem hồ sơ tương tác](https://dxtrace.hieuds.com/#quy-trinh) · [Đối chiếu dữ liệu mẫu](lib/demo.mjs) · [Kiểm tra quy tắc thu hồi](lib/domain.mjs)
+[Tự thử kho mẫu, không cần tài khoản](https://dxtrace.hieuds.com/lab/) · [Xem hồ sơ tương tác](https://dxtrace.hieuds.com/#quy-trinh) · [Đối chiếu dữ liệu mẫu](lib/demo.mjs) · [Kiểm tra quy tắc thu hồi](lib/domain.mjs)
 
 Một cửa hàng đã nhận một phần lô hàng thì kết quả kiểm định báo không đạt. Người trực kho cần biết **phần nào còn có thể chặn giao, phần nào đã tới cửa hàng và ai có quyền quyết định thu hồi**. Có thể lần theo cùng một mã lô qua các bước dưới đây trên nhánh `main`.
 
