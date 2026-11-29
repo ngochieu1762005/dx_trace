@@ -35,7 +35,7 @@ if ! mv -- "$STAGE" "$ROOT/docs"; then
 fi
 # Publish shared assets before either language points to the new edition.
 install -d -m 755 "$ROOT/assets" "$ROOT/assets/fonts" "$ROOT/en"
-install -m 644 landing/assets/{brand-lockup.svg,mark.svg,food-distribution.webp,site.css,site.js,evidence-check.js} "$ROOT/assets/"
+install -m 644 landing/assets/{brand-lockup.svg,mark.svg,food-distribution.webp,sua-005-temperature.png,site.css,site.js,evidence-check.js} "$ROOT/assets/"
 install -m 644 landing/assets/fonts/* "$ROOT/assets/fonts/"
 install -d -m 755 "$ROOT/assets/samples/v0.2.0"
 install -m 644 "$TMP/site/assets/samples/v0.2.0/"* "$ROOT/assets/samples/v0.2.0/"
