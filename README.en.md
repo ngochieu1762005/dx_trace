@@ -22,11 +22,11 @@ An open-source headless DX-OS for building digital applications and verifying bu
 
 **Đặng Nhật Minh** and **Nguyễn Ngọc Hiếu** developed DX-TRACE together. Both study Data Science at the **University of Science and Technology of Hanoi (USTH)**.
 
-## Follow a lot through a recall
+## Warehouse overview
 
-[![Eight readings five minutes apart. The final three reach 8.4, 9.6 and 10.8 °C, above the 8 °C limit.](landing/assets/sua-005-temperature.png)](https://dxtrace.hieuds.com/docs/en/demo/)
+[![DX-TRACE training warehouse showing dispatch activity, lots to ship next and the SUA-005 recall](docs/assets/warehouse-overview.png)](https://dxtrace.hieuds.com/docs/en/demo/)
 
-**SUA-005 · Practice warehouse.** The last three readings exceed the lot limit. Of 50 boxes delivered, Long Biên has returned 17. That leaves 33 to recover and a separate reservation of 12 boxes to resolve.
+**SUA-005 · Practice warehouse.** Of the 50 boxes shipped, 17 have been returned and 33 still need to be recovered.
 
 [Explore the case](https://dxtrace.hieuds.com/docs/en/demo/) · [Inspect fixture data](lib/demo.mjs) · [Inspect recall rules](lib/domain.mjs)
 
