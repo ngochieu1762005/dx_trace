@@ -52,8 +52,11 @@ export async function ctx(request:Request){
 export async function memberArea(m:any,request:Request){
  const base=await read(m.workspace);
  const training=new URL(request.url).searchParams.get('area')==='training';
- const useBase=Boolean(base.data.demo)===training;
- const workspace=useBase?m.workspace:m.workspace+(training?':training':':live');
+ // A rehearsal has its own data and audit history. Live requests always use the normal workspace.
+ const rehearsal=training ? process.env.DX_TRAINING_SESSION?.trim() : '';
+ if(rehearsal && !/^[a-zA-Z0-9_-]{1,40}$/.test(rehearsal))throw new DomainError('Tên phiên diễn tập không hợp lệ',500);
+ const useBase=!rehearsal && Boolean(base.data.demo)===training;
+ const workspace=rehearsal?m.workspace+':rehearsal:'+rehearsal+':training':useBase?m.workspace:m.workspace+(training?':training':':live');
  if(!useBase && !await q('SELECT id FROM workspaces WHERE id=?', workspace).first()){
    const now=new Date().toISOString();
    const fresh=training?seedDemo(initial(),now):initial();

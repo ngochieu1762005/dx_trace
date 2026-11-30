@@ -68,3 +68,9 @@ Trên bản cài v0.2.0, dùng [kịch bản AppKit CLI](demo-guide.md) để c�
 ## Biên bản sau trình diễn
 
 Ghi commit, ngày, môi trường, vai trò, kịch bản đạt/chưa đạt và lỗi thực tế. Không ghi cookie, token, mật khẩu hoặc dữ liệu cá nhân. CI, demo và thử nghiệm vận hành là ba loại bằng chứng khác nhau; xem [EVIDENCE](EVIDENCE.md).
+
+## Diễn tập theo ngày thực tế trên VPS
+
+Trong `selfhost/.env`, đặt `DX_TRAINING_SESSION` thành tên mới cho mỗi buổi, ví dụ `olp-2027-11-10`, rồi chạy quy trình cập nhật VPS. Tên này là nhãn, ngày gieo mẫu là thời điểm mở Kho thực hành lần đầu. Mở kho ngay trước buổi diễn để các hạn dùng, phiếu và số đo mẫu bám theo ngày thực tế. Dùng nhãn khác khi tập trước. Những người cùng tổ chức dùng chung phiên. Xóa biến và triển khai lại để quay về kho thực hành ban đầu.
+
+Trước buổi diễn, kiểm tra hai tài khoản SSO đã xác minh email và có vai trò phù hợp, Flowable đã chạy và thiết bị thật có khóa đúng kho. Thử nhập lô, giữ hàng, tra QR, xem hồ sơ SUA-005, phê duyệt bằng tài khoản thứ hai, nhận trả và đối chiếu bằng chứng. Hỏi trợ lý về hạn dùng. Nếu trình diễn LLM, kiểm tra phản hồi thực với nhà cung cấp đã cấu hình. Khóa cảm biến thuộc phiên cũ cần được cấp lại cho thiết bị khi chuyển sang phiên diễn tập mới.

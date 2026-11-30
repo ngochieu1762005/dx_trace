@@ -90,3 +90,12 @@
   .stats > .stat:nth-child(n) { box-shadow: none; }
   .stats { background: #46657a; }
 }
+
+.product-cell { display: flex; align-items: center; gap: .75rem; }
+.product-cell small { display: block; }
+.product-picture {
+  display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px;
+  background-color: #eef5f4; background-size: 1700% 100%; background-repeat: no-repeat;
+  border-radius: 9px; color: #426760;
+}
+.lot-head .product-picture { width: 62px; height: 62px; }

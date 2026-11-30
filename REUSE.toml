@@ -32,3 +32,9 @@ path = ["docs/assets/architecture*.svg", "docs/assets/project-overview.svg", "do
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 DX-TRACE contributors", "2015 konpa and Devicon contributors"]
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["public/products/food-illustrations.webp", "public/products/LICENSE.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "Microsoft Corporation"
+SPDX-License-Identifier = "MIT"
