@@ -28,11 +28,11 @@ Nền tảng DX-OS mã nguồn mở để xây ứng dụng số và kiểm ch�
 
 DX-TRACE do **Đặng Nhật Minh** và **Nguyễn Ngọc Hiếu** cùng phát triển. Cả hai là sinh viên ngành Khoa học dữ liệu tại **Trường Đại học Khoa học và Công nghệ Hà Nội (USTH)**.
 
-## Theo dấu một lô hàng
+## Tổng quan kho
 
-[![Tám lần đo cách nhau 5 phút. Ba số đo cuối là 8,4, 9,6 và 10,8 °C, vượt giới hạn 8 °C.](landing/assets/sua-005-temperature.png)](https://dxtrace.hieuds.com/docs/demo/)
+[![Kho thực hành DX-TRACE với nhịp giao nhận, ưu tiên xuất kho và hồ sơ thu hồi SUA-005](docs/assets/warehouse-overview.png)](https://dxtrace.hieuds.com/docs/demo/)
 
-**SUA-005 · Kho thực hành.** Ba điểm cuối vượt ngưỡng của lô. Trong 50 hộp đã giao, Long Biên đã trả 17. Còn 33 hộp cần thu hồi và một phiếu 12 hộp chưa giao cần xử lý riêng.
+**SUA-005 · Kho thực hành.** Trong 50 hộp đã giao, kho đã nhận trả 17 hộp và còn 33 hộp cần thu hồi.
 
 [Xem hướng dẫn thực hành](https://dxtrace.hieuds.com/docs/demo/) · [Đối chiếu dữ liệu mẫu](lib/demo.mjs) · [Kiểm tra quy tắc thu hồi](lib/domain.mjs)
 
