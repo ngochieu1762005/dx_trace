@@ -9,7 +9,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 | Phiên bản | Ghi chú | GitHub Release |
 | --- | --- | --- |
 | Chưa phát hành | [Thay đổi đang phát triển](UNRELEASED.md) | Chưa có tag |
-| **v0.3.0** | [Bản nộp OLP 2026](RELEASE_NOTES_v0.3.0.md) | [Tải v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) |
+| **v0.3.0** | [Kho vận hành và trợ lý nghiệp vụ](RELEASE_NOTES_v0.3.0.md) | [Tải v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) |
 | **v0.2.0** | [Nền tảng phát triển ứng dụng](RELEASE_NOTES_v0.2.0.md) | [Tải v0.2.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.2.0) |
 | **v0.1.0** | [AppKit, Flowable và Evidence Engine](RELEASE_NOTES_v0.1.0.md) | [Tải v0.1.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.1.0) |
 | **v0.0.7** | [Quy trình song song và API OIDC](RELEASE_NOTES_v0.0.7.md) | [Tải v0.0.7](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.0.7) |
