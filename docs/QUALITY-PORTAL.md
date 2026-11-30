@@ -38,7 +38,7 @@ and optional BPMN subset interchange.
 
 ## Run from source
 
-Requirements: Node.js 24, a clean checkout of tag v0.2.0 for the candidate demonstration.
+Requirements: Node.js 24, a clean checkout of tag v0.3.0 for the final demonstration.
 To serve the static frontend by itself:
 
 ```sh

@@ -4,7 +4,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Kiến trúc Headless Core
 
-Kiến trúc bản ứng viên v0.2.0 gồm Core, các cổng ứng dụng, APISIX và Flowable tùy chọn. [Tổng quan](../README.md#architecture) · [API](API.md) · [Vận hành](../selfhost/OPERATIONS.md).
+Kiến trúc bản nộp v0.3.0 gồm Core, các cổng ứng dụng, APISIX và Flowable tùy chọn. [Tổng quan](../README.md#architecture) · [API](API.md) · [Vận hành](../selfhost/OPERATIONS.md).
 
 ## Phân tách trách nhiệm
 

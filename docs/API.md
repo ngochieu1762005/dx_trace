@@ -95,7 +95,7 @@ Nếu chưa rõ yêu cầu trước đã được ghi hay chưa, dùng lại `re
 
 Upload dùng `FormData` gồm `file` và `entity`. Hỗ trợ PNG/JPEG/PDF đến 5 MiB, kiểm byte đầu định dạng và tính SHA-256. Không cấu hình scanner thì `scan=pending`; download trả 423. Scanner ngoài nhận byte, trả JSON `{clean:true}` khi sạch. Chưa có endpoint quét lại tự động cho tệp cũ đang pending.
 
-Barcode trả `barcode,name,brand,quantity,source,url,license`; kết quả là thông tin tham khảo, không chứng minh xuất xứ lô. Assistant mặc định trả `mode: retrieval`; khi Core có khóa Groq, có thể trả `mode: llm`. Xem [cấu hình vận hành](../selfhost/OPERATIONS.md).
+Barcode trả `barcode,name,brand,quantity,source,url,license`; kết quả là thông tin tham khảo, không chứng minh xuất xứ lô. Assistant mặc định trả `mode: retrieval`; khi Core có khóa Groq / OpenRouter, có thể trả `mode: llm`. Xem [cấu hình vận hành](../selfhost/OPERATIONS.md).
 
 ## Xử lý lỗi
 

@@ -125,11 +125,11 @@ for entry in entries:
 print("Verified", len(alternates), "paired sitemap URLs")
 
 # Both published walkthroughs must identify the candidate shown on the OLP page.
-from platform_pages import TAG, COMMIT
+from platform_pages import TAG
 
 for edition in (root/"docs", root/"docs/en"):
     demo = (edition/"demo/index.html").read_text(encoding="utf-8")
-    assert f"<code>{TAG}</code>" in demo and COMMIT in demo, (edition, "outdated walkthrough")
+    assert f"<code>{TAG}</code>" in demo and "git rev-parse" in demo, (edition, "outdated walkthrough")
     assert "<!-- SPDX-FileCopyrightText:" not in demo and "&lt;!-- SPDX-FileCopyrightText:" not in demo
 
 # The signed-in practice workspace stays in the app. Its retired public replica

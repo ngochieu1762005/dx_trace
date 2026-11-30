@@ -59,7 +59,7 @@ v0.0.5 ghi nhận 40 kiểm thử Node.js và 3 Python ở thời điểm phát 
 - Hai tài khoản/không gian không đọc hoặc sửa dữ liệu lẫn nhau.
 - Quét camera trên thiết bị dự kiến dùng; mã lạ, nhiều lô cùng barcode, ảnh thiếu sáng.
 - Phục hồi SQLite/tệp và PostgreSQL Keycloak theo [OPERATIONS](../selfhost/OPERATIONS.md).
-- Scanner, Groq và webhook với cấu hình thật nếu đưa các tích hợp này vào nghiệm thu.
+- Scanner, Groq / OpenRouter và webhook với cấu hình thật nếu đưa các tích hợp này vào nghiệm thu.
 
 ## Báo cáo kết quả
 

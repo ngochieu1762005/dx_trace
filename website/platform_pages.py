@@ -11,10 +11,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/ngochieu1762005/dx_trace"
 
-TAG = "v0.2.0"
-COMMIT = "00990ecd272648cbb6da808ab30a83d48ec163cd"
+TAG = "v0.3.0"
+
 DOWNLOAD = f"{REPO}/releases/download/{TAG}"
-SOURCE = f"{REPO}/blob/{COMMIT}"
+SOURCE = f"{REPO}/blob/{TAG}"
 
 
 def publish(out):
@@ -42,7 +42,7 @@ def publish(out):
                 heading("Quy trình và bằng chứng", "Workflow and evidence")+"<p>"+tr("Flowable điều phối xét duyệt thu hồi. AppKit thực thi quy tắc của mô hình và ghi bằng chứng khi chuyển trạng thái.","Flowable coordinates recall reviews. AppKit executes model rules and captures evidence at the transition.")+"</p>"+docs("business-decision-proof",tr("Kiểm chứng quyết định nghiệp vụ","Business Decision Proof")),
             "developers": (
                 heading("Cài ứng dụng bảo trì bằng CLI", "Install Maintenance with the CLI")
-                + "<p>" + tr("Trên Linux, chuẩn bị Node.js 24 và pnpm 11.25.0. Tải và giải nén bản ứng viên rồi làm theo hướng dẫn cài CLI dưới đây.", "On Linux, install Node.js 24 and pnpm 11.25.0. Download and extract the candidate source, then follow the CLI installation guide.") + "</p>"
+                + "<p>" + tr("Trên Linux, chuẩn bị Node.js 24 và pnpm 11.25.0. Tải và giải nén bản phát hành rồi làm theo hướng dẫn cài CLI dưới đây.", "On Linux, install Node.js 24 and pnpm 11.25.0. Download and extract the release source, then follow the CLI installation guide.") + "</p>"
                 + link(DOWNLOAD+f"/DX-TRACE-{TAG}.tar.gz", tr("Tải mã nguồn", "Download source"))
                 + " · " + link(SOURCE+"/docs/build-from-source.md", tr("Cài CLI và khởi động kho cục bộ", "Install the CLI and start the local warehouse (Vietnamese guide)"))
                 + "<p>" + tr("Giữ máy chủ cục bộ chạy ở cổng 8080. Trong terminal thứ hai, mở một thư mục làm việc trống rồi chạy:", "Keep the local server running on port 8080. Open a second terminal in an empty working directory and run:") + "</p>"
@@ -57,10 +57,9 @@ def publish(out):
             "applications": heading("Cổng truy xuất", "Trace Portal")+docs("warehouse-guide",tr("Từ nhập kho tới thu hồi","From receiving to recall"))+heading("Cổng kiểm định", "Quality Portal")+docs("recall-guide",tr("Kiểm định và xét duyệt cách ly","Inspection and quarantine review"))+heading("Ứng dụng bảo trì", "Maintenance App")+link(REPO+"/tree/main/examples/maintenance",tr("Gói khai báo, cấu trúc dữ liệu và quy trình BPMN","Maintenance manifest, schemas and BPMN")),
             "benchmarks": "<p>"+tr("Ngày 22/11/2026 · 10.000 hồ sơ ban đầu · SQLite và HTTP loopback · 5 giây mỗi mức tải. Phép đo này chưa bao gồm HTTPS, SSO và Gateway trên VPS.","22 November 2026 · 10,000 initial records · SQLite over HTTP loopback · 5 seconds per load level. VPS HTTPS, SSO and gateway latency are outside this measurement.")+'</p><table><thead><tr><th>'+tr("Đồng thời","Concurrency")+'</th><th>req/s</th><th>p95 (ms)</th><th>'+tr("Lỗi","Errors")+'</th></tr></thead><tbody>'+table+"</tbody></table>"+link(REPO+"/blob/main/docs/benchmarks/platform-after-queue.json",tr("Dữ liệu đo gốc","Measurement data"))+" · "+docs("benchmark",tr("Phương pháp đo","Method")),
             "olp": ("<p>"+tr("Đặng Nhật Minh và Nguyễn Ngọc Hiếu cùng phát triển DX-TRACE. Cả hai là sinh viên ngành Khoa học dữ liệu tại Trường Đại học Khoa học và Công nghệ Hà Nội (USTH).","Đặng Nhật Minh and Nguyễn Ngọc Hiếu developed DX-TRACE together. Both study Data Science at the University of Science and Technology of Hanoi (USTH).")+ "</p>"
-                + heading("Bản ứng viên v0.2.0", "Release candidate v0.2.0")
-                + "<p>" + tr("Phát hành ngày 27/11/2026. Đội chưa chốt phiên bản nộp thi.", "Released on 27 November 2026. The final submission version has yet to be selected.") + " · <code>" + COMMIT[:8] + "</code></p>"
-                + link(DOWNLOAD+f"/DX-TRACE-{TAG}.tar.gz",tr("Tải bản ứng viên","Download candidate source")) + " · "
-                + link(REPO+"/actions/runs/45970856284",tr("Xem CI đúng phiên bản","View CI for this commit")) + " · "
+                + heading("Bản nộp OLP v0.3.0", "Final OLP submission v0.3.0")
+                + link(DOWNLOAD+f"/DX-TRACE-{TAG}.tar.gz",tr("Tải bản phát hành","Download release source")) + " · "
+                + link(REPO+"/actions/workflows/release.yml",tr("Quy trình kiểm chứng bản phát hành","Release verification workflow")) + " · "
                 + link(DOWNLOAD+"/clean-install.log",tr("Nhật ký cài ngoài thư mục nguồn","Clean installation log"))
                 + "<p>" + link(DOWNLOAD+"/SHA256SUMS",tr("Đối chiếu mã kiểm tra SHA-256","Check SHA-256 sums")) + " · "
                 + link(SOURCE+"/docs/olp-compliance.md",tr("Đối chiếu sáu tiêu chí PoF","Six PoF criteria")) + " · "

@@ -38,7 +38,7 @@ The Core process executes warehouse rules, AppKit transitions and persisted time
 
 - The browser decodes camera QR and barcodes. Core can look up product metadata via Open Food Facts and cache the result in SQLite.
 - The optional file scanner connects Core to `scan-api` and ClamAV. Files are downloadable after a clean result.
-- The assistant searches warehouse documents by default. With a Core API key configured, it can send the query, operational statistics, alerts and matching excerpts to Groq.
+- The assistant searches warehouse documents by default. With a Core API key configured, it can send the query, operational statistics, alerts and matching excerpts to Groq / OpenRouter.
 - Local demo mode uses a loopback server and a synthetic account. Use the Docker deployment for separate services and an identity provider. The PostgreSQL migration test exercises offline export and import of business data.
 
 [API reference](api-reference.md) · [Acceptance](acceptance.md) · [Vietnamese architecture reference](../../website/content/architecture-map.md)

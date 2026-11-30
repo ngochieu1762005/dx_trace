@@ -4,7 +4,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # DX-TRACE documentation
 
-DX-TRACE v0.2.0 uses Apache APISIX as its default Compose gateway. The optional Flowable service runs independent reviews. [Integration guide](third-party-core-migration.md).
+DX-TRACE v0.3.0 uses Apache APISIX as its default Compose gateway. The optional Flowable service runs independent reviews. [Integration guide](third-party-core-migration.md).
 
 DX-TRACE is an MIT-licensed open-core platform for food supply-chain traceability, quality control and coordinated recalls. The same headless core serves a warehouse application and an independently deployed Quality Portal.
 
