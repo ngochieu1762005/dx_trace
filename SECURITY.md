@@ -29,7 +29,7 @@ Nếu lộ khóa: thu hồi/đổi khóa trước, kiểm phạm vi sử dụng,
 
 ## Tích hợp ngoài
 
-Groq có thể nhận câu hỏi, SOP và ngữ cảnh kho khi bật. Scanner nhận nội dung tệp. Webhook gửi sự kiện của workspace đã chọn, gồm cả lịch sử chưa giao; bên nhận kiểm HMAC, timestamp và chống trùng theo event ID. Quản trị viên phải kiểm đích dịch vụ, quyền dữ liệu và vòng đời bí mật trước khi bật.
+Groq / OpenRouter có thể nhận câu hỏi, SOP và ngữ cảnh kho khi bật. Scanner nhận nội dung tệp. Webhook gửi sự kiện của workspace đã chọn, gồm cả lịch sử chưa giao; bên nhận kiểm HMAC, timestamp và chống trùng theo event ID. Quản trị viên phải kiểm đích dịch vụ, quyền dữ liệu và vòng đời bí mật trước khi bật.
 
 ## Trước vận hành
 

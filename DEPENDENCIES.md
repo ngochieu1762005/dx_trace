@@ -57,11 +57,11 @@ SQLite được dùng qua `node:sqlite`, không cài driver npm hoặc ORM Drizz
 | Dịch vụ | Bắt buộc? | Dữ liệu gửi | Hành vi khi không dùng |
 | --- | --- | --- | --- |
 | Open Food Facts | Chỉ khi tra sản phẩm | Mã sản phẩm | Nhập thông tin lô thủ công; giữ nguồn/ODbL trong kết quả API |
-| Groq | Không | Câu hỏi, thống kê, cảnh báo và SOP liên quan | Trợ lý dùng trả lời cục bộ; không có mô hình LLM tự host mặc định |
+| Groq / OpenRouter | Không | Câu hỏi, thống kê, cảnh báo và SOP liên quan | Trợ lý dùng trả lời cục bộ; không có mô hình LLM tự host mặc định |
 | Scanner HTTP | Chỉ để cho tải tệp đã kiểm dịch | Nội dung tệp và token của dịch vụ | Tệp ở trạng thái cách ly; không coi là đã quét sạch |
 | Webhook HTTPS | Không | Sự kiện kiểm toán của workspace được cấu hình | Không giao sự kiện ra ngoài |
 
-Groq là dịch vụ API ngoài, không phải thư viện hoặc mô hình nguồn mở được đóng gói trong repository. Compose mặc định chưa chuyển `AI_API_KEY` vào Core; chỉ ghi biến vào `.env` chưa đủ. Cấu hình theo [OPERATIONS](selfhost/OPERATIONS.md).
+Groq / OpenRouter là dịch vụ API ngoài, không phải thư viện hoặc mô hình nguồn mở được đóng gói trong repository. Compose truyền cấu hình nhà cung cấp vào Core từ `selfhost/.env`. Cấu hình theo [OPERATIONS](selfhost/OPERATIONS.md).
 
 ## Tài sản phân phối kèm
 

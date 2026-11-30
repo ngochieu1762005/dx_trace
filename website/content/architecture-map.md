@@ -64,7 +64,7 @@ Overlay tùy chọn kết nối Core với Flowable qua `coreworkflow`; PostgreS
 | Camera và QR | Trình duyệt giải mã, đối chiếu hồ sơ kho | Mã đọc được. Dùng mã lô để phân biệt các lô của cùng sản phẩm. |
 | Open Food Facts | `GET /api/barcode/{mã} → Core → Open Food Facts` | Gửi mã sản phẩm khi bộ nhớ đệm hết hạn hoặc thiếu dữ liệu. Kết quả có thể gồm tên, nhãn hiệu và quy cách. |
 | Kiểm dịch tệp tùy chọn | `Core → scan-api → ClamAV` | Gửi nội dung tệp để quét. Tệp cần có kết quả sạch mới tải xuống được. |
-| Trợ lý Groq tùy chọn | `POST /api/assistant → Core → Groq` | Khi Core có khóa, gửi câu hỏi, số liệu, cảnh báo và trích đoạn tài liệu phù hợp. Khi chạy mặc định, trợ lý truy tìm tài liệu trong kho. |
+| Trợ lý Groq / OpenRouter tùy chọn | `POST /api/assistant → Core → Groq / OpenRouter` | Khi Core có khóa, gửi câu hỏi, số liệu, cảnh báo và trích đoạn tài liệu phù hợp. Khi chạy mặc định, trợ lý truy tìm tài liệu trong kho. |
 | Webhook tùy chọn | Worker Core → đích HTTPS đã cấu hình | Sự kiện nhật ký có chữ ký. Bên nhận đối chiếu chữ ký và chống xử lý lặp. |
 
 [Danh mục API](../../docs/API.md) · [API tích hợp OIDC](../../docs/EXTERNAL-API.md) · [Compose quét tệp](../../selfhost/compose.scanner.yaml)

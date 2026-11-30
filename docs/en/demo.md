@@ -4,9 +4,9 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Demo walkthrough
 
-## Prepare the release candidate
+## Prepare the final submission
 
-Use tag `v0.2.0` at `00990ecd272648cbb6da808ab30a83d48ec163cd`. Record the output of `git rev-parse HEAD` and select the training workspace. Use a Keycloak deployment and two authorized accounts for the approval step.
+Use tag `v0.3.0`. Record the output of `git rev-parse HEAD` and select the training workspace. Use a Keycloak deployment and two authorized accounts for the approval step.
 
 ## Suggested sequence
 

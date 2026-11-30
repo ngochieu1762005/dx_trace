@@ -10,7 +10,7 @@ Kịch bản dành cho người lần đầu xem DX-TRACE, dự kiến 12–15 p
 
 ## Chuẩn bị
 
-1. Chọn bản cần trình diễn: dùng tag `v0.2.0` cho bản ứng viên. Trong bản sao Git, chạy `git rev-parse HEAD` và đối chiếu với commit `00990ecd272648cbb6da808ab30a83d48ec163cd`. Trang tài liệu có thể được dựng từ một commit mới hơn.
+1. Dùng tag `v0.3.0`. Chạy `git rev-parse HEAD` và đối chiếu với `git rev-list -n 1 v0.3.0`.
 2. Chạy theo [README](../README.md#quick-setup). Demo cục bộ có danh tính owner, không cần Keycloak và không chứng minh SSO.
 3. Nếu trình diễn SSO/quyền, dùng bản Docker đã cấu hình và tài khoản thực của ít nhất hai vai trò. Không đưa mật khẩu vào slide hoặc repository.
 4. Kiểm tra camera/HTTPS trước buổi trình diễn. Chuẩn bị ảnh QR do chính hệ thống tạo để có phương án thay thế.
@@ -62,7 +62,7 @@ Trên bản cài v0.2.0, dùng [kịch bản AppKit CLI](demo-guide.md) để c�
 
 - Tra sản phẩm thất bại: nhập thủ công; không tuyên bố API đã trả kết quả.
 - Camera không được cấp quyền: dùng ảnh hoặc nhập mã; ghi rõ đây là phương án thay thế.
-- Không bật Groq: minh họa trợ lý cục bộ, không gọi là câu trả lời của LLM.
+- Không bật Groq / OpenRouter: minh họa trợ lý cục bộ, không gọi là câu trả lời của LLM.
 - Không cấu hình scanner: giải thích tệp bị cách ly, không minh họa tải tệp như đã quét sạch.
 
 ## Biên bản sau trình diễn
