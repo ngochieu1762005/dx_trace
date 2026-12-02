@@ -13,3 +13,14 @@ test('expiry uses workspace lots, includes the seventh day and handles an empty 
   state.lots=[];
   assert.match(ask('Lô nào hết hạn?').summary,/^0 lô/);
 });
+
+test('blocked lot answer tracks partial receipts from the workspace ledger', () => {
+  const lot = {id:'l',code:'SUA-003',unit:'hộp',status:'recall',expiry:'2027-01-01'};
+  const shipment = {lot:'l',destination:'d',quantity:50,status:'delivered',returnedQuantity:0};
+  const state = {lots:[lot], shipments:[shipment],partners:[],readings:[],
+    incidents:[{lot:'l',status:'approved',reason:'Vượt ngưỡng'}]};
+  const ask = () => warehouseContext(state,'Lô nào đang bị chặn và còn bao nhiêu hàng ngoài kho?',Date.UTC(2026,11,2));
+  assert.match(ask().rows[0].detail,/50 hộp/);
+  shipment.returnedQuantity=7;
+  assert.match(ask().rows[0].detail,/Vượt ngưỡng.*43 hộp/);
+});
