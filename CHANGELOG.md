@@ -13,7 +13,7 @@ Nhật ký thay đổi của DX-TRACE.
 - Trợ lý tra cứu lô, phiếu giao nhận, sự cố, đối tác, thiết bị và nhật ký trong kho đang mở. Câu hỏi về hạn dùng dùng trực tiếp ngày hết hạn của lô. Có thể cấu hình OpenRouter hoặc Groq cho phần diễn giải.
 - Gói phát hành gồm mã nguồn, SDK, SBOM, SHA256SUMS, nhật ký cài đặt ngoài thư mục nguồn và gói bằng chứng mô phỏng kèm khóa kiểm tra.
 
-[Ghi chú bản nộp](docs/releases/RELEASE_NOTES_v0.3.0.md)
+[Ghi chú phát hành](docs/releases/RELEASE_NOTES_v0.3.0.md)
 
 ## [0.2.0] — Developer Platform
 

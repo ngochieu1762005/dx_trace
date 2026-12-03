@@ -20,6 +20,10 @@ jobs:
         run: |
           set -euo pipefail
           tag=v0.3.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --title "DX-TRACE v0.3.0 · Kho vận hành và trợ lý nghiệp vụ" --notes-file docs/releases/RELEASE_NOTES_v0.3.0.md
+            exit 0
+          fi
           test "v$(node -p 'require("./package.json").version')" = "$tag"
           if git show-ref --verify --quiet "refs/tags/$tag"; then
             test "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA"
