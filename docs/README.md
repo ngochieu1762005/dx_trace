@@ -46,3 +46,9 @@ Bắt đầu từ [hướng dẫn dịch và chạy ngoài thư mục nguồn](b
 - Kho thực hành dùng `area=training`; kho vận hành không thêm tham số này. Giữ vùng kho trên cả yêu cầu đọc và ghi.
 - Log kiểm thử và benchmark là minh chứng trong phạm vi mô tả, không phải cam kết hệ thống không có lỗi.
 - Ghi chú phát hành cũ mô tả phiên bản tại thời điểm phát hành; không dùng làm hướng dẫn cài phiên bản mới.
+
+## Tài liệu kỹ thuật và triển khai tài liệu
+
+- [Kiến trúc Core và Flowable](architecture.md) · [Mô hình đe dọa](threat-model.md) · [Quản trị dự án](../GOVERNANCE.md).
+- [Quản trị mô hình](MODEL-GOVERNANCE.md) · [Quyền truy cập mô hình](MODEL-ACCESS.md) · [API v2](EXTERNAL-API-V2.md) · [SDK](../sdk/README.md).
+- [Nguồn cổng tài liệu, bản dịch và hướng dẫn xuất bản](../website/README.md).

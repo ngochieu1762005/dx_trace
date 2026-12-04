@@ -25,14 +25,14 @@ Chi tiết thay đổi liên phiên bản: [CHANGELOG.md](../../CHANGELOG.md).
 Để phát hành các phiên bản tiếp theo, thêm `RELEASE_NOTES_vX.Y.Z.md` vào thư mục này; workflow `.github/workflows/release.yml` sẽ sử dụng file tương ứng nếu có.
 
 
-## Chọn tệp để kiểm tra v0.2.0
+## Chọn tệp để kiểm tra v0.3.0
 
 | Tệp | Mục đích |
 | --- | --- |
-| `DX-TRACE-v0.2.0.tar.gz` | Dựng sản phẩm từ đúng mã nguồn của tag |
+| `DX-TRACE-v0.3.0.tar.gz` | Dựng sản phẩm từ đúng mã nguồn của tag |
 | `dxtrace-sdk-0.2.0.tgz` | Cài thư viện JavaScript vào dự án ứng dụng khách |
 | `DX-TRACE.spdx.json`, `SHA256SUMS` | Đối chiếu danh mục thành phần và tính toàn vẹn từng tệp |
 | `clean-install.log` | So kết quả chạy cục bộ với lần cài sạch khi phát hành |
-| Gói bằng chứng và khóa công khai mẫu | Thực hành kiểm chữ ký trên dữ liệu tổng hợp |
+| `synthetic-recall-evidence.tar.gz`, `sample-evidence-public.pem` | Thực hành kiểm chữ ký trên dữ liệu tổng hợp |
 
 Tải toàn bộ các tệp có tên trong bản kê rồi chạy `sha256sum -c SHA256SUMS`. Xem [hướng dẫn dựng và cài](../build-from-source.md) để chạy lại từ archive đã kiểm tra.

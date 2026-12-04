@@ -33,3 +33,15 @@ Mở `http://127.0.0.1:8000/` để xem trang chủ, hoặc thêm `docs/en/` đ�
 | Ô tìm kiếm, bộ lọc, phản hồi của nút | [Mã giao diện tài liệu](static/site.js) |
 
 Quy trình Documentation trên GitHub dựng lại website và cung cấp gói `dxtrace-docs-preview` cho từng pull request. [Quy trình xuất bản](content/docs-deploy.md) mô tả riêng bước đưa bản đã kiểm tra lên máy chủ.
+
+## Nguồn Markdown tiếng Việt
+
+[Xem chỉ mục tài liệu của kho](../docs/README.md) · [English sources](../docs/en/README.md)
+
+| Chủ đề | Tệp nguồn |
+| --- | --- |
+| Đánh giá và sử dụng | [Ma trận năng lực](content/capability-matrix.md) · [Thuật ngữ](content/glossary.md) · [Tài khoản và quyền](content/identity-guide.md) · [Khắc phục sự cố](content/troubleshooting.md) |
+| Nền tảng và tích hợp | [Gateway và SSO](content/gateway-sso.vi.md) · [API tích hợp](content/external-api.vi.md) · [AppKit v1](content/appkit.vi.md) · [Gói ứng dụng](content/application-bundles.vi.md) |
+| Mô hình và quy trình | [Quản trị mô hình](content/model-governance.vi.md) · [Quyền mô hình](content/model-access.vi.md) · [BPMN](content/bpmn.vi.md) · [Thực thi quy trình](content/process-runtime.vi.md) |
+| Vận hành | [PostgreSQL](content/postgres.vi.md) · [Quét tệp](content/scanner.vi.md) · [Chuỗi cung ứng](content/supply-chain.vi.md) |
+| Bản dịch ghi chú phát hành | [v0.2.0](content/release-v0.2.0.vi.md) · [v0.0.7](content/release-v0.0.7.vi.md) · [v0.0.6](content/release-v0.0.6.vi.md) · [v0.0.5](content/release-v0.0.5.vi.md) · [v0.0.4](content/release-v0.0.4.vi.md) · [v0.0.3](content/release-v0.0.3.vi.md) · [v0.0.2](content/release-v0.0.2.vi.md) |

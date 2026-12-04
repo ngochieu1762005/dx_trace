@@ -4,13 +4,13 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Hướng dẫn trình diễn và kiểm chứng
 
-[Trang chủ tài liệu](README.md) · [Ma trận minh chứng](EVIDENCE.md) · [Kiểm thử](TESTING.md)
+[Trang chủ tài liệu](README.md) · [English](en/demo.md) · [Ma trận minh chứng](EVIDENCE.md) · [Kiểm thử](TESTING.md)
 
 Kịch bản dành cho người lần đầu xem DX-TRACE, dự kiến 12–15 phút. Thực hiện trong **Kho thực hành**. Thao tác vẫn được lưu, vì vậy số liệu có thể khác bộ mẫu ban đầu; không reset dữ liệu đang dùng chỉ để khớp kịch bản.
 
 ## Chuẩn bị
 
-1. Dùng tag `v0.3.0`. Chạy `git rev-parse HEAD` và đối chiếu với `git rev-list -n 1 v0.3.0`.
+1. Dùng [bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0). Với bản sao Git, chạy `git rev-parse HEAD` và đối chiếu với `git rev-list -n 1 v0.3.0`. Với gói tải về, đối chiếu `sha256sum -c SHA256SUMS`.
 2. Chạy theo [README](../README.md#quick-setup). Demo cục bộ có danh tính owner, không cần Keycloak và không chứng minh SSO.
 3. Nếu trình diễn SSO/quyền, dùng bản Docker đã cấu hình và tài khoản thực của ít nhất hai vai trò. Không đưa mật khẩu vào slide hoặc repository.
 4. Kiểm tra camera/HTTPS trước buổi trình diễn. Chuẩn bị ảnh QR do chính hệ thống tạo để có phương án thay thế.
@@ -42,7 +42,7 @@ Kho thực hành phiên bản dữ liệu 3 có 64 lô, 184 phiếu giao nhận,
 
 Trong Tổng quan, chọn **Mở hướng dẫn diễn tập** để đến ba hồ sơ đầu. Biểu đồ giao nhận đếm số phiếu được lập theo ngày UTC. Danh sách ưu tiên xuất chỉ lấy các lô đang hoạt động, còn hàng và còn hạn.
 
-## Minh chứng ứng dụng độc lập trong v0.2.0
+## Minh chứng ứng dụng triển khai độc lập
 
 Mở `/apps/quality/` khi đã triển khai service `quality-portal` sau lớp đăng nhập. Chủ không gian cài ứng dụng từ manifest; nhân viên nhập phiếu, gửi thẩm định; tài khoản người tạo bị chặn tự phê duyệt và tài khoản quản lý **khác người** duyệt được. Đối chiếu hồ sơ trong **Nghiệp vụ mở rộng**, trên môi trường thử cô lập có thể dừng riêng giao diện thứ hai và xác nhận Core vẫn trả API thành công. [Từng bước](QUALITY-PORTAL.md).
 
@@ -50,13 +50,15 @@ Nếu chỉ chạy `npm run demo` cục bộ, chưa có service thứ hai và kh
 
 ## Kiểm chứng quyết định và gói bảo trì
 
-Từ [hồ sơ dự thi](https://dxtrace.hieuds.com/olp/), mở trang kiểm chữ ký. Kiểm gói mẫu v0.2.0 để thấy chữ ký Ed25519 hợp lệ và 6/6 tệp khớp SHA-256. Chọn kiểm bản mẫu đã sửa và chỉ ra tệp `decision.json` sai mã băm. Gói này chứa dữ liệu tổng hợp.
+Từ [hồ sơ dự thi](https://dxtrace.hieuds.com/olp/), mở trang kiểm chữ ký. Kiểm gói mẫu v0.3.0 để thấy chữ ký Ed25519 hợp lệ và 6/6 tệp khớp SHA-256. Chọn kiểm bản mẫu đã sửa và chỉ ra tệp `decision.json` sai mã băm. Gói này chứa dữ liệu tổng hợp.
 
-Trên bản cài v0.2.0, dùng [kịch bản AppKit CLI](demo-guide.md) để cài gói bảo trì, mở `/maintenance` và đối chiếu phiên bản bằng `dxtrace app list`. SDK JavaScript dùng để đọc hoặc ghi hồ sơ qua API khi ứng dụng có quyền.
+Trên bản cài v0.3.0, dùng [kịch bản AppKit CLI](demo-guide.md) để cài gói bảo trì, mở `/maintenance` và đối chiếu phiên bản bằng `dxtrace app list`. SDK JavaScript dùng để đọc hoặc ghi hồ sơ qua API khi ứng dụng có quyền.
 
 ## Đối soát bộ mẫu
 
 Ở trạng thái mẫu ban đầu, SUA-005 có Long Biên nhận 30, trả 17; Tây Hồ nhận 20, chưa trả; Thanh Xuân giữ phiếu 12 chưa giao. Còn cần nhận trả **33 hộp** và xử lý riêng phiếu 12 hộp chưa giao. Luôn đọc số hiện tại trên giao diện trước khi trình bày.
+
+![Kho thực hành v0.3.0 hiển thị số lượng đã giao, đã nhận trả và còn phải thu theo điểm nhận](assets/training-recall-v0.3.0.webp)
 
 ## Khi dịch vụ ngoài không sẵn sàng
 
@@ -68,9 +70,3 @@ Trên bản cài v0.2.0, dùng [kịch bản AppKit CLI](demo-guide.md) để c�
 ## Biên bản sau trình diễn
 
 Ghi commit, ngày, môi trường, vai trò, kịch bản đạt/chưa đạt và lỗi thực tế. Không ghi cookie, token, mật khẩu hoặc dữ liệu cá nhân. CI, demo và thử nghiệm vận hành là ba loại bằng chứng khác nhau; xem [EVIDENCE](EVIDENCE.md).
-
-## Diễn tập theo ngày thực tế trên VPS
-
-Trong `selfhost/.env`, đặt `DX_TRAINING_SESSION` thành tên mới cho mỗi buổi, ví dụ `olp-2027-11-10`, rồi chạy quy trình cập nhật VPS. Tên này là nhãn, ngày gieo mẫu là thời điểm mở Kho thực hành lần đầu. Mở kho ngay trước buổi diễn để các hạn dùng, phiếu và số đo mẫu bám theo ngày thực tế. Dùng nhãn khác khi tập trước. Những người cùng tổ chức dùng chung phiên. Xóa biến và triển khai lại để quay về kho thực hành ban đầu.
-
-Trước buổi diễn, kiểm tra hai tài khoản SSO đã xác minh email và có vai trò phù hợp, Flowable đã chạy và thiết bị thật có khóa đúng kho. Thử nhập lô, giữ hàng, tra QR, xem hồ sơ SUA-005, phê duyệt bằng tài khoản thứ hai, nhận trả và đối chiếu bằng chứng. Hỏi trợ lý về hạn dùng. Nếu trình diễn LLM, kiểm tra phản hồi thực với nhà cung cấp đã cấu hình. Khóa cảm biến thuộc phiên cũ cần được cấp lại cho thiết bị khi chuyển sang phiên diễn tập mới.

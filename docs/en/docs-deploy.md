@@ -15,11 +15,11 @@ python website/verify.py /tmp/dxtrace-docs-preview
 python -m http.server 8000 --directory /tmp/dxtrace-docs-preview
 ```
 
-## Existing VPS
+## Configured server
+
+From the repository root of the revision to publish:
 
 ```bash
-cd /opt/dx_trace
-git pull --ff-only origin main
 sudo bash website/deploy-vps.sh
 ```
 
@@ -29,7 +29,7 @@ The public docs are static and independently deployable. GitHub Pages remains op
 
 ## Check which documentation is served
 
-After deployment open the Vietnamese index and select the HDPI guide. Switch to English and check the topic is preserved. Search for SUA-005 and open a result. If the build contains the page but the domain shows an older edition, compare Caddy’s document root with the directory published by the deployment script.
+After deployment open the Vietnamese index and select the H-P-D-I guide. Switch to English and check the topic is preserved. Search for SUA-005 and open a result. If the build contains the page but the domain shows an older edition, compare Caddy’s document root with the directory published by the deployment script.
 
 ## Full source and translation status
 

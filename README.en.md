@@ -42,6 +42,16 @@ A store has already received part of a lot when an inspection fails. The warehou
 
 [Operating workflow](docs/en/operating-workflows.md) · [Quality Portal](docs/en/quality-portal.md) · [Audit verification](docs/en/audit.md)
 
+### Trace and recall a lot in v0.3.0
+
+[![SUA-005 traceability record showing delivery destinations and the lot QR label](docs/assets/training-trace-v0.3.0.webp)](docs/en/demo.md#suggested-sequence)
+
+**Lot traceability.** The QR label opens the SUA-005 record, where the operator can review the supplier, shipments and incident.
+
+[![SUA-005 recall reconciliation for Tay Ho, Long Bien and Thanh Xuan](docs/assets/training-recall-v0.3.0.webp)](docs/en/demo.md#explore-the-expanded-training-warehouse)
+
+**Recall reconciliation.** The training lot has 33 units still at delivery destinations and a separate 12-unit reservation at the warehouse.
+
 ### Reproduce the checks
 
 After installing dependencies, run these from the repository root.
@@ -59,9 +69,11 @@ Use a printed label and an HTTPS camera session to test scanning on a phone. Use
 
 ## Verify the v0.3.0 release
 
+[OLP submission evidence](https://dxtrace.hieuds.com/en/olp/) · [PoF evidence map (Vietnamese)](docs/olp-compliance.md) · [Build outside the source tree (Vietnamese)](docs/build-from-source.md)
+
 1. Download all the assets listed in `SHA256SUMS` from the [v0.3.0 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0). Run `sha256sum -c SHA256SUMS` in the download directory.
 2. Extract `DX-TRACE-v0.3.0.tar.gz`. From the extracted directory, run `bash scripts/verify-release.sh ../DX-TRACE-v0.3.0.tar.gz` on Linux with Node.js 24, pnpm 11.25.0 and port 8080 available. The check builds a separate installation and exercises the UI, CLI package lifecycle and offline evidence verification after removing the temporary source.
-3. Compare the result with the [tagged release run](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898). The [acceptance guide](docs/en/acceptance.md) describes the additional checks for a deployed system.
+3. Compare the result with the [tagged release run](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198). The [acceptance guide](docs/en/acceptance.md) describes the additional checks for a deployed system.
 
 The default Compose gateway is Apache APISIX. Flowable is an optional service for review processes. The local demo uses a single practice identity. Use a Keycloak deployment to verify sign-in and role separation with two people.
 
@@ -72,6 +84,10 @@ The evidence engine introduced in **v0.1.0** binds a business decision to its ac
 Open **Nhật ký → DX-TRACE Evidence Engine** to export signed decisions from the selected workspace. Verification requires an independently trusted public key or checkpoint; hashes or a key supplied only inside the archive do not establish trust. The browser also provides a clearly labeled **RC-2026-001 synthetic demonstration** with an inspection-tamper action. Its results are not production acceptance evidence.
 
 [Signing, export and offline verification](docs/en/business-decision-proof.md) · [Ten fault scenarios](docs/en/fault-tolerance.md) · [H-P-D-I and four principles](docs/en/hdpi.md)
+
+[![The verifier confirms Ed25519 and six matching SHA-256 hashes for synthetic decision RC-2026-001](docs/assets/release-proof-v0.3.0.webp)](https://dxtrace.hieuds.com/en/evidence/)
+
+**Check the release sample.** Verify the v0.3.0 sample in the browser, then modify the sample to see the failed hash check for `decision.json`.
 
 ## Start here
 

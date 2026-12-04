@@ -15,7 +15,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 | Kiểm chứng quyết định | Khóa công khai xác minh được chữ ký. Khi sửa dữ liệu mẫu, kết quả kiểm tra đổi sang không hợp lệ. |
 | Sao lưu và phục hồi | Bản khôi phục trong môi trường riêng mở được hồ sơ và đối chiếu được dữ liệu. |
 
-Ghi mã commit, môi trường và điều kiện kiểm cùng kết quả. [Kịch bản nghiệp vụ](../../docs/DEMO.md) · [Ma trận minh chứng](../../docs/EVIDENCE.md) · [Nghiệm thu bản triển khai](../../docs/ACCEPTANCE-2026.md)
+Ghi mã commit, môi trường và điều kiện kiểm cùng kết quả. [Hồ sơ dự thi](https://dxtrace.hieuds.com/olp/) · [Đối chiếu PoF](../../docs/olp-compliance.md) · [Kịch bản nghiệp vụ](../../docs/DEMO.md) · [Ma trận minh chứng](../../docs/EVIDENCE.md) · [Nghiệm thu bản triển khai](../../docs/ACCEPTANCE-2026.md)
 
 ## Một phép thử có thể lặp lại
 

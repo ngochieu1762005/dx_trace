@@ -6,7 +6,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Prepare the final submission
 
-Use tag `v0.3.0`. Record the output of `git rev-parse HEAD` and select the training workspace. Use a Keycloak deployment and two authorized accounts for the approval step.
+Use the [v0.3.0 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0). For a Git checkout, compare `git rev-parse HEAD` with `git rev-list -n 1 v0.3.0`. For release downloads, run `sha256sum -c SHA256SUMS`. Select the training workspace and use a Keycloak deployment with two authorized accounts for the approval step.
 
 ## Suggested sequence
 
@@ -15,8 +15,8 @@ Use tag `v0.3.0`. Record the output of `git rev-parse HEAD` and select the train
 3. Open sample recall SUA-005. Initially 50 units were delivered, 17 returned and 33 outstanding; check current values before presenting.
 4. Demonstrate an independently deployed Quality Portal and approval by a different authorized account.
 5. Preview and install the maintenance AppKit or operations bundle, then create and transition a record.
-6. Open the [competition entry](https://dxtrace.hieuds.com/en/olp/) and verify the synthetic release sample. Expect Ed25519 and six matching hashes. Verify the modified sample and identify the mismatch in `decision.json`.
-7. Run `dxtrace app list`, open `/maintenance` and show the installed version. The CLI manages the package and the JavaScript SDK accesses records through the external API.
+6. Open the [competition entry](https://dxtrace.hieuds.com/en/olp/) and verify the v0.3.0 synthetic release sample. Expect Ed25519 and six matching hashes. Verify the modified sample and identify the mismatch in `decision.json`.
+7. Run `dxtrace app list`, open `/maintenance` and show the installed version. The CLI manages the package and the JavaScript SDK accesses records through the [external API](external-api-v2.md). [Acceptance](acceptance.md) covers the checks on a deployed system.
 
 ## Explore the expanded training warehouse
 
@@ -30,6 +30,8 @@ Training data edition 3 starts with 64 lots, 184 shipments, 22 partners, 17 prob
 | **TRA-101 through TRA-104 · Green tea** | Search for the internal product barcode to find all four batches and compare expiry dates. |
 
 From the warehouse overview, **Mở hướng dẫn diễn tập** opens the case guide. The seven-day chart counts shipment records by UTC creation date. The dispatch shortlist shows the earliest-expiring active lots with stock available.
+
+![v0.3.0 training warehouse showing delivered, returned and outstanding units by destination](../assets/training-recall-v0.3.0.webp)
 
 ## Evidence
 

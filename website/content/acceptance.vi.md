@@ -16,6 +16,6 @@ Mỗi kết quả cần gắn với tag, mã commit, ngày chạy và môi trư�
 
 ## Bằng chứng có thể kiểm tra công khai
 
-Với v0.2.0, [quy trình phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898) ghi lại kết quả cài sạch và kiểm thử tích hợp. [CI của cùng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970856284) cung cấp kết quả kiểm mã nguồn, container và SBOM. Các kết quả này xác nhận môi trường được ghi trong từng lần chạy. Nghiệm thu máy chủ triển khai cần kết quả đo trực tiếp ở máy chủ đó.
+Với v0.3.0, [quy trình phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198) ghi lại kết quả cài sạch và kiểm thử tích hợp. [CI của cùng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384565220) cung cấp kết quả kiểm mã nguồn, container và SBOM. Các kết quả này xác nhận môi trường được ghi trong từng lần chạy. Nghiệm thu máy chủ triển khai cần kết quả đo trực tiếp ở máy chủ đó.
 
 [Hướng dẫn dựng từ mã nguồn](../../docs/build-from-source.md) · [Đối chiếu sáu tiêu chí PoF](../../docs/olp-compliance.md)
