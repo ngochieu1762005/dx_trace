@@ -8,6 +8,10 @@ DX-TRACE v0.3.0 uses Apache APISIX as its default Compose gateway. The optional 
 
 DX-TRACE is an MIT-licensed open-core platform for food supply-chain traceability, quality control and coordinated recalls. The same headless core serves a warehouse application and an independently deployed Quality Portal.
 
+## Evaluate the OLP 2026 release
+
+[v0.3.0 release evidence](https://dxtrace.hieuds.com/en/olp/) · [Demo walkthrough](demo.md) · [Deployment acceptance](acceptance.md)
+
 ## Explore the platform
 
 ![Current architecture](../../docs/assets/architecture-current-en.svg)

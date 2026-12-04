@@ -4,7 +4,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Đối chiếu PoF · OLP PMNM 2026
 
-Mốc điểm lấy từ [thể lệ VFOSSA 2026, mục I](https://www.vfossa.vn/tin-tuc/the-le-olp-phan-mem-nguon-mo-nam-2026-760.html). Dùng bảng theo đúng tag nộp thi. CI trên nhánh phát triển chỉ chứng minh commit được kiểm thử. Điểm do BGK xác định.
+Mốc điểm lấy từ [thể lệ VFOSSA 2026, mục I](https://vfossa.vn/tin-tuc/the-le-olp-phan-mem-nguon-mo-nam-2026-760.html). Dùng bảng theo đúng tag nộp thi. CI trên nhánh phát triển chỉ chứng minh commit được kiểm thử. Điểm do BGK xác định.
 
 | Mục | Điểm tối đa | Bằng chứng trực tiếp | Cách đối chiếu khi nộp |
 | --- | ---: | --- | --- |
@@ -17,6 +17,8 @@ Mốc điểm lấy từ [thể lệ VFOSSA 2026, mục I](https://www.vfossa.vn
 
 Chỉ tự xác nhận một hàng sau khi kiểm đủ các điều kiện trên bản nộp. Lưu URL run, Git SHA, checksum, ngày kiểm và kết quả vào hồ sơ nghiệm thu. [Checklist vận hành và SSO](ACCEPTANCE-2026.md)
 
-## Bằng chứng trên bản phát hành v0.2.0
+## Bằng chứng trên bản phát hành v0.3.0
 
-Tag v0.2.0 trỏ tới commit `00990ecd272648cbb6da808ab30a83d48ec163cd`. [Quy trình phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898) ghi kết quả đóng gói, cài sạch và kiểm thử tích hợp. [CI cùng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970856284) ghi kết quả kiểm giấy phép, phụ thuộc và container. Khi đánh giá một tag khác, đối chiếu lần chạy tương ứng với tag đó.
+[Tag v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) trỏ tới commit `ee110b36a764267885ab119c4ac754e43cb6d4c5`. [Quy trình phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198) ghi kết quả đóng gói, kiểm tra checksum, cài ngoài thư mục nguồn và chạy kiểm thử tích hợp. [CI cùng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384565220) ghi kết quả kiểm mã nguồn, giấy phép, phụ thuộc và container. Có thể kiểm lại nhật ký cài sạch và SBOM bằng các tệp đính kèm của release.
+
+[Hướng dẫn trình diễn](DEMO.md) · [Cổng hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Nghiệm thu triển khai](../website/content/acceptance.vi.md)

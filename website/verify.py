@@ -22,90 +22,84 @@ class Links(HTMLParser):
             if key in ("href","src") and value:
                 self.links.append(value)
 
-root=Path(sys.argv[1]).resolve()
-entries=json.loads((root/"docs/assets/search.json").read_text(encoding="utf-8"))
-assert len(entries)>=50
-assert len({x["path"] for x in entries})==len(entries)
-for entry in entries:
-    path=root/"docs"/entry["path"]
-    assert path.is_file(), path
-    parser=Links()
+root = Path(sys.argv[1]).resolve()
+site = "https://dxtrace.hieuds.com"
+pages = {}
+for path in root.rglob("*.html"):
+    parser = Links()
     parser.feed(path.read_text(encoding="utf-8"))
+    pages[path] = parser
+
+for path, parser in pages.items():
     for value in parser.links:
-        parsed=urlsplit(value)
-        if parsed.scheme or parsed.netloc or not parsed.path:
+        url = urlsplit(value)
+        # Sign-in is served by Caddy on the live site, outside the static build.
+        if value == f"{site}/login":
             continue
-        target=(path.parent/unquote(parsed.path)).resolve()
-        assert target.is_relative_to(root), value
-        assert target.exists(), (path,value)
-assert (root/".nojekyll").exists()
-assert (root/"docs/index.html").is_file()
-assert (root/"docs/assets/brand.svg").is_file()
-assert (root/"docs/assets/site.js").is_file()
-print("Verified",len(entries),"pages, search index and local asset links")
-
-sections=json.loads((root/"docs/assets/sections.json").read_text(encoding="utf-8"))
-assert len(sections)>len(entries), "Missing section search index"
-for entry in sections:
-    parsed=urlsplit(entry["path"])
-    path=root/"docs"/parsed.path
-    parser=Links()
-    parser.feed(path.read_text(encoding="utf-8"))
-    assert parsed.fragment in parser.ids, entry["path"]
-print("Verified",len(sections),"section anchors")
-
-english=root/"docs/en"
-en_entries=json.loads((english/"assets/search.json").read_text(encoding="utf-8"))
-assert {x["path"] for x in en_entries}=={x["path"] for x in entries}, "Locale routes differ"
-for item in en_entries:
-    path=english/item["path"]
-    content=path.read_text(encoding="utf-8")
-    assert '<html lang="en">' in content
-    parser=Links()
-    parser.feed(content)
-    for value in parser.links:
-        parsed=urlsplit(value)
-        if parsed.scheme or parsed.netloc or not parsed.path:
+        if url.netloc and url.netloc != urlsplit(site).netloc or url.scheme not in ("", "http", "https"):
             continue
-        target=(path.parent/unquote(parsed.path)).resolve()
-        assert target.is_relative_to(root) and target.exists(), (path,value)
-en_sections=json.loads((english/"assets/sections.json").read_text(encoding="utf-8"))
-for item in en_sections:
-    url=urlsplit(item["path"])
-    parser=Links()
-    parser.feed((english/url.path).read_text(encoding="utf-8"))
-    assert url.fragment in parser.ids
-assert not (root/"docs/api-explorer").exists(), "Public API Explorer must not be published"
-for path in (root/"docs").rglob("*.html"):
-    parser=Links()
-    parser.feed(path.read_text(encoding="utf-8"))
-    assert all("/docs/api-explorer" not in link and "api-explorer/" not in link for link in parser.links), path
-print("Verified",len(en_entries),"English pages; public API Explorer omitted")
+        if url.scheme and not url.netloc:
+            continue
+        link_path = unquote(url.path)
+        if url.netloc or link_path.startswith("/"):
+            target = root / link_path.lstrip("/")
+        elif link_path:
+            target = (path.parent / link_path).resolve()
+        else:
+            target = path
+        assert target.is_relative_to(root), (path, value)
+        if target.is_dir():
+            target /= "index.html"
+        assert target.is_file(), (path, value)
+        if target in pages and url.fragment:
+            assert unquote(url.fragment) in pages[target].ids, (path, value)
+print("Verified links and anchors on", len(pages), "HTML pages")
 
-# Public product pages must keep readers in the selected language, including
-# links into the handbook. The language switch is the one cross-locale link.
+def check_search(edition, lang):
+    entries = json.loads((edition / "assets/search.json").read_text(encoding="utf-8"))
+    routes = {entry["path"] for entry in entries}
+    assert len(routes) == len(entries) and len(entries) >= 50
+    for route in routes:
+        path = edition / route
+        assert path in pages, path
+        assert f'<html lang="{lang}">' in path.read_text(encoding="utf-8"), path
+    sections = json.loads((edition / "assets/sections.json").read_text(encoding="utf-8"))
+    assert len(sections) > len(entries)
+    for item in sections:
+        url = urlsplit(item["path"])
+        assert url.path in routes and unquote(url.fragment) in pages[edition / url.path].ids, item
+    print("Verified", len(routes), lang, "search pages and", len(sections), "sections")
+    return routes
+
+docs = root / "docs"
+vi_routes = check_search(docs, "vi")
+assert check_search(docs / "en", "en") == vi_routes, "Locale routes differ"
+assert (root / ".nojekyll").is_file()
+assert (docs / "index.html").is_file()
+assert (docs / "assets/brand.svg").is_file()
+assert (docs / "assets/site.js").is_file()
+assert not (docs / "api-explorer").exists(), "Public API Explorer must not be published"
+for path, parser in pages.items():
+    if path.is_relative_to(docs):
+        assert all("api-explorer/" not in link for link in parser.links), path
+
+# Product pages use the selected language in their navigation.
 for lang, prefix, alternate in (("vi", "", "/en"), ("en", "/en", "")):
     for route in ("platform", "developers", "applications", "evidence", "benchmarks", "olp"):
         page = root / prefix.strip("/") / route / "index.html"
-        content = page.read_text(encoding="utf-8")
-        assert f'<html lang="{lang}">' in content, page
-        parser = Links()
-        parser.feed(content)
+        assert f'<html lang="{lang}">' in page.read_text(encoding="utf-8"), page
         switch = f"{alternate}/{route}/"
-        assert switch in parser.links, (page, switch)
-        for value in parser.links:
+        assert switch in pages[page].links, (page, switch)
+        for value in pages[page].links:
             url = urlsplit(value)
             if url.scheme or url.netloc or not url.path.startswith("/"):
                 continue
-            target = root / unquote(url.path.lstrip("/"))
-            assert target.exists(), (page, value)
             if value == switch or url.path.startswith("/assets/"):
                 continue
             assert url.path.startswith(("/en/", "/docs/en/")) == (lang == "en"), (page, value)
 print("Verified navigation for six product pages in each language")
 
 # Every published language pair must have reciprocal sitemap entries.
-site = "https://dxtrace.hieuds.com"
 namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
              "x": "http://www.w3.org/1999/xhtml"}
 alternates = {}
@@ -119,8 +113,8 @@ for element in ET.parse(root/"sitemap.xml").findall("s:url", namespace):
     alternates[url] = links
 for links in alternates.values():
     assert all(alternates[target] == links for target in links.values()), links
-for entry in entries:
-    route = entry["path"].removesuffix("index.html")
+for route in vi_routes:
+    route = route.removesuffix("index.html")
     assert alternates[site+"/docs/"+route]["en"] == site+"/docs/en/"+route
 print("Verified", len(alternates), "paired sitemap URLs")
 
@@ -129,7 +123,7 @@ from platform_pages import TAG
 
 for edition in (root/"docs", root/"docs/en"):
     demo = (edition/"demo/index.html").read_text(encoding="utf-8")
-    assert f"<code>{TAG}</code>" in demo and "git rev-parse" in demo, (edition, "outdated walkthrough")
+    assert f"/releases/tag/{TAG}" in demo and "git rev-parse" in demo, (edition, "outdated walkthrough")
     assert "<!-- SPDX-FileCopyrightText:" not in demo and "&lt;!-- SPDX-FileCopyrightText:" not in demo
 
 # The signed-in practice workspace stays in the app. Its retired public replica

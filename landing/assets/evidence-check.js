@@ -81,7 +81,7 @@ const original = document.querySelector('#sample-check');
 const modified = document.querySelector('#sample-change');
 const sampleResult = document.querySelector('#sample-result');
 async function loadSample(name) {
-  const response = await fetch('/assets/samples/v0.2.0/' + name);
+  const response = await fetch('/assets/samples/v0.3.0/' + name);
   if (!response.ok) throw Error(translate('Không tải được gói mẫu.', 'Could not load the sample.'));
   return response.blob();
 }

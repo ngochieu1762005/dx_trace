@@ -19,11 +19,11 @@ python -m http.server 8000 --directory /tmp/dxtrace-docs-preview
 
 Chọn thư mục output chưa tồn tại. Mở /docs/intro/. Từ phiên bản portal mới, mọi CSS, JS, ảnh, font và search index nằm trong docs/assets, không cần sửa đường dẫn sau build.
 
-## VPS
+## Máy chủ đã cấu hình
+
+Từ thư mục gốc của bản sao Git đã chọn để xuất bản:
 
 ```bash
-cd /opt/dx_trace
-git pull --ff-only origin main
 sudo bash website/deploy-vps.sh
 ```
 
@@ -35,4 +35,4 @@ Settings → Pages → GitHub Actions. Workflow Documentation tạo artifact và
 
 ## Kiểm tra đúng bản tài liệu trên VPS
 
-Sau khi script triển khai hoàn tất, mở trang đầu tiếng Việt và chọn **HDPI trong vận hành kho**. Chuyển sang tiếng Anh và kiểm tra vẫn ở cùng chủ đề. Tìm SUA-005 bằng ô tìm kiếm rồi mở kết quả. Nếu bản dựng đã có trang mới nhưng tên miền còn giao diện cũ, so thư mục docs trong document root của Caddy với thư mục mà script vừa xuất bản.
+Sau khi script triển khai hoàn tất, mở trang đầu tiếng Việt và chọn **H-P-D-I trong vận hành kho**. Chuyển sang tiếng Anh và kiểm tra vẫn ở cùng chủ đề. Tìm SUA-005 bằng ô tìm kiếm rồi mở kết quả. Nếu bản dựng đã có trang mới nhưng tên miền còn giao diện cũ, so thư mục docs trong document root của Caddy với thư mục mà script vừa xuất bản.

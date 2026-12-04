@@ -48,6 +48,16 @@ Một cửa hàng đã nhận một phần lô hàng thì kết quả kiểm đ�
 
 [Hướng dẫn thao tác](docs/OPERATING-WORKFLOWS.md) · [Quyền trong Quality Portal](docs/QUALITY-PORTAL.md) · [Kiểm tra nhật ký độc lập](docs/AUDIT-EVIDENCE.md)
 
+### Truy xuất và thu hồi trên bản v0.3.0
+
+[![Hồ sơ truy xuất SUA-005, các điểm nhận và tem QR](docs/assets/training-trace-v0.3.0.webp)](docs/DEMO.md#luồng-chính)
+
+**Truy xuất lô.** Mã QR mở hồ sơ SUA-005 để đối chiếu nguồn nhập, phiếu giao nhận và sự cố của cùng lô.
+
+[![Đối soát SUA-005 tại Tây Hồ, Long Biên và Thanh Xuân](docs/assets/training-recall-v0.3.0.webp)](docs/DEMO.md#đối-soát-bộ-mẫu)
+
+**Đối soát thu hồi.** Kho mẫu còn 33 hộp tại các điểm đã nhận. Phiếu giữ 12 hộp ở kho được xử lý riêng.
+
 ### Tự kiểm tra từ mã nguồn
 
 Sau khi cài các gói phụ thuộc, chạy từng lệnh tại thư mục chứa `package.json`. Mỗi lệnh kiểm tra một ranh giới khác nhau của ứng dụng.
@@ -69,17 +79,21 @@ Bản v0.3.0 dùng APISIX làm cổng API mặc định. Dịch vụ Flowable t�
 
 1. Tải **tất cả tệp đính kèm** của [bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) vào cùng thư mục. Trên Linux, chạy `sha256sum -c SHA256SUMS`. Mỗi tệp trong bản kê phải có kết quả `OK`.
 2. Giải nén `DX-TRACE-v0.3.0.tar.gz`. Từ thư mục vừa giải nén, chạy `bash scripts/verify-release.sh ../DX-TRACE-v0.3.0.tar.gz` với Node.js 24, pnpm 11.25.0 và cổng 8080 trống. Phép thử dựng bản cài ở thư mục mới, xóa nguồn tạm rồi kiểm tra web, API và vòng đời ứng dụng.
-3. Đối chiếu kết quả với [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898). Bằng chứng SSO của lần chạy này thuộc môi trường CI. Kết quả trên máy chủ triển khai cần ghi riêng theo [tiêu chí nghiệm thu](website/content/acceptance.vi.md).
+3. Đối chiếu kết quả với [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198). Bằng chứng SSO của lần chạy này thuộc môi trường CI. Kết quả trên máy chủ triển khai cần ghi riêng theo [tiêu chí nghiệm thu](website/content/acceptance.vi.md).
 
-## AppKit và minh chứng OLP 2026
+## Hồ sơ OLP PMNM 2026
 
-[Cài ứng dụng bảo trì, nâng cấp và rollback](docs/demo-guide.md) · [Build và chạy ngoài source](docs/build-from-source.md) · [Đối chiếu 6 tiêu chí PoF](docs/olp-compliance.md) · [Nguồn trạng thái giữa Core và Flowable](docs/architecture.md)
+[Hồ sơ trên website](https://dxtrace.hieuds.com/olp/) · [Bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) · [Cài ứng dụng bảo trì, nâng cấp và rollback](docs/demo-guide.md) · [Build và chạy ngoài source](docs/build-from-source.md) · [Đối chiếu 6 tiêu chí PoF](docs/olp-compliance.md) · [Nguồn trạng thái giữa Core và Flowable](docs/architecture.md)
 
 ## Evidence Engine · Business Decision Proof
 
 Bản **v0.1.0** bổ sung hồ sơ quyết định nghiệp vụ: **ai quyết định, quyền nào được kiểm tra, phiên bản chính sách/quy trình, dữ liệu đầu vào và trạng thái trước–sau**. Snapshot được đóng dấu khi quyết định phát sinh; gói `recall-evidence.tar.gz` chứa manifest, quyết định, sự kiện, policy, BPMN, lineage, proof và chữ ký Ed25519 để kiểm tra offline.
 
 Mở **Nhật ký → DX-TRACE Evidence Engine** để tải các quyết định đã ký trong đúng kho. Nguồn tin cậy phải là khóa công khai hoặc checkpoint nhận độc lập; hash hay khóa nằm trong chính gói bằng chứng không ngăn được việc viết lại toàn bộ gói. Giao diện có mẫu **RC-2026-001** và nút sửa kết quả kiểm định, được ghi nhãn **MÔ PHỎNG**. Kiểm chứng mẫu không thay thế nghiệm thu hệ thống thật.
+
+[![Trang kiểm chứng gói mô phỏng RC-2026-001 với chữ ký Ed25519 và 6 trên 6 mã SHA-256 khớp](docs/assets/release-proof-v0.3.0.webp)](https://dxtrace.hieuds.com/evidence/)
+
+**Kiểm chữ ký và mã băm.** Trình duyệt xác minh gói tổng hợp đi kèm v0.3.0. Thử sửa mẫu để kiểm tra phản hồi khi `decision.json` bị thay đổi.
 
 [**Cấu hình ký, xuất và xác minh offline**](docs/BUSINESS-DECISION-PROOF.md) · [**10 kịch bản chịu lỗi và cách tái lập**](docs/FAULT-TOLERANCE.md) · [**H-P-D-I và bốn nguyên lý**](website/content/hdpi.md)
 
@@ -370,7 +384,7 @@ npm test
 python3 -m unittest discover -s tests -p '*_test.py'
 ```
 
-[CI của v0.2.0](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970856284) kiểm thử Node.js/Python và luồng **app → gateway-api → core** ở các mạng riêng, kiểm tra Quality Portal và tạo **SPDX 2.3 SBOM**. Kiểm thử tự động không thay thế kiểm tra camera thật, OIDC với người dùng thật, diễn tập phục hồi Keycloak hoặc benchmark toàn stack trên VPS. [Xem workflow](.github/workflows/ci.yml) · [SBOM và provenance](docs/SUPPLY-CHAIN.md).
+[CI của v0.3.0](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384565220) kiểm thử Node.js/Python và luồng **app → gateway-api → core** ở các mạng riêng, kiểm tra Quality Portal và tạo **SPDX 2.3 SBOM**. Kiểm thử tự động không thay thế kiểm tra camera thật, OIDC với người dùng thật, diễn tập phục hồi Keycloak hoặc benchmark toàn stack trên VPS. [Xem workflow](.github/workflows/ci.yml) · [SBOM và provenance](docs/SUPPLY-CHAIN.md).
 
 Bài đo cục bộ 10.000 hồ sơ ban đầu, 1/10/25 client đồng thời, 15 giây mỗi mức ghi nhận 0 lỗi trong lần đo được công bố. Không quy đổi thành số người dùng thực: bài đo loại trừ TLS, gateway, Keycloak và mạng Internet. [Phương pháp và dữ liệu gốc](docs/BENCHMARK.md) · [Ma trận minh chứng](docs/EVIDENCE.md).
 

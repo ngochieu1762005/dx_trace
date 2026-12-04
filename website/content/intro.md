@@ -10,6 +10,10 @@ Nền tảng chuyển đổi số nguồn mở cho chuỗi cung ứng, truy xu�
 
 ![Kiến trúc DX-TRACE](../../docs/assets/architecture-current.svg)
 
+## Đánh giá bản dự thi OLP 2026
+
+[Hồ sơ và tệp phát hành v0.3.0](https://dxtrace.hieuds.com/olp/) · [Kịch bản trình diễn](../../docs/DEMO.md) · [Nghiệm thu](acceptance.vi.md) · [Đối chiếu sáu tiêu chí PoF](../../docs/olp-compliance.md)
+
 ## Bắt đầu khám phá
 
 - [Bắt đầu nhanh](quickstart.md) — chạy demo cục bộ.

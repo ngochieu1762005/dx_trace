@@ -37,8 +37,11 @@ fi
 install -d -m 755 "$ROOT/assets" "$ROOT/assets/fonts" "$ROOT/en"
 install -m 644 landing/assets/{brand-lockup.svg,mark.svg,food-distribution.webp,sua-005-temperature.png,site.css,site.js,evidence-check.js} "$ROOT/assets/"
 install -m 644 landing/assets/fonts/* "$ROOT/assets/fonts/"
-install -d -m 755 "$ROOT/assets/samples/v0.2.0"
-install -m 644 "$TMP/site/assets/samples/v0.2.0/"* "$ROOT/assets/samples/v0.2.0/"
+for sample in "$TMP/site/assets/samples/"*/; do
+    version=$(basename "$sample")
+    install -d -m 755 "$ROOT/assets/samples/$version"
+    install -m 644 "$sample"* "$ROOT/assets/samples/$version/"
+done
 install -m 644 "$TMP/site/robots.txt" "$TMP/site/sitemap.xml" "$ROOT/"
 install -m 644 landing/404.html "$ROOT/404.html"
 for lang in "" en/; do

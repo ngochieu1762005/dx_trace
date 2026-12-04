@@ -13,3 +13,14 @@ For an integration, start with [External API v2](external-api-v2.md), register t
 [English README](../../README.en.md) · [Vietnamese README](../../README.md) · [English portal](https://dxtrace.hieuds.com/docs/en/) · [Vietnamese portal](https://dxtrace.hieuds.com/docs/)
 
 This directory provides curated English documentation. The Vietnamese canonical documents retain their complete technical detail; translations are maintained separately. See [Introduction](intro.md), [Quick start](quickstart.md), [API reference](api-reference.md), and [Deployment](selfhost.md).
+
+## Reference by topic
+
+| Topic | Guides |
+| --- | --- |
+| Evaluation | [Demo](demo.md) · [Evaluation](evaluation.md) · [Acceptance](acceptance.md) · [Capability matrix](capability-matrix.md) |
+| Start using DX-TRACE | [Learning paths](learning-paths.md) · [Accounts and roles](identity-guide.md) · [Glossary](glossary.md) |
+| Architecture and deployment | [Core architecture](architecture.md) · [Gateway and SSO](gateway-sso.md) · [PostgreSQL migration](postgres.md) · [Troubleshooting](troubleshooting.md) |
+| Build applications | [Codebase](codebase.md) · [Models](platform.md) · [Model governance](model-governance.md) · [Model access](model-access.md) · [BPMN](bpmn.md) · [Process runtime](process-runtime.md) |
+| Integrate | [HTTP API](api.md) · [External API v1](external-api.md) · [External API v2](external-api-v2.md) |
+| Maintain and upgrade | [Publish docs](docs-deploy.md) · [Dependencies](dependencies.md) · [Roadmap](roadmap.md) · [Changelog](changelog.md) · [Release notes](releases.md) |

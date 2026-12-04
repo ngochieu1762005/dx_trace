@@ -4,7 +4,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Ma trận minh chứng kỹ thuật
 
-Bản ứng viên v0.2.0 dùng commit `00990ecd`. [CI đúng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970856284) và [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898) ghi kết quả dựng, cài sạch và tích hợp. Các phép đo có ngày, phiên bản và môi trường riêng.
+Bản phát hành [v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) dùng commit `ee110b3`. [CI đúng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384565220) và [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198) ghi kết quả dựng, cài sạch và tích hợp. Các mục ghi phiên bản cũ bên dưới lưu phạm vi kiểm chứng của từng phép thử. [Sáu tiêu chí PoF](olp-compliance.md)
 
 | Năng lực | Mã / tài liệu | Minh chứng | Giới hạn |
 | --- | --- | --- | --- |
