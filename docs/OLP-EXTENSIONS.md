@@ -40,3 +40,6 @@ before enabling. No credentials belong in Git.
 The unified workspace now exposes a bounded accent-insensitive search across
 its already-authorized local warehouse snapshot. It is not a global
 cross-tenant search. Existing per-model record search remains available.
+
+## Secret files and lineage
+Core supports DX_S3_ACCESS_KEY_FILE, DX_S3_SECRET_KEY_FILE and FILE_SCAN_TOKEN_FILE instead of corresponding environment values. Mount operator-managed files read-only; OpenBao Agent may render them outside the repository. Restart Core after rotation. This does not provision OpenBao or automatically renew leases. The model catalog UI displays versioned declared field mappings; observed sensor lineage and decision evidence remain separate existing endpoints.

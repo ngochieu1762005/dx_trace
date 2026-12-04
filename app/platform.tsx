@@ -23,7 +23,7 @@ import {csvText} from '../lib/inventory-view.mjs';
 import {workspaceUrl} from '../public/shared/workspace.mjs';
 export default function Platform({api,role,actor,selection=''}:any){
  const [view,setView]=useState<any>({models:[],records:[],summary:{total:0,overdue:0}}),[modelId,setModelId]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[source,setSource]=useState(JSON.stringify(sample,null,2)),[plan,setPlan]=useState<any>(null),[values,setValues]=useState<any>({}),[status,setStatus]=useState('all'),[selected,setSelected]=useState(''),[reason,setReason]=useState(''),[message,setMessage]=useState('');
- const [profile,setProfile]=useState<any>(null);
+ const [profile,setProfile]=useState<any>(null),[catalog,setCatalog]=useState<any>(null);
  const [offset,setOffset]=useState(0),[search,setSearch]=useState('');
  const [bpmnXml,setBpmnXml]=useState('');
  const [appSource,setAppSource]=useState(JSON.stringify(maintenanceApp,null,2)),[appPlan,setAppPlan]=useState<any>(null);
@@ -52,7 +52,8 @@ export default function Platform({api,role,actor,selection=''}:any){
   </section>}
  {model?<><details className="panel pad"><summary>Danh mục và chất lượng dữ liệu</summary>
   <p className="muted">Thống kê trên toàn bộ hồ sơ bạn được phép đọc của mô hình đang chọn; không chỉ trang hiện tại.</p>
-  <button className="secondary" disabled={busy} onClick={()=>run(async()=>setProfile(await api('catalog/'+encodeURIComponent(model.id)+'/profile')))}>Đo độ đầy đủ dữ liệu</button>
+  <div className="actions"><button className="secondary" disabled={busy} onClick={()=>run(async()=>setProfile(await api('catalog/'+encodeURIComponent(model.id)+'/profile')))}>Đo độ đầy đủ dữ liệu</button><button className="secondary" disabled={busy} onClick={()=>run(async()=>setCatalog(await api('catalog')))}>Xem nguồn gốc trường dữ liệu</button></div>
+  {catalog?.models?.filter((m:any)=>m.id===model.id&&m.version===model.version).map((m:any)=><div key={m.id}><h3>Lineage khai báo · v{m.version}</h3><p><code>{m.lineage.input}</code> → <code>{m.lineage.storage}</code> → <code>{m.lineage.output}</code></p><div className="table-scroll"><table><thead><tr><th>Nguồn</th><th>Lưu trữ</th><th>Đầu ra</th></tr></thead><tbody>{m.lineage.fields.map((f:any)=><tr key={f.input}><td>{f.input}</td><td>{f.stored}</td><td>{f.output}</td></tr>)}</tbody></table></div><p>Đây là ánh xạ schema khai báo, không phải bằng chứng nhân quả của từng giao dịch.</p></div>)}
   {profile?.model===model.id&&profile.version===model.version&&<><p>{profile.total} hồ sơ · Cập nhật gần nhất: {profile.latest?new Date(profile.latest).toLocaleString('vi-VN'):'Chưa có dữ liệu'}</p>
   <div className="table-scroll"><table><thead><tr><th>Trường</th><th>Có dữ liệu</th><th>Thiếu</th><th>Độ đầy đủ</th></tr></thead><tbody>{profile.fields.map((f:any)=><tr key={f.key}><td>{f.label}{f.required?' *':f.conditional?' (có điều kiện)':''}</td><td>{f.present}</td><td>{f.missing}</td><td>{profile.total?Math.round(f.present/profile.total*100)+'%':'—'}</td></tr>)}</tbody></table></div></>}
  </details><section className="panel pad"><div className="actions"><label>Nghiệp vụ <select aria-label="Nghiệp vụ" value={model.id} onChange={e=>{setModelId(e.target.value);setStatus('all');setValues({});setSelected('');setOffset(0)}}>{view.models.map((m:any)=><option key={m.id} value={m.id}>{m.definition.name} · v{m.version}</option>)}</select></label><button className="secondary" onClick={exportCsv}>Xuất CSV trang này</button></div>
