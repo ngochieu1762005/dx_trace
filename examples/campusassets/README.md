@@ -7,7 +7,7 @@ From a new directory outside the source tree, copy app.yaml and schemas/, then u
 installed DX-TRACE CLI to validate and install the directory into the **training** area.
 Set DXTRACE_AREA=training and an authorized owner session (see APPKIT.md).
 Register a Keycloak client with the model allowlist pkg_campusassets_asset, training area,
-and dxtrace.records.read and dxtrace.records.write scopes according to EXTERNAL-API-V2.md. Use the exact
+and dxtrace.records.read and dxtrace.records.create scopes according to EXTERNAL-API-V2.md. Use the exact
 scope names from the gateway policy and a short-lived user access token.
 In another directory copy client.mjs, install the SDK tarball from the release
 with npm install /absolute/path/dxtrace-sdk-0.2.0.tgz and set DXTRACE_API_ORIGIN and

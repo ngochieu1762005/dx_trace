@@ -56,3 +56,21 @@ OAuth isolation acceptance must still be performed by an operator.
 Run npm test, the release CI, real scanner overlay checks, two-actor/two-tenant
 SSO acceptance, a restore drill and the hardware demo before claiming PASS.
 See ACCEPTANCE-2026.md. Do not merge or deploy a candidate before checking CI.
+
+## Compose recovery
+The host-side reconcile command pins a clean, approved Git commit and explicit
+Compose project, overlay list and service allowlist. Use a private policy JSON:
+    {"directory":"/opt/dx_trace/selfhost","commit":"APPROVED_FULL_GIT_SHA","project":"selfhost","files":["compose.yaml","compose.ubuntu-edge.yaml"],"services":["app","quality-portal"]}
+Replace the commit placeholder with the 40-character reviewed SHA and use the exact
+active overlays. Run node tools/reconcile-compose.mjs POLICY plan first.
+Run with apply only after verifying the plan. It starts existing stopped
+containers; missing or unhealthy containers require operator action. It never
+pulls images, changes desired config, upgrades, removes volumes or claims continuous
+GitOps drift correction. Use a host-side timer only after the isolated drill passes.
+Do not give the Docker socket to a web application.
+
+## Real browser proof verification
+Use the witness prove command to create proof JSON, then open the Evidence panel
+and select the proof and an independently obtained witness public key. Verification
+uses WebCrypto locally and checks receipt signature and inclusion, not the full
+decision archive semantics. Use the existing evidence CLI for full archive verification.

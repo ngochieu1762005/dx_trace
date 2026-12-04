@@ -14,3 +14,6 @@ Bản nộp đã chốt tại [v0.3.0](RELEASE_NOTES_v0.3.0.md).
 - Campus asset AppKit and external SDK example.
 
 See [acceptance boundaries](../OLP-HARDENING.md). No new tag has been issued.
+
+- Host-side pinned Compose recovery planner and opt-in restart of stopped containers.
+- Real witness inclusion proof verification via WebCrypto in the Evidence panel.
