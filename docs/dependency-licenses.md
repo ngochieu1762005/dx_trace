@@ -13,3 +13,5 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 | Phông chữ, ảnh và logo | Thông báo riêng theo tài sản | [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md), [nguồn biểu trưng](assets/LOGOS.md) |
 
 Source archive lấy từ Git. Node_modules và image được tải khi build. Bản kiểm kê npm không đại diện cho toàn bộ gói hệ điều hành trong image.
+
+Optional operator analytics: [DuckDB 1.4.3](https://pypi.org/project/duckdb/1.4.3/) (MIT), pinned in `tools/requirements-archive.txt`, separately installed for Parquet projection; not needed by Core or bundled in the source release.

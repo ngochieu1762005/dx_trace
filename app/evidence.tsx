@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: MIT
  * Copyright (c) 2026 DX-TRACE contributors. See LICENSE. */
 import React,{useRef,useState} from 'react';
+import WitnessVerifier from './witness-verifier';
 import {CheckCircle2,Download,FileCheck2,FlaskConical,RefreshCw,ShieldCheck,ShieldX} from 'lucide-react';
 import {createEvidenceDemo,tamperEvidenceDemo,verifyEvidenceDemo} from '../public/shared/evidence-demo.mjs';
 
@@ -61,6 +62,7 @@ export default function BusinessDecisionEvidence({api}:any){
    </>}
    <p className="evidence-trust">Kiểm tra gói ngoại tuyến bằng CLI với khóa công khai hoặc mốc đối chiếu nhận từ nguồn tin cậy độc lập. Khóa nằm cùng gói bằng chứng không tự tạo ra sự tin cậy.</p>
   </div>
+  <WitnessVerifier/>
   <details className="evidence-demo" open>
    <summary><FlaskConical size={18} aria-hidden="true"/>Thử phát hiện bằng chứng bị sửa<span>MÔ PHỎNG</span></summary>
    <p className="evidence-demo-disclaimer">Dữ liệu RC-2026-001 dưới đây hoàn toàn giả lập. Trình duyệt kiểm SHA-256 và Ed25519 trên mẫu tạm thời; đây không phải kết quả kiểm thử một quyết định hay hệ thống đang vận hành.</p>

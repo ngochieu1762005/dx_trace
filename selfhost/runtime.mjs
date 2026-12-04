@@ -33,6 +33,8 @@
  * SOFTWARE.
  */
 import {DatabaseSync} from 'node:sqlite';
+import {loadSecret} from '../lib/secret-file.mjs';
+import {s3Bucket,mirroredBucket} from '../lib/object-store.mjs';
 import {migratePlatform} from './migrate-platform.mjs';
 import {migrateEvidence} from './migrate-evidence.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
@@ -63,11 +65,15 @@ function objectPath(key){
  const file=path.join(dir,'objects',key);
  mkdirSync(path.dirname(file),{recursive:true,mode:0o700});return file;
 }
-const BUCKET={async put(key,bytes){const file=objectPath(key),tmp=file+'.'+randomUUID();await writeFile(tmp,new Uint8Array(bytes),{mode:0o600});await rename(tmp,file)},async get(key){try{return {body:await readFile(objectPath(key))}}catch(e){if(e.code==='ENOENT')return null;throw e}}};
+const LOCAL_BUCKET={async put(key,bytes){const file=objectPath(key),tmp=file+'.'+randomUUID();await writeFile(tmp,new Uint8Array(bytes),{mode:0o600});await rename(tmp,file)},async get(key){try{return {body:await readFile(objectPath(key))}}catch(e){if(e.code==='ENOENT')return null;throw e}}};
+const BUCKET=process.env.DX_S3_ENDPOINT?mirroredBucket(LOCAL_BUCKET,s3Bucket({
+ endpoint:process.env.DX_S3_ENDPOINT,bucket:process.env.DX_S3_BUCKET,region:process.env.DX_S3_REGION,
+ accessKey:loadSecret(process.env,'DX_S3_ACCESS_KEY'),secretKey:loadSecret(process.env,'DX_S3_SECRET_KEY')
+})):LOCAL_BUCKET;
 const provider = process.env.AI_PROVIDER || 'groq';
 if (!['groq', 'openrouter'].includes(provider)) throw new Error('AI_PROVIDER must be groq or openrouter');
 const chatKey = provider === 'openrouter' ? process.env.OPENROUTER_API_KEY : process.env.AI_API_KEY;
 
-export const env={DB,BUCKET,AI_PROVIDER:provider,AI_API_KEY:chatKey,AI_MODEL:process.env.AI_MODEL,FILE_SCAN_URL:process.env.FILE_SCAN_URL,FILE_SCAN_TOKEN:process.env.FILE_SCAN_TOKEN};
+export const env={DB,BUCKET,AI_PROVIDER:provider,AI_API_KEY:chatKey,AI_MODEL:process.env.AI_MODEL,FILE_SCAN_URL:process.env.FILE_SCAN_URL,FILE_SCAN_TOKEN:loadSecret(process.env,'FILE_SCAN_TOKEN')};
 export const identity=new AsyncLocalStorage();
 export const getSessionUser=()=>identity.getStore()??null;

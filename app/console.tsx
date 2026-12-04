@@ -41,6 +41,7 @@ import {recallImpact} from '../lib/impact.mjs';
 import Platform from './platform';
 import AuditEvidence from './audit';
 import ColdChainStatus from './cold-chain';
+import WorkspaceSearch from './workspace-search';
 import WorkQueue from './work-queue';
 import Scanner,{QRLabel} from './scanner';
 import {availableStock, filterLots, eligibleLots, csvText, searchText} from '@/lib/inventory-view.mjs';
@@ -224,6 +225,7 @@ export default function Console(){
      <div className="actions"><span className={'connection '+(err?'offline':'')} title={date(s.serverTime,true)}>{err?'Mất kết nối':'Đã đồng bộ'}</span><button className="icon" title="Làm mới" aria-label="Làm mới dữ liệu" onClick={load}><RefreshCw size={16}/></button></div>
    </header>
    <main id="warehouse-content" tabIndex={-1}>
+     <WorkspaceSearch state={s}/>
      <nav className="area-switch" aria-label="Chuyển đổi kho">
        <a href="/#overview" aria-current={!s.demo?'page':undefined}>Kho vận hành</a>
        <a href="/?area=training#overview" aria-current={s.demo?'page':undefined}>Kho thực hành</a>

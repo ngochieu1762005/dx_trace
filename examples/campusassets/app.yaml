@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+# SPDX-License-Identifier: MIT
+apiVersion: dxtrace.io/v1
+kind: Application
+metadata:
+  name: campusassets
+  version: 1.0.0
+spec:
+  requiresCore: ">=0.3.0 <1.0.0"
+  permissions: [asset:read, asset:create]
+  workflows: []
+  schemas: [schemas/asset.json]
+  routes:
+    - path: /campusassets
+      service: model-portal
+  audit:
+    enabled: true

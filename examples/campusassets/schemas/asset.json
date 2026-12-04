@@ -1,0 +1,35 @@
+{
+  "name": "Campus asset register",
+  "fields": [
+    {
+      "key": "code",
+      "label": "Asset code",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "location",
+      "label": "Room or building",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "description",
+      "label": "Description",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "owner",
+      "manager",
+      "warehouse"
+    ],
+    "create": [
+      "owner",
+      "manager"
+    ],
+    "scope": "all"
+  }
+}

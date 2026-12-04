@@ -115,7 +115,9 @@ jobs:
         run: node --check selfhost/external-api.mjs && node --check selfhost/process-timer.mjs && bash -n tools/restore-drill.sh && bash -n selfhost/scripts/update-ubuntu.sh && node --check selfhost/doctor.mjs
       - run: node selfhost/build.mjs
       - run: node --test tests/*.test.mjs
-      - run: python3 -m unittest discover -s tests -p '*_test.py'
+      - name: Install isolated optional analytics tooling
+        run: python3 -m venv "$RUNNER_TEMP/dx-analytics" && "$RUNNER_TEMP/dx-analytics/bin/pip" install -r tools/requirements-archive.txt
+      - run: '"$RUNNER_TEMP/dx-analytics/bin/python" -m unittest discover -s tests -p "*_test.py"'
   container:
     runs-on: ubuntu-latest
     steps:

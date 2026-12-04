@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+# SPDX-License-Identifier: MIT
+# Optional operator analytics tooling; no additional runtime dependencies.
+duckdb==1.4.3

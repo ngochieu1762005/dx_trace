@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+# SPDX-License-Identifier: MIT
+# Optional S3 mirror to an independently provisioned HTTPS S3-compatible endpoint.
+services:
+  core:
+    environment:
+      DX_S3_ENDPOINT: ${DX_S3_ENDPOINT:?}
+      DX_S3_BUCKET: ${DX_S3_BUCKET:?}
+      DX_S3_REGION: ${DX_S3_REGION:-us-east-1}
+      DX_S3_ACCESS_KEY: ${DX_S3_ACCESS_KEY:?}
+      DX_S3_SECRET_KEY: ${DX_S3_SECRET_KEY:?}
