@@ -28,10 +28,18 @@ export default function AppStudio({source,onChange,disabled}:Props){
    const keys=new Set(model.fields.map((f:any)=>f.key));let i=1;while(keys.has('field_'+i))i++;
    model.fields.push({key:'field_'+i,label:'Trường '+i,type:'text',required:false})
   })}>Thêm trường văn bản</button>
-  <h3>Quy trình và quyền chuyển bước</h3>
+  <h3>Thiết kế quy trình trực quan</h3>
+  <div className="table-scroll" role="region" aria-label="Sơ đồ trạng thái"><div style={{display:'flex',gap:8,flexWrap:'wrap',padding:8}}>{model.workflow.states?.map((state:string)=><span key={state} className="badge">{state===model.workflow.initial?'Bắt đầu · ':''}{state}{model.workflow.terminal?.includes(state)?' · Kết thúc':''}</span>)}</div></div>
+  <p className="muted">Chọn trạng thái đầu và cuối cho từng đường chuyển. Kiểm tra kế hoạch ở Core trước khi cài.</p>
   {model.workflow.transitions.map((edge:any,i:number)=><fieldset key={i}><legend>{edge.from} → {edge.to}</legend>
+   <div className="actions"><label>Từ<select value={edge.from} onChange={e=>edit(()=>{edge.from=e.target.value})}>{model.workflow.states?.map((s:string)=><option key={s}>{s}</option>)}</select></label>
+   <label>Đến<select value={edge.to} onChange={e=>edit(()=>{edge.to=e.target.value})}>{model.workflow.states?.map((s:string)=><option key={s}>{s}</option>)}</select></label>
+   <button type="button" className="secondary small" onClick={()=>edit(()=>{model.workflow.transitions.splice(i,1)})}>Xóa đường chuyển</button></div>
+   <label><input type="checkbox" checked={!!edge.differentActor} onChange={e=>edit(()=>{edge.differentActor=e.target.checked})}/> Người thực hiện khác người trước</label>
+   <label><input type="checkbox" checked={!!edge.reasonRequired} onChange={e=>edit(()=>{edge.reasonRequired=e.target.checked})}/> Bắt buộc ghi lý do</label>
    {Object.entries(roles).map(([role,label])=><label key={role}><input type="checkbox" checked={edge.roles?.includes(role)||false} onChange={e=>edit(()=>{
     const roles=new Set(edge.roles);if(e.target.checked)roles.add(role);else roles.delete(role);edge.roles=[...roles]
    })}/>{label}</label>)}</fieldset>)}
+  <button type="button" className="secondary" disabled={!Array.isArray(model.workflow.states)||model.workflow.states.length<2} onClick={()=>edit(()=>{model.workflow.transitions.push({from:model.workflow.states[0],to:model.workflow.states[1],roles:['owner']})})}>Thêm đường chuyển</button>
  </fieldset>;
 }
