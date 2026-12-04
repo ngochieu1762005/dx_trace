@@ -397,3 +397,5 @@ body:has(.warehouse-dialog[open]){overflow:hidden}
 
 .trace-picker {display:flex;flex:1 1 26rem;flex-wrap:wrap;gap:.5rem;min-width:0}
 .trace-picker input,.trace-picker select {flex:1 1 12rem;min-width:0;max-width:100%;width:100%}
+
+.workspace-global-search{margin:0 0 12px;padding:12px;border:1px solid var(--line,#dce3eb);border-radius:8px}.workspace-global-search label{display:block;max-width:32rem;margin:8px 0}.workspace-global-search input{width:100%}.workspace-global-search p{overflow-wrap:anywhere;margin:6px 0}

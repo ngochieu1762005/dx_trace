@@ -23,3 +23,20 @@ the transaction. Rollback/uninstall use the same existing lifecycle APIs.
 No untrusted executable UI is installed. The visual workflow form edits the
 supported declarative transition subset; the existing Core plan is still the
 validation gate.
+
+## Optional S3 object mirror
+Provision a private bucket on an S3-compatible service (for example SeaweedFS).
+Use a restricted bucket credential, trusted TLS endpoint, and the optional
+compose.object-storage.yaml overlay in the existing Compose project.
+Keep all existing overlays. The adapter signs requests with AWS Signature V4,
+verifies SHA-256 content addresses, disallows redirects, and retains local
+objects for the existing backup procedure. It mirrors new uploads; existing
+files are not automatically migrated. A failed mirror write refuses metadata
+commit. This is not distributed primary storage, and remote restore is not
+automatically part of the existing backup drill. Run real endpoint acceptance
+before enabling. No credentials belong in Git.
+
+## Workspace search
+The unified workspace now exposes a bounded accent-insensitive search across
+its already-authorized local warehouse snapshot. It is not a global
+cross-tenant search. Existing per-model record search remains available.
