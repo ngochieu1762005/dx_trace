@@ -67,13 +67,13 @@ After installing dependencies, run these from the repository root.
 
 Use a printed label and an HTTPS camera session to test scanning on a phone. Use two distinct Keycloak accounts to verify SSO and review permissions on a deployment. [Acceptance guide](docs/en/acceptance.md)
 
-## Verify the v0.3.0 release
+## Verify the v0.3.1 release
 
 [OLP submission evidence](https://dxtrace.hieuds.com/en/olp/) · [PoF evidence map (Vietnamese)](docs/olp-compliance.md) · [Build outside the source tree (Vietnamese)](docs/build-from-source.md)
 
-1. Download all the assets listed in `SHA256SUMS` from the [v0.3.0 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0). Run `sha256sum -c SHA256SUMS` in the download directory.
-2. Extract `DX-TRACE-v0.3.0.tar.gz`. From the extracted directory, run `bash scripts/verify-release.sh ../DX-TRACE-v0.3.0.tar.gz` on Linux with Node.js 24, pnpm 11.25.0 and port 8080 available. The check builds a separate installation and exercises the UI, CLI package lifecycle and offline evidence verification after removing the temporary source.
-3. Compare the result with the [tagged release run](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198). The [acceptance guide](docs/en/acceptance.md) describes the additional checks for a deployed system.
+1. Download all the assets listed in `SHA256SUMS` from the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). Run `sha256sum -c SHA256SUMS` in the download directory.
+2. Extract `DX-TRACE-v0.3.1.tar.gz`. From the extracted directory, run `bash scripts/verify-release.sh ../DX-TRACE-v0.3.1.tar.gz` on Linux with Node.js 24, pnpm 11.25.0 and port 8080 available. The check builds a separate installation and exercises the UI, CLI package lifecycle and offline evidence verification after removing the temporary source.
+3. Compare the result with the [clean-install log](https://github.com/ngochieu1762005/dx_trace/releases/download/v0.3.1/clean-install.log). The [acceptance guide](docs/en/acceptance.md) describes the additional checks for a deployed system.
 
 The default Compose gateway is Apache APISIX. Flowable is an optional service for review processes. The local demo uses a single practice identity. Use a Keycloak deployment to verify sign-in and role separation with two people.
 

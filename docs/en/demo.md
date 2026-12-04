@@ -6,7 +6,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Prepare the final submission
 
-Use the [v0.3.0 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0). For a Git checkout, compare `git rev-parse HEAD` with `git rev-list -n 1 v0.3.0`. For release downloads, run `sha256sum -c SHA256SUMS`. Select the training workspace and use a Keycloak deployment with two authorized accounts for the approval step.
+Use the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). For a Git checkout, compare `git rev-parse HEAD` with `git rev-list -n 1 v0.3.1`. For release downloads, run `sha256sum -c SHA256SUMS`. Select the training workspace and use a Keycloak deployment with two authorized accounts for the approval step.
 
 ## Suggested sequence
 

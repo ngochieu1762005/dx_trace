@@ -73,17 +73,17 @@ Sau khi cài các gói phụ thuộc, chạy từng lệnh tại thư mục ch�
 
 Kiểm tra camera bằng tem in và điện thoại qua HTTPS. Kiểm tra đăng nhập bằng hai tài khoản trên bản triển khai có Keycloak. Hai phép thử này cần thiết bị hoặc phiên đăng nhập thật. [Quy trình nghiệm thu](docs/ACCEPTANCE-2026.md)
 
-## Kiểm tra bản phát hành v0.3.0
+## Kiểm tra bản phát hành v0.3.1
 
-Bản v0.3.0 dùng APISIX làm cổng API mặc định. Dịch vụ Flowable tùy chọn xử lý quy trình thẩm định. Có thể chạy thử kho trên máy cá nhân bằng Node.js 24. Để kiểm tra đăng nhập một lần và phân quyền giữa hai người, dùng bản triển khai Docker Compose với Keycloak.
+Bản v0.3.1 dùng APISIX làm cổng API mặc định. Dịch vụ Flowable tùy chọn xử lý quy trình thẩm định. Có thể chạy thử kho trên máy cá nhân bằng Node.js 24. Để kiểm tra đăng nhập một lần và phân quyền giữa hai người, dùng bản triển khai Docker Compose với Keycloak.
 
-1. Tải **tất cả tệp đính kèm** của [bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) vào cùng thư mục. Trên Linux, chạy `sha256sum -c SHA256SUMS`. Mỗi tệp trong bản kê phải có kết quả `OK`.
-2. Giải nén `DX-TRACE-v0.3.0.tar.gz`. Từ thư mục vừa giải nén, chạy `bash scripts/verify-release.sh ../DX-TRACE-v0.3.0.tar.gz` với Node.js 24, pnpm 11.25.0 và cổng 8080 trống. Phép thử dựng bản cài ở thư mục mới, xóa nguồn tạm rồi kiểm tra web, API và vòng đời ứng dụng.
-3. Đối chiếu kết quả với [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198). Bằng chứng SSO của lần chạy này thuộc môi trường CI. Kết quả trên máy chủ triển khai cần ghi riêng theo [tiêu chí nghiệm thu](website/content/acceptance.vi.md).
+1. Tải **tất cả tệp đính kèm** của [bản phát hành v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) vào cùng thư mục. Trên Linux, chạy `sha256sum -c SHA256SUMS`. Mỗi tệp trong bản kê phải có kết quả `OK`.
+2. Giải nén `DX-TRACE-v0.3.1.tar.gz`. Từ thư mục vừa giải nén, chạy `bash scripts/verify-release.sh ../DX-TRACE-v0.3.1.tar.gz` với Node.js 24, pnpm 11.25.0 và cổng 8080 trống. Phép thử dựng bản cài ở thư mục mới, xóa nguồn tạm rồi kiểm tra web, API và vòng đời ứng dụng.
+3. Đối chiếu kết quả với [nhật ký cài ngoài thư mục nguồn](https://github.com/ngochieu1762005/dx_trace/releases/download/v0.3.1/clean-install.log). Bằng chứng SSO của lần chạy này thuộc môi trường CI. Kết quả trên máy chủ triển khai cần ghi riêng theo [tiêu chí nghiệm thu](website/content/acceptance.vi.md).
 
 ## Hồ sơ OLP PMNM 2026
 
-[Hồ sơ trên website](https://dxtrace.hieuds.com/olp/) · [Bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) · [Cài ứng dụng bảo trì, nâng cấp và rollback](docs/demo-guide.md) · [Build và chạy ngoài source](docs/build-from-source.md) · [Đối chiếu 6 tiêu chí PoF](docs/olp-compliance.md) · [Nguồn trạng thái giữa Core và Flowable](docs/architecture.md)
+[Hồ sơ trên website](https://dxtrace.hieuds.com/olp/) · [Bản phát hành v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) · [Cài ứng dụng bảo trì, nâng cấp và rollback](docs/demo-guide.md) · [Build và chạy ngoài source](docs/build-from-source.md) · [Đối chiếu 6 tiêu chí PoF](docs/olp-compliance.md) · [Nguồn trạng thái giữa Core và Flowable](docs/architecture.md)
 
 ## Evidence Engine · Business Decision Proof
 

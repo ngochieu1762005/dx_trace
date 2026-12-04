@@ -4,11 +4,12 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # DX-TRACE — Ghi chú phát hành
 
-**Bản phát hành gần nhất: v0.3.0.** Xem [changelog](../../CHANGELOG.md) để đối chiếu thay đổi giữa các tag.
+**Bản phát hành gần nhất: v0.3.1.** Xem [changelog](../../CHANGELOG.md) để đối chiếu thay đổi giữa các tag.
 
 | Phiên bản | Ghi chú | GitHub Release |
 | --- | --- | --- |
 | Chưa phát hành | [Thay đổi đang phát triển](UNRELEASED.md) | Chưa có tag |
+| **v0.3.1** | [Truy xuất lô và tài liệu song ngữ](RELEASE_NOTES_v0.3.1.md) | [Tải v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) |
 | **v0.3.0** | [Bản nộp OLP 2026](RELEASE_NOTES_v0.3.0.md) | [Tải v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) |
 | **v0.2.0** | [Nền tảng phát triển ứng dụng](RELEASE_NOTES_v0.2.0.md) | [Tải v0.2.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.2.0) |
 | **v0.1.0** | [AppKit, Flowable và Evidence Engine](RELEASE_NOTES_v0.1.0.md) | [Tải v0.1.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.1.0) |
@@ -25,11 +26,11 @@ Chi tiết thay đổi liên phiên bản: [CHANGELOG.md](../../CHANGELOG.md).
 Để phát hành các phiên bản tiếp theo, thêm `RELEASE_NOTES_vX.Y.Z.md` vào thư mục này; workflow `.github/workflows/release.yml` sẽ sử dụng file tương ứng nếu có.
 
 
-## Chọn tệp để kiểm tra v0.3.0
+## Chọn tệp để kiểm tra v0.3.1
 
 | Tệp | Mục đích |
 | --- | --- |
-| `DX-TRACE-v0.3.0.tar.gz` | Dựng sản phẩm từ đúng mã nguồn của tag |
+| `DX-TRACE-v0.3.1.tar.gz` | Dựng sản phẩm từ đúng mã nguồn của tag |
 | `dxtrace-sdk-0.2.0.tgz` | Cài thư viện JavaScript vào dự án ứng dụng khách |
 | `DX-TRACE.spdx.json`, `SHA256SUMS` | Đối chiếu danh mục thành phần và tính toàn vẹn từng tệp |
 | `clean-install.log` | So kết quả chạy cục bộ với lần cài sạch khi phát hành |

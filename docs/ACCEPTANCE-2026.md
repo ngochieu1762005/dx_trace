@@ -10,6 +10,8 @@ Ghi tag, mã commit, thời gian và môi trường cho từng kết quả. Dùn
 
 ## Nguồn và bản cài
 
+Tải [bản v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) cùng SHA256SUMS và đối chiếu với [nhật ký cài sạch của bản này](https://github.com/ngochieu1762005/dx_trace/releases/download/v0.3.1/clean-install.log).
+
 Tải [bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0), chạy `sha256sum -c SHA256SUMS` rồi làm theo [hướng dẫn dựng từ nguồn](build-from-source.md). [Lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198) và [CI cùng commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384565220) kiểm tra commit `ee110b36a764267885ab119c4ac754e43cb6d4c5` trong môi trường CI.
 
 ## Kiểm tra trên bản triển khai

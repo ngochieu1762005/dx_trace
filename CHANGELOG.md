@@ -6,6 +6,13 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 Nhật ký thay đổi của DX-TRACE.
 
+## [0.3.1] — 2026-12-05
+
+- Hồ sơ lô qua QR, đối soát hàng trả theo điểm nhận và gửi bù số đo ESP32 khi có lại Wi-Fi.
+- README song ngữ có ảnh kho thực hành. Cổng tài liệu kiểm tra liên kết, anchor, chỉ mục tìm kiếm và sitemap trong quá trình dựng.
+
+[Ghi chú v0.3.1](docs/releases/RELEASE_NOTES_v0.3.1.md)
+
 ## [0.3.0] — 2026-11-30
 
 - Kho thực hành có 64 lô và 184 phiếu giao nhận. Dùng lô SUA-005 để đối chiếu lượng đã giao, đã nhận trả và còn phải thu hồi.

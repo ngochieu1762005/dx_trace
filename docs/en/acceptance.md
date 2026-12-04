@@ -10,7 +10,11 @@ Verify TLS, issuer and callback, two real identities, same-workspace authorizati
 
 Do not mark production acceptance complete solely because CI passed.
 
-## Public evidence for v0.3.0
+## Public evidence for v0.3.1
+
+Download the [v0.3.1 assets](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) and compare the results with the [clean-install log](https://github.com/ngochieu1762005/dx_trace/releases/download/v0.3.1/clean-install.log).
+
+## Historical evidence for v0.3.0
 
 Use the [release assets](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0), the [release verification run](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198) and [CI for the same commit](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384565220) to reproduce the build and verify the archive. For a separate deployment, record the deployed revision and the observed results for SSO, permissions, tenant isolation and restore.
 

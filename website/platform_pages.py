@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/ngochieu1762005/dx_trace"
 
-TAG = "v0.3.0"
+TAG = "v0.3.1"
 
 DOWNLOAD = f"{REPO}/releases/download/{TAG}"
 SOURCE = f"{REPO}/blob/{TAG}"
@@ -59,7 +59,6 @@ def publish(out):
             "olp": ("<p>"+tr("Đặng Nhật Minh và Nguyễn Ngọc Hiếu cùng phát triển DX-TRACE. Cả hai là sinh viên ngành Khoa học dữ liệu tại Trường Đại học Khoa học và Công nghệ Hà Nội (USTH).","Đặng Nhật Minh and Nguyễn Ngọc Hiếu developed DX-TRACE together. Both study Data Science at the University of Science and Technology of Hanoi (USTH).")+ "</p>"
                 + heading(f"Bản dự thi {TAG}", f"Competition release {TAG}")
                 + link(DOWNLOAD+f"/DX-TRACE-{TAG}.tar.gz",tr("Tải bản phát hành","Download release source")) + " · "
-                + link(REPO+"/actions/runs/46384604198",tr("Lần kiểm chứng đúng tag","Verification run for this tag")) + " · "
                 + link(DOWNLOAD+"/clean-install.log",tr("Nhật ký cài ngoài thư mục nguồn","Clean installation log"))
                 + "<p>" + link(DOWNLOAD+"/SHA256SUMS",tr("Mã kiểm tra SHA-256","SHA-256 checksums")) + " · "
                 + link(DOWNLOAD+"/DX-TRACE.spdx.json", "SBOM SPDX") + " · "

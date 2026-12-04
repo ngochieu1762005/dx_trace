@@ -2,6 +2,6 @@
 SPDX-License-Identifier: MIT
 DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
-# Sau v0.3.0
+# Sau v0.3.1
 
-Bản nộp đã chốt tại [v0.3.0](RELEASE_NOTES_v0.3.0.md).
+Bản phát hành hiện tại là [v0.3.1](RELEASE_NOTES_v0.3.1.md).
