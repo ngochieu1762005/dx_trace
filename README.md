@@ -69,7 +69,7 @@ Bản v0.3.0 dùng APISIX làm cổng API mặc định. Dịch vụ Flowable t�
 
 1. Tải **tất cả tệp đính kèm** của [bản phát hành v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) vào cùng thư mục. Trên Linux, chạy `sha256sum -c SHA256SUMS`. Mỗi tệp trong bản kê phải có kết quả `OK`.
 2. Giải nén `DX-TRACE-v0.3.0.tar.gz`. Từ thư mục vừa giải nén, chạy `bash scripts/verify-release.sh ../DX-TRACE-v0.3.0.tar.gz` với Node.js 24, pnpm 11.25.0 và cổng 8080 trống. Phép thử dựng bản cài ở thư mục mới, xóa nguồn tạm rồi kiểm tra web, API và vòng đời ứng dụng.
-3. Đối chiếu kết quả với [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898). Bằng chứng SSO của lần chạy này thuộc môi trường CI. Kết quả trên máy chủ triển khai cần ghi riêng theo [tiêu chí nghiệm thu](website/content/acceptance.vi.md).
+3. Đối chiếu kết quả với [lần chạy phát hành](https://github.com/ngochieu1762005/dx_trace/actions/runs/46384604198). Bằng chứng SSO của lần chạy này thuộc môi trường CI. Kết quả trên máy chủ triển khai cần ghi riêng theo [tiêu chí nghiệm thu](website/content/acceptance.vi.md).
 
 ## AppKit và minh chứng OLP 2026
 
@@ -416,3 +416,7 @@ Mã nguồn dự án dùng [MIT](LICENSE). Thư viện, biểu trưng và [phôn
 | Nguồn mở và duy trì | [Phụ thuộc](DEPENDENCIES.md), [SBOM và attestations](docs/SUPPLY-CHAIN.md), [thành phần thứ ba](THIRD_PARTY_NOTICES.md), [đóng góp](CONTRIBUTING.md), [ứng xử](CODE_OF_CONDUCT.md), [bảo mật](SECURITY.md), [lộ trình](ROADMAP.md) |
 
 [Toàn bộ tài liệu](docs/README.md) · [↑ Mục lục](#contents)
+
+### Candidate platform hardening
+
+See [implementation and acceptance boundaries](docs/OLP-HARDENING.md) for the independent witness, non-destructive archive schedule, observed digital twin and external campus asset example. These changes are not part of the existing v0.3.0 release.
