@@ -19,6 +19,7 @@ services:
   signin:
     environment:
       OAUTH2_PROXY_PROVIDER_CA_FILES: /run/test-ca.crt
+      SSL_CERT_FILE: /run/test-ca.crt
     volumes:
       - ./.sso-test/tls/server.crt:/run/test-ca.crt:ro
   external-api:

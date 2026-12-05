@@ -182,3 +182,13 @@ print("PASS Keycloak token, external API v1/v2, APISIX, SQLite read/write, signe
 request(owner, "/api/packages/maintenance/uninstall", {"revision": 1})
 request(manager, "/maintenance", expected=404)
 print("PASS two Keycloak logins, three portals, shared tenant, protected route and owner-only uninstall")
+
+# Keep the same cookie jar to detect silent sign-in via a leftover Keycloak session.
+with owner.open(app + "/oauth2/sign_out", timeout=20) as page:
+    assert urlsplit(page.url).netloc == "id.example.invalid"
+    form = LoginForm()
+    form.feed(page.read().decode())
+    assert form.action, "Signing out must require a new Keycloak login"
+request(owner, "/oauth2/auth", expected=401)
+assert request(manager, "/api/state")["me"]["role"] == "manager"
+print("PASS logout clears the OAuth2 Proxy session and ends only that user's Keycloak session")
