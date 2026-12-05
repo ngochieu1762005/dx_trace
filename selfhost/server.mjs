@@ -63,7 +63,7 @@ if (qualityOrigin && (qualityOrigin.protocol !== 'http:' ||
  throw new Error('DX_QUALITY_PORTAL_URL must point to the private quality-portal service');
 }
 const root=fileURLToPath(new URL('./generated/web',import.meta.url));
-const mime={'.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const mime={'.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
 createServer(async(req,res)=>{
  try{
  if (localDemo && (req.headers.host !== new URL(origin).host ||
