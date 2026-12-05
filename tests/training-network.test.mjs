@@ -13,7 +13,7 @@ const now = '2026-05-02T01:00:00.000Z';
 test('training network reconciles lot, shipment, incident and sensor histories', () => {
   const state = seedDemo(initial(), now);
   assert.deepEqual([state.lots.length, state.shipments.length, state.partners.length,
-    state.devices.length, state.readings.length, state.incidents.length, state.documents.length], [64,184,22,17,344,4,6]);
+    state.devices.length, state.readings.length, state.incidents.length, state.documents.length], [64,184,22,17,344,4,18]);
   for (const table of ['lots','partners','shipments','readings','incidents','events','devices','documents']) {
     const ids = state[table].map(row => row.id);
     assert.equal(new Set(ids).size, ids.length, table);
@@ -58,4 +58,25 @@ test('upgrading an edited training workspace is repeatable and skips codes in us
   const live = initial();
   expandTraining(live, now);
   assert.deepEqual(live, initial());
+});
+
+test('training SOPs refresh unmodified samples once and preserve local documents', () => {
+  const state = seedDemo(initial(), now);
+  state.trainingEdition = 3;
+  const originalText = 'Kiểm tra nhà cung cấp, mã lô, số lượng, hạn dùng và ngưỡng bảo quản. Ưu tiên xuất lô gần hết hạn. Không xuất lô đang cách ly hoặc hết hạn.';
+  state.documents = [
+    {id:'DEMO-SOP-2',title:'SOP mẫu: nhập kho và hạn dùng',content:originalText,created:now},
+    {id:'DEMO-SOP-1',title:'SOP mẫu: xử lý thu hồi',content:'Quy trình đã sửa tại kho',created:now},
+    {id:'LOCAL-SOP',title:'Tài liệu nội bộ',content:'Dữ liệu tự thêm',created:now}
+  ];
+  expandTraining(state,'2026-06-01T00:00:00Z');
+  assert.equal(state.documents.length,19);
+  const revised = state.documents.find(doc=>doc.id==='DEMO-SOP-2');
+  assert.equal(revised.created,now);
+  assert.match(revised.content,/Ngoại lệ và chuyển xử lý/);
+  assert.equal(state.documents.find(doc=>doc.id==='DEMO-SOP-1').content,'Quy trình đã sửa tại kho');
+  assert.equal(state.documents.find(doc=>doc.id==='LOCAL-SOP').content,'Dữ liệu tự thêm');
+  assert.match(state.documents.find(doc=>doc.id==='NET-SOP-3').content,/còn 33/);
+  const after = structuredClone(state);
+  assert.deepEqual(expandTraining(state,'2026-07-01T00:00:00Z'),after);
 });

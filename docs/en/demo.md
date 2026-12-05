@@ -20,7 +20,7 @@ Use the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/ta
 
 ## Explore the expanded training warehouse
 
-Training data edition 3 starts with 64 lots, 184 shipments, 22 partners, 17 probes and 344 readings. Dates are relative to the initial seed or upgrade. Existing practice records and operator changes are retained.
+Training data edition 4 starts with 64 lots, 184 shipments, 22 partners, 17 probes, 344 readings and 18 SOPs. Dates are relative to the initial seed or upgrade. Existing practice records and operator changes are retained.
 
 | Open a case | Follow the records |
 | --- | --- |
