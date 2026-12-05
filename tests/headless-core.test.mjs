@@ -83,6 +83,27 @@ test('headless core preserves identity, isolation and integrated approvals',asyn
   assert.equal(invalid.status,401,'UUID cannot substitute for an email');
   const state=await (await api('state')).json();
   assert.equal(state.me.role,'owner');
+  assert.deepEqual(state.pendingInvitations,[]);
+  const invitedRoles={checker:'warehouse',supervisor:'manager',observer:'viewer'};
+  for(const [name,role] of Object.entries(invitedRoles)){
+   assert.equal((await api('members',{email:name+'@example.test',role})).status,200);
+  }
+  const waiting=await (await api('state?area=training')).json();
+  assert.deepEqual(waiting.pendingInvitations,[
+   {email:'checker@example.test',role:'warehouse'},
+   {email:'observer@example.test',role:'viewer'},
+   {email:'supervisor@example.test',role:'manager'}
+  ]);
+  assert.deepEqual(waiting.members.map(m=>m.email),['owner@example.test']);
+  const otherOwner=await (await api('state',undefined,'another')).json();
+  assert.deepEqual(otherOwner.pendingInvitations,[],'invitations are scoped to the organization');
+  assert.equal((await (await api('export')).json()).pendingInvitations,undefined);
+  const checker=await (await api('state',undefined,'checker')).json();
+  assert.equal(checker.me.role,'warehouse');
+  assert.equal(checker.pendingInvitations,undefined,'only the owner can view invitations');
+  const afterLogin=await (await api('state')).json();
+  assert.ok(afterLogin.members.some(m=>m.email==='checker@example.test'&&m.role==='warehouse'));
+  assert.deepEqual(afterLogin.pendingInvitations,waiting.pendingInvitations.slice(1));
   const platform=await (await api('platform')).json();
   assert.deepEqual(platform.applications.map(x=>x.id),['trace','requests']);
   const draftRes=await api('workflow',{title:'Review stock policy',content:'Shared DX-OS workflow'});
