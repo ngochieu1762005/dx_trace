@@ -260,7 +260,7 @@ async function route(req:Request){try{
   const rows=await q('SELECT payload FROM sensor_history WHERE workspace=? AND device=? ORDER BY recorded DESC,key DESC LIMIT 101 OFFSET ?',c.workspace,key||'',offset).all();
   return json({readings:rows.results.slice(0,100).map((row:any)=>JSON.parse(row.payload)),nextOffset:rows.results.length>100?offset+100:null});
  }
- if(kind==='state'&&req.method==='GET')return json(await snapshot(c));
+ if(kind==='state'&&req.method==='GET')return json(await snapshot(c,true));
  if(kind==='export'&&req.method==='GET')return new Response(JSON.stringify(await snapshot(c),null,2),{headers:{'content-type':'application/json','content-disposition':'attachment; filename="dx-trace-data.json"','cache-control':'no-store'}});
  if(kind==='barcode'&&req.method==='GET'){
   if(!/^\d{8,14}$/.test(key||''))throw new DomainError('Mã vạch gồm 8–14 chữ số',422);
