@@ -112,6 +112,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible { o
 .onboarding p,.work-context b,.guide p { color: #465263; }
 .incident-symbol,.form-error { background: #FCE8E6; color: var(--red-ink); }
 .red,.danger { color: var(--red-ink); }
+button.danger { background: #fff5f4; color: var(--red-ink); border-color: #c96760; }
+button.danger:hover { background: #FCE8E6; filter: none; }
+button.danger-solid { background: var(--red-ink); color: #fff; border-color: var(--red-ink); }
+button.danger-solid:hover { background: #741a15; border-color: #741a15; filter: none; }
 
 /* Shared hierarchy for task screens */
 :root{--ink:#202124;--muted:#556171;--line:#dce1e8;--bg:#f6f8fb}
