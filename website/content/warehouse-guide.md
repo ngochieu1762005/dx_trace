@@ -48,6 +48,10 @@ Trong Kho thực hành, tạo hai lô cùng sản phẩm với mã lô và hạn
 
 Để kiểm tra lượng giữ, nhập 50 hộp, lập phiếu giữ 12 hộp và xem lại tồn khả dụng. Nếu chưa có nghiệp vụ khác, còn 38 hộp khả dụng. Hủy phiếu trước khi giao rồi kiểm tra lại 50 hộp. Với phiếu đã giao, xem hướng dẫn nhận trả trong hồ sơ thu hồi.
 
+## In hồ sơ truy xuất lô
+
+Vào **Truy xuất**, chọn lô rồi bấm **In hồ sơ** để in A4 hoặc lưu PDF. Bản in có thông tin lô, bảng đối soát theo điểm nhận, phiếu xuất và các sự cố liên quan. Bản in ghi thời điểm đồng bộ, kèm mã QR để người có quyền mở lại hồ sơ trong đúng kho.
+
 ## Nhập văn bản từ PDF, DOCX hoặc ảnh
 
 Mở **Tài liệu → Thêm tài liệu → Nhập PDF, DOCX hoặc ảnh**. Chọn tệp tối đa 10 MB. Ảnh JPG, PNG và WebP được nhận dạng chữ (OCR) tiếng Việt và tiếng Anh ngay trên trình duyệt. Chụp rõ, đủ sáng và đặt ảnh đúng chiều. Với PDF, trình duyệt đọc tối đa 100 trang có lớp chữ. Nếu PDF chỉ có ảnh quét, dùng ảnh của từng trang để chạy OCR.
