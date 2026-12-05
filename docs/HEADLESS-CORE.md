@@ -4,7 +4,11 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Kiến trúc Headless Core
 
-Kiến trúc bản nộp v0.3.0 gồm Core, các cổng ứng dụng, APISIX và Flowable tùy chọn. [Tổng quan](../README.md#architecture) · [API](API.md) · [Vận hành](../selfhost/OPERATIONS.md).
+Headless Core chạy như một dịch vụ API riêng trong cấu hình Docker Compose. Sơ đồ cho thấy luồng từ gateway, qua kiểm quyền và thực thi nghiệp vụ, tới dữ liệu nội bộ và các tích hợp tùy chọn.
+
+![Sơ đồ Headless Core: API nội bộ, phân quyền, nghiệp vụ, dữ liệu và tích hợp tùy chọn](assets/headless-core.svg)
+
+[Sơ đồ toàn hệ thống](../README.md#architecture) · [API](API.md) · [Vận hành](../selfhost/OPERATIONS.md).
 
 ## Phân tách trách nhiệm
 
@@ -37,7 +41,7 @@ flowchart TD
 1. Caddy bỏ header danh tính/token nội bộ do client gửi. OAuth2 Proxy cung cấp danh tính sau xác thực.
 2. App chỉ kết nối appnet và dùng `DX_GATEWAY_APP_TOKEN` để gọi Gateway. Gateway giữ `DX_CORE_TOKEN` riêng và chỉ gọi Core trên privcore. Hai khóa phải khác nhau, không công bố cổng nội bộ. Caddy vẫn xử lý HTTPS và OAuth2 Proxy vẫn xác thực danh tính.
 3. Core xác định thành viên bằng danh tính, email và workspace trong DB. Vai trò ứng dụng không tự lấy từ vai trò quản trị Keycloak.
-4. Ngoại lệ OIDC là `POST /api/ingest`: Caddy đưa đến app, Core kiểm khóa đầu dò và ánh xạ workspace từ khóa đó. Tham số vùng kho không cho thiết bị đổi kho.
+4. Với `POST /api/ingest`: Caddy đưa đến app, Core kiểm khóa đầu dò và ánh xạ workspace từ khóa đó. Tham số vùng kho không cho thiết bị đổi kho. Dịch vụ thoại tùy chọn dùng `/api/device-assistant` qua App với khóa được cấp riêng.
 5. API ghi kiểm Origin khi có và từ chối `Sec-Fetch-Site: cross-site`. Các lệnh nghiệp vụ dùng mã yêu cầu chống trùng; không đưa token Core vào JavaScript frontend.
 
 `database: true` ở `/api/health` cho biết runtime có DB binding; không thay thế integrity check, kiểm tra SSO hay kiểm tra nghiệp vụ.
@@ -48,7 +52,7 @@ Một danh tính thành viên hiện thuộc một tổ chức. Người chưa c
 
 Kho truyền thống lưu JSON trong `workspaces`, lịch sử cảm biến lưu bảng riêng. Từ v0.0.5, mô hình/hồ sơ mở rộng ở `platform_models/records/commands`. Các thao tác dùng chung hàng đợi theo workspace; DB revision vẫn kiểm xung đột ngoài process. Chưa có chứng minh HA hoặc hỗ trợ nhiều writer Core trong vận hành.
 
-Tệp lưu theo SHA-256; metadata nằm trong kho. Tệp chưa có kết quả quét sạch bị chặn tải xuống. Ledger ghi lệnh thành công và webhook đọc ledger; thay đổi thành viên/cấu hình không nằm toàn bộ trong sổ lệnh này.
+Tệp lưu theo SHA-256, metadata nằm trong kho và quyền tải được kiểm theo workspace. Tệp cũ bị cách ly vẫn bị chặn tải xuống. Ledger ghi các lệnh thành công và worker webhook gửi sự kiện đã lưu; thay đổi thành viên/cấu hình không nằm toàn bộ trong sổ lệnh này.
 
 ## Các loại workflow
 

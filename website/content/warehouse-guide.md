@@ -54,6 +54,8 @@ Vào **Truy xuất**, chọn lô rồi bấm **In hồ sơ** để in A4 hoặc 
 
 ## Nhập văn bản từ PDF, DOCX hoặc ảnh
 
+![Thư viện SOP của Kho thực hành, gồm tài liệu nhập kho, cách ly và thu hồi](../../docs/assets/dxtrace-documents.webp)
+
 Mở **Tài liệu → Thêm tài liệu → Nhập PDF, DOCX hoặc ảnh**. Chọn tệp tối đa 10 MB. Ảnh JPG, PNG và WebP được nhận dạng chữ (OCR) tiếng Việt và tiếng Anh ngay trên trình duyệt. Chụp rõ, đủ sáng và đặt ảnh đúng chiều. Với PDF, trình duyệt đọc tối đa 100 trang có lớp chữ. Nếu PDF chỉ có ảnh quét, dùng ảnh của từng trang để chạy OCR.
 
 Chữ trích xuất được thêm ở cuối ô nội dung. Kiểm tra lại dấu tiếng Việt, mã lô, số lượng và ngày tháng trước khi lưu. Mỗi tài liệu lưu tối đa 20.000 ký tự. Khi lưu, ứng dụng gửi tiêu đề và nội dung bạn đã duyệt.

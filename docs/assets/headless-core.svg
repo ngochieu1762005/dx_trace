@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="674" viewBox="0 0 1240 674" role="img" aria-labelledby="title description">
+  <!-- SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+       SPDX-License-Identifier: MIT
+       DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu -->
+  <title id="title">DX-TRACE — Kiến trúc Headless Core</title>
+  <desc id="description">App và API tích hợp tùy chọn kết nối APISIX trên appnet. APISIX gửi yêu cầu đến Core trên privcore với khóa Core. Bộ định tuyến Core xác thực ngữ cảnh và quyền, thực thi nghiệp vụ kho, AppKit và bằng chứng quyết định. Core sở hữu SQLite và kho tệp. Flowable và webhook là kết nối tùy chọn.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" fill="#496b85">
+      <path d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <style>
+      text { font-family: Arial,"Liberation Sans",sans-serif; fill: #142f46; }
+      .heading { font-size: 32px; font-weight: 700; }
+      .subheading { font-size: 15px; fill: #4c6678; }
+      .label { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #38556a; }
+      .minor { font-size: 13px; fill: #38556a; }
+      .inner { fill: #fff; stroke: #b8cdd8; stroke-width: 1.3; }
+      .outer { stroke: #b8cdd8; stroke-width: 1.3; }
+      .line,.branch { fill: none; stroke: #496b85; stroke-width: 1.65; stroke-linejoin: round; }
+      .line { marker-end: url(#arrow); }
+      .optional { stroke-dasharray: 6 5; }
+      .center { text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="674" rx="18" fill="#fff"/>
+  <rect x="1" y="1" width="1238" height="672" rx="17" fill="none" stroke="#d1dee6"/>
+  <text x="54" y="59" class="heading">DX-TRACE · Headless Core</text>
+  <text x="55" y="88" class="subheading">Đường đi của yêu cầu, phân quyền nghiệp vụ và ranh giới lưu trữ trong Docker Compose</text>
+
+  <g>
+    <rect x="134" y="117" width="228" height="68" rx="10" fill="#f2f7fc" class="outer"/>
+    <rect x="493" y="117" width="254" height="68" rx="10" fill="#e2edf8" class="outer"/>
+    <rect x="878" y="117" width="228" height="68" rx="10" fill="#f2f7fc" class="outer"/>
+    <path class="line" d="M362 151H491"/>
+    <path class="line optional" d="M878 151H749"/>
+    <text x="248" y="145" class="label center">App · Cổng giao diện</text>
+    <text x="248" y="167" class="detail center">Phiên người dùng · appnet</text>
+    <text x="620" y="145" class="label center">Apache APISIX</text>
+    <text x="620" y="167" class="detail center">Policy gateway · appnet / privcore</text>
+    <text x="992" y="145" class="label center">External API v2</text>
+    <text x="992" y="167" class="detail center">JWT · Tích hợp tùy chọn</text>
+  </g>
+
+  <rect x="54" y="226" width="1132" height="303" rx="14" fill="#eef6f6" stroke="#8fb8bd" stroke-width="1.5"/>
+  <path class="line" d="M620 185V224"/>
+  <text x="639" y="209" class="minor">Khóa Core riêng · privcore</text>
+  <text x="83" y="259" class="label">Core HTTP · cổng nội bộ 8081</text>
+  <text x="1157" y="259" text-anchor="end" class="minor">GET / POST dưới /api/*</text>
+
+  <g>
+    <rect x="83" y="278" width="310" height="79" rx="9" class="inner"/>
+    <rect x="465" y="278" width="310" height="79" rx="9" class="inner"/>
+    <rect x="847" y="278" width="310" height="79" rx="9" class="inner"/>
+    <path class="line" d="M393 318H463"/>
+    <path class="line" d="M775 318H845"/>
+    <text x="102" y="308" class="label">Tiếp nhận API nội bộ</text>
+    <text x="102" y="332" class="detail">Kiểm khóa Core, tuyến và dữ liệu yêu cầu</text>
+    <text x="484" y="308" class="label">Ngữ cảnh và quyền truy cập</text>
+    <text x="484" y="332" class="detail">Danh tính / khóa thiết bị · workspace · RBAC</text>
+    <text x="866" y="308" class="label">Xử lý lệnh và truy vấn</text>
+    <text x="866" y="332" class="detail">Kiểm phiên bản và chống lệnh ghi trùng</text>
+  </g>
+
+  <g>
+    <path class="branch" d="M1002 357V383H238"/>
+    <path class="line" d="M238 383V402"/>
+    <path class="line" d="M620 383V402"/>
+    <path class="line" d="M1002 383V402"/>
+    <rect x="83" y="404" width="310" height="91" rx="9" class="inner"/>
+    <rect x="465" y="404" width="310" height="91" rx="9" class="inner"/>
+    <rect x="847" y="404" width="310" height="91" rx="9" class="inner"/>
+    <text x="102" y="433" class="label">Nghiệp vụ kho và IoT</text>
+    <text x="102" y="457" class="detail">Lô · Giao nhận · Cách ly · Thu hồi</text>
+    <text x="102" y="477" class="detail">Đo nhiệt độ và lịch sử cảm biến</text>
+    <text x="484" y="433" class="label">AppKit và quy trình</text>
+    <text x="484" y="457" class="detail">Mô hình khai báo · Hồ sơ · Công việc</text>
+    <text x="484" y="477" class="detail">Chuyển trạng thái · Worker định thời</text>
+    <text x="866" y="433" class="label">Kiểm toán và bằng chứng</text>
+    <text x="866" y="457" class="detail">Ledger · Snapshot quyết định</text>
+    <text x="866" y="477" class="detail">Xuất gói ký số · Outbox / webhook</text>
+  </g>
+
+  <g>
+    <path class="line" d="M190 529V568"/>
+    <path class="line" d="M477 529V568"/>
+    <path class="line optional" d="M764 529V568"/>
+    <path class="line optional" d="M1051 529V568"/>
+    <rect x="54" y="570" width="272" height="72" rx="9" fill="#f1f7fe" class="outer"/>
+    <rect x="341" y="570" width="272" height="72" rx="9" fill="#f1f7fe" class="outer"/>
+    <rect x="628" y="570" width="272" height="72" rx="9" fill="#f8f7ef" class="outer"/>
+    <rect x="915" y="570" width="271" height="72" rx="9" fill="#f8f7ef" class="outer"/>
+    <text x="75" y="599" class="label">SQLite WAL</text>
+    <text x="75" y="621" class="detail">Kho, cấu hình, hồ sơ và lịch sử</text>
+    <text x="362" y="599" class="label">Kho tệp riêng</text>
+    <text x="362" y="621" class="detail">Volume warehouse · theo workspace</text>
+    <text x="649" y="599" class="label">Flowable BPMN</text>
+    <text x="649" y="621" class="detail">Overlay tùy chọn · PostgreSQL riêng</text>
+    <text x="936" y="599" class="label">Webhook ký HMAC</text>
+    <text x="936" y="621" class="detail">Gửi sự kiện khi được cấu hình</text>
+  </g>
+</svg>
