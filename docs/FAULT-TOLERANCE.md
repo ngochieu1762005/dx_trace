@@ -17,11 +17,11 @@ Mục tiêu là giữ đúng bất biến nghiệp vụ khi yêu cầu lặp, ng
 | Flowable mất kết nối | Core giữ cách ly; intent bền vững, retry đối chiếu history trước khi làm lại; không đoán kết quả | `native-review-recovery`, `cold-chain-workflow`; kiểm engine thật ở workflow `third-party-core.yml` |
 | Worker chết giữa giao dịch/gửi | Rollback không để lại sự kiện nửa vời; audit đã commit còn trong outbox; lease hết hạn có thể nhận lại | `reliable-outbox` dùng SQLite thật và worker bị `SIGKILL` |
 | Sửa nhật ký hoặc bằng chứng | Verify phát hiện sai tệp, chuỗi, ràng buộc hoặc trust anchor | `audit-proof`, `business-evidence`; `evidence-demo` kiểm mẫu trình duyệt |
-| Upload mẫu EICAR | Có scanner: từ chối trước khi ghi object; scanner lỗi: trả 503; chưa scan: không tải công khai | `upload-faults`, `platform-assurance`; scanner HTTP/TCP được giả lập, ClamAV thật cần nghiệm thu riêng |
+| Tệp đính kèm | Từ chối định dạng hoặc kích thước sai trước khi lưu. Tải xuống theo phạm vi kho | `upload-faults` |
 | App khai báo quyền không hợp lệ | Core từ chối cài đặt trước khi tăng revision hoặc tạo quyền | `package-lifecycle`, `appkit`, `appkit-api` |
 | Upgrade app thất bại | Phiên bản đang dùng và dữ liệu cũ vẫn hợp lệ; rollback hợp lệ không làm mất hồ sơ | `package-lifecycle`, `application-bundle`, `platform-storage` |
 
-Các tên ở bảng tương ứng `tests/<tên>.test.mjs`. Đọc assertion của bài kiểm và log tại commit đang đánh giá; không dùng tên bài kiểm làm bằng chứng cho điều nó chưa chạy. EICAR là mẫu kiểm thử chống mã độc, không cần đưa mẫu này lên dịch vụ công khai hoặc kho vận hành.
+Các tên ở bảng tương ứng `tests/<tên>.test.mjs`. Đọc assertion của bài kiểm và log tại commit đang đánh giá; không dùng tên bài kiểm làm bằng chứng cho điều nó chưa chạy.
 
 ## Transactional outbox và worker phục hồi
 
@@ -56,7 +56,7 @@ Khi nhận 409, tải lại bản ghi, tìm kết quả của yêu cầu trướ
 
 ## Tệp tải lên và vòng đời ứng dụng
 
-`upload-faults` gửi mẫu EICAR qua API upload thật tới scanner HTTP trong bài kiểm. Nó xác nhận verdict bị chặn **trước `BUCKET.put`**, scanner unavailable trả 503 không ghi object, và tệp chưa scan không được tải về. Vì scanner trong bài kiểm là fixture, chỉ có thể khẳng định Core xử lý verdict và lỗi đúng; để khẳng định ClamAV phát hiện EICAR phải chạy overlay thật với signature đã nạp trong môi trường cô lập. [Scanner](PLATFORM-ASSURANCE.md).
+`upload-faults` kiểm tra API từ chối dữ liệu sai định dạng hoặc vượt kích thước trước khi lưu. Bài kiểm đối chiếu quyền tải giữa hai kho, header tải đính kèm và trạng thái truy cập của tệp cũ.
 
 AppKit kiểm permission khai báo trước cài đặt. Bài `package-lifecycle` thử quyền ngoài allowlist, upgrade schema không tương thích, version stale, rollback và giữ dữ liệu. Upgrade lỗi không có nghĩa cần chạy một bản sửa dữ liệu âm thầm; phiên bản đang hoạt động phải tiếp tục dùng được. [AppKit](APPKIT.md).
 
@@ -78,4 +78,4 @@ Chạy toàn bộ suite trước merge thay đổi chức năng theo [CONTRIBUTI
 
 Mỗi lần nghiệm thu cần: commit, cấu hình đang bật, môi trường, workspace thử, request/task/sample ID, trạng thái trước/sau, mã HTTP, audit/outbox/Evidence tương ứng và log đã loại bí mật. Cho mỗi sự cố, kiểm cả phản hồi lẫn dữ liệu tồn tại sau restart.
 
-Các thử nghiệm cục bộ không thay thế gián đoạn container thật, SSO với hai tài khoản, restore toàn stack, scanner thật, mất điện máy chủ hoặc đo tải. Chỉ đánh dấu một kịch bản đã đạt trên VPS khi có bằng chứng chạy ở đúng môi trường đó. [Hướng dẫn nghiệm thu](ACCEPTANCE-2026.md) · [Business Decision Proof](BUSINESS-DECISION-PROOF.md).
+Các thử nghiệm cục bộ không thay thế gián đoạn container thật, SSO với hai tài khoản, restore toàn stack, mất điện máy chủ hoặc đo tải. Chỉ đánh dấu một kịch bản đã đạt trên VPS khi có bằng chứng chạy ở đúng môi trường đó. [Hướng dẫn nghiệm thu](ACCEPTANCE-2026.md) · [Business Decision Proof](BUSINESS-DECISION-PROOF.md).

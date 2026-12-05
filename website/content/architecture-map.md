@@ -43,7 +43,7 @@ Core và cổng API nội bộ dùng cổng container 8081 và 8082. Chúng khô
 | --- | --- | --- |
 | PostgreSQL, volume `identitydata` | Keycloak qua mạng `dbnet` | Người dùng, cấu hình miền và dữ liệu danh tính |
 | SQLite WAL, `warehouse.sqlite` | Core, volume `warehouse` | Kho, thành viên, lô, giao nhận, sự cố, hồ sơ quy trình, số đo, nhật ký và bộ nhớ đệm mã vạch |
-| `objects/<workspace>/<sha256>` | Core, cùng volume `warehouse` | Nội dung tệp. Thông tin tệp và trạng thái kiểm dịch được quản lý theo kho. |
+| `objects/<workspace>/<sha256>` | Core, cùng volume `warehouse` | Nội dung tệp. Thông tin tệp được quản lý theo kho. |
 
 Nghiệp vụ kho gốc dùng trạng thái JSON trong `workspaces`. AppKit lưu mô hình, hồ sơ và kết quả lệnh trong các bảng riêng. Kho vận hành và kho thực hành là các phạm vi dữ liệu được Core phân giải khi nhận yêu cầu. Khi sao lưu, giữ cả dữ liệu Core và định danh Keycloak. [Khởi tạo dữ liệu](../../selfhost/runtime.mjs) · [Sao lưu và phục hồi](backup-restore.md)
 
@@ -63,11 +63,10 @@ Overlay tùy chọn kết nối Core với Flowable qua `coreworkflow`; PostgreS
 | --- | --- | --- |
 | Camera và QR | Trình duyệt giải mã, đối chiếu hồ sơ kho | Mã đọc được. Dùng mã lô để phân biệt các lô của cùng sản phẩm. |
 | Open Food Facts | `GET /api/barcode/{mã} → Core → Open Food Facts` | Gửi mã sản phẩm khi bộ nhớ đệm hết hạn hoặc thiếu dữ liệu. Kết quả có thể gồm tên, nhãn hiệu và quy cách. |
-| Kiểm dịch tệp tùy chọn | `Core → scan-api → ClamAV` | Gửi nội dung tệp để quét. Tệp cần có kết quả sạch mới tải xuống được. |
 | Trợ lý Groq / OpenRouter tùy chọn | `POST /api/assistant → Core → Groq / OpenRouter` | Khi Core có khóa, gửi câu hỏi, số liệu, cảnh báo và trích đoạn tài liệu phù hợp. Khi chạy mặc định, trợ lý truy tìm tài liệu trong kho. |
 | Webhook tùy chọn | Worker Core → đích HTTPS đã cấu hình | Sự kiện nhật ký có chữ ký. Bên nhận đối chiếu chữ ký và chống xử lý lặp. |
 
-[Danh mục API](../../docs/API.md) · [API tích hợp OIDC](../../docs/EXTERNAL-API.md) · [Compose quét tệp](../../selfhost/compose.scanner.yaml)
+[Danh mục API](../../docs/API.md) · [API tích hợp OIDC](../../docs/EXTERNAL-API.md)
 
 ## Kiểm chứng phạm vi triển khai
 

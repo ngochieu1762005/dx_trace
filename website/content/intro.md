@@ -36,7 +36,7 @@ Nền tảng chuyển đổi số nguồn mở cho chuỗi cung ứng, truy xu�
 
 ## Phiên bản và minh chứng
 
-Tài liệu được dựng từ mã nguồn hiện tại, không đồng nghĩa mọi thay đổi trên main đã có trong v0.3.1 hoặc đã được triển khai trên VPS. PostgreSQL có công cụ chuyển đổi được kiểm thử; runtime vẫn dùng SQLite. SSO thực tế và vận hành ClamAV cần nghiệm thu riêng. Xem [ma trận minh chứng](../../docs/EVIDENCE.md), [CI](https://github.com/ngochieu1762005/dx_trace/actions) và [releases](https://github.com/ngochieu1762005/dx_trace/releases).
+Tài liệu được dựng từ mã nguồn hiện tại, không đồng nghĩa mọi thay đổi trên main đã có trong v0.3.1 hoặc đã được triển khai trên VPS. PostgreSQL có công cụ chuyển đổi được kiểm thử; runtime vẫn dùng SQLite. SSO thực tế cần nghiệm thu riêng. Xem [ma trận minh chứng](../../docs/EVIDENCE.md), [CI](https://github.com/ngochieu1762005/dx_trace/actions) và [releases](https://github.com/ngochieu1762005/dx_trace/releases).
 
 ## Giấy phép
 

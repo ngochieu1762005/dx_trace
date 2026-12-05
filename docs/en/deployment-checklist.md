@@ -10,7 +10,7 @@ Confirm Linux, Docker Compose v2, Node 24, DNS/TLS, storage capacity and the cor
 
 ## Acceptance
 
-Check Compose configuration, internal Core health, real SSO with two accounts, workspace separation, roles, record lifecycle, audit, and recovery. Scanner and external OIDC are optional and require separate tests. Never remove production volumes.
+Check Compose configuration, internal Core health, real SSO with two accounts, workspace separation, roles, record lifecycle, audit, and recovery. Test external OIDC separately if enabled. Never remove production volumes.
 
 ## Check the public route after container startup
 

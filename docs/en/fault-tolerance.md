@@ -17,11 +17,11 @@ DX-TRACE's tests exercise business invariants under duplicate requests, concurre
 | Flowable outage | Preserve the hold, persist intent, reconcile before replay | `native-review-recovery`, `cold-chain-workflow`; real-engine integration in `third-party-core.yml` |
 | Worker death | Rollback stays atomic; committed audit remains queued; expired leases recover | `reliable-outbox` with SQLite and a worker killed by SIGKILL |
 | Tampered audit/proof | Detect file, chain, context or trust-anchor mismatch | `audit-proof`, `business-evidence`, `evidence-demo` |
-| EICAR upload | Block before object storage; scanner outage fails closed; pending files remain unavailable | `upload-faults`, `platform-assurance`; scanner fixtures, not real ClamAV acceptance |
+| Attachments | Reject unsupported formats or oversized uploads before storage; enforce workspace access on downloads | `upload-faults` |
 | Invalid app permission | Reject installation before a revision change | `package-lifecycle`, `appkit`, `appkit-api` |
 | Failed app upgrade | Keep the current valid version/data; support validated rollback | `package-lifecycle`, `application-bundle`, `platform-storage` |
 
-These names refer to `tests/<name>.test.mjs`. Read assertions and the run's log before claiming a scenario was demonstrated. EICAR is an antivirus test fixture; keep tests in an isolated workspace.
+These names refer to `tests/<name>.test.mjs`. Read assertions and the run's log before claiming a scenario was demonstrated.
 
 ## Transactional outbox
 
@@ -41,7 +41,7 @@ Task-completion intent binds `workspace + task`, actor, role and decision. A dif
 
 ## Uploads and app lifecycle
 
-The upload fault test sends the harmless EICAR fixture through the real Core API to a local scanner fixture and verifies rejection before `BUCKET.put`. Scanner failures return 503 without storage; files awaiting scanning are unavailable for download. This validates Core's policy handling. Proving ClamAV signature detection requires an isolated real scanner with loaded signatures. [Scanner guide](scanner.md).
+The upload test covers format and size validation before storage, workspace-scoped access, attachment response headers and existing file access decisions.
 
 AppKit rejects permissions outside its allowed capability set. Failed incompatible upgrades keep the previous version and records; stale revisions conflict and validated rollback preserves records. [AppKit](appkit.md).
 
@@ -57,6 +57,6 @@ node --test tests/reliable-outbox.test.mjs tests/native-review-recovery.test.mjs
   tests/platform-api.test.mjs tests/selfhost.test.mjs
 ```
 
-For acceptance, retain the commit, active configuration, synthetic workspace, request/task/sample IDs, HTTP results, before/after state and relevant audit/outbox/proof. Check persisted state after restart as well as the response. Local tests do not replace real SSO, engine interruption, scanner, whole-stack restore or host-failure testing. No extra microservices or Kubernetes are required for these invariants.
+For acceptance, retain the commit, active configuration, synthetic workspace, request/task/sample IDs, HTTP results, before/after state and relevant audit/outbox/proof. Check persisted state after restart as well as the response. Local tests do not replace real SSO, engine interruption, whole-stack restore or host-failure testing. No extra microservices or Kubernetes are required for these invariants.
 
 [CI](../../.github/workflows/ci.yml) · [Real APISIX–Flowable integration](../../.github/workflows/third-party-core.yml) · [Acceptance](acceptance.md) · [Business Decision Proof](business-decision-proof.md).

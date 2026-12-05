@@ -208,9 +208,9 @@
         "Operations and recovery"
       ],
       [
-        "scanner",
-        "docs/en/scanner.md",
-        "ClamAV and catalog"
+        "data-catalog",
+        "docs/en/data-catalog.md",
+        "Data catalog"
       ],
       [
         "postgres",

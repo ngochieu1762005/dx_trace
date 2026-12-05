@@ -96,7 +96,7 @@ export async function snapshot(c:any,includePendingInvitations=false){
   .sort((a,b)=>a.email.localeCompare(b.email));
  return {...s,revision:r.revision,me:{name:c.name,email:c.email,role:c.role},members,
   ...(showPending?{pendingInvitations}:{}),alerts:insights(s),
-  capabilities:{storage:true,uploads:!!env.BUCKET,ai:!!(env as any).AI_API_KEY,scanner:!!(env as any).FILE_SCAN_URL},
+  capabilities:{storage:true,uploads:!!env.BUCKET,ai:!!(env as any).AI_API_KEY},
   serverTime:new Date().toISOString()};
 }
 export async function change(c:any,cmd:string,b:any,key:string,evidenceContext:any={}){

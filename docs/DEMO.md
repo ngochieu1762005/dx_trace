@@ -65,7 +65,6 @@ Trên bản cài v0.3.1, dùng [kịch bản AppKit CLI](demo-guide.md) để c�
 - Tra sản phẩm thất bại: nhập thủ công; không tuyên bố API đã trả kết quả.
 - Camera không được cấp quyền: dùng ảnh hoặc nhập mã; ghi rõ đây là phương án thay thế.
 - Không bật Groq / OpenRouter: minh họa trợ lý cục bộ, không gọi là câu trả lời của LLM.
-- Không cấu hình scanner: giải thích tệp bị cách ly, không minh họa tải tệp như đã quét sạch.
 
 ## Biên bản sau trình diễn
 

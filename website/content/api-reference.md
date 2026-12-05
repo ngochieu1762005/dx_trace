@@ -45,7 +45,7 @@ Writer = owner/manager/warehouse; Manager = owner/manager. Các POST nghiệp v�
 | POST /documents | Quyền ghi | title, content |
 | POST /assistant | Phiên đăng nhập | question; mode, answer, sources |
 | POST /files | Quyền ghi | multipart file, entity; PNG/JPEG/PDF, tối đa 5 MiB |
-| GET /files/{id} | Phiên đăng nhập | Binary nếu scan=clean, nếu không 423 |
+| GET /files/{id} | Phiên đăng nhập | Tải tệp đính kèm của kho hoặc trả 423 nếu tệp không khả dụng |
 
 Devices và documents cần khóa lệnh. Upload tự sinh khóa phía Core; ingest dùng ID phép đo. Assistant không thực hiện thao tác ghi nghiệp vụ.
 

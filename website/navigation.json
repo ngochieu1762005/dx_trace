@@ -208,9 +208,9 @@
         "Vận hành và khôi phục"
       ],
       [
-        "scanner",
+        "data-catalog",
         "docs/PLATFORM-ASSURANCE.md",
-        "Quét tệp và danh mục dữ liệu"
+        "Danh mục dữ liệu"
       ],
       [
         "postgres",

@@ -23,7 +23,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 4. Kiểm đăng nhập thật bằng hai tài khoản.
 5. Kiểm kho thực hành không trộn với kho vận hành.
 6. Kiểm tạo hồ sơ, duyệt, từ chối quyền và nhật ký.
-7. Kiểm truy xuất, nhận trả và scanner nếu bật.
+7. Kiểm truy xuất, nhận trả và tải tệp đính kèm.
 
 ## Không làm trên VPS đang chạy
 

@@ -11,7 +11,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 | Empty workspace | Membership, training/live area, project volume |
 | 403 | Role, record scope, origin |
 | 409 | Current version or state |
-| 423 file | Scan status and scanner configuration |
+| 423 file | The previous attachment is unavailable. Upload a trusted copy. |
 | 503 | Upstream availability |
 
 ```bash

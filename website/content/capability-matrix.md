@@ -19,7 +19,6 @@ Bảng mô tả mã nguồn main, không tự khẳng định mọi tính năng 
 | BPMN | [Runtime](../../docs/PROCESS-RUNTIME.md) | Tập con, không phải engine BPMN đầy đủ |
 | Data Catalog | [Assurance](../../docs/PLATFORM-ASSURANCE.md) | Lineage khai báo cho model; truy vết quan sát cho cảm biến |
 | Data quality | [Governance](../../docs/MODEL-GOVERNANCE.md) | Thống kê hiện diện không phải chứng nhận dữ liệu |
-| File scanning | [Assurance](../../docs/PLATFORM-ASSURANCE.md) | Optional ClamAV, cần nghiệm thu thực |
 | PostgreSQL | [Migration](../../docs/POSTGRES-MIGRATION.md) | Import offline, Core vẫn SQLite |
 | Audit | [Audit evidence](../../docs/AUDIT-EVIDENCE.md) | Checkpoint ngoài DB để đối chiếu |
 | Supply chain | [SBOM](../../docs/SUPPLY-CHAIN.md) | CI không thay thế audit bảo mật độc lập |

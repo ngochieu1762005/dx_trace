@@ -134,7 +134,7 @@ The [VFOSSA OLP 2026 open-source competition specification, sections 1 and 4](ht
 | Policy | Isolated API Gateway with distinct service credentials |
 | Core | Node.js 24, domain rules, AppKit, process runtime, audit |
 | Storage | SQLite and content-addressed attachments |
-| Deployment | Docker Compose; optional scanner and external OIDC API |
+| Deployment | Docker Compose; optional external OIDC API |
 
 ## Platform capabilities
 
@@ -174,7 +174,7 @@ pnpm test
 python3 -m unittest discover -s tests -p '*_test.py'
 ```
 
-See [testing](docs/en/testing.md), [evidence](docs/en/evidence.md), [benchmark](docs/en/benchmark.md) and [acceptance](docs/en/acceptance.md). Main is not a published release. Core storage remains SQLite; PostgreSQL migration is an offline rehearsal. Workflow support is a subset, not full BPMN conformance. Production SSO, ClamAV and restore require deployment-specific acceptance.
+See [testing](docs/en/testing.md), [evidence](docs/en/evidence.md), [benchmark](docs/en/benchmark.md) and [acceptance](docs/en/acceptance.md). Main is not a published release. Core storage remains SQLite; PostgreSQL migration is an offline rehearsal. Workflow support is a subset, not full BPMN conformance. Production SSO and restore require deployment-specific acceptance.
 
 ## Documentation and project
 

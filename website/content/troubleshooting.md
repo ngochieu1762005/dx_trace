@@ -12,9 +12,8 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 | Kho trống | Vùng training/live, workspace, volume | Không reset dữ liệu |
 | 403 API | Vai trò, model scope, origin | Không cấp owner để bỏ qua lỗi |
 | 409 ghi hồ sơ | Version và trạng thái mới nhất | Không tăng version thủ công |
-| 423 tải file | Scan pending/blocked, scanner config | Không bỏ kiểm dịch |
+| 423 tải file | Tệp cũ chưa được phép tải | Tải lên bản hợp lệ từ nguồn tin cậy |
 | 502 barcode | Open Food Facts, nhập tay | Không tự khẳng định dữ liệu ngoài |
-| 503 scanner | Scanner service, token, timeout | Không trả clean giả |
 
 ## Lệnh kiểm tra VPS
 

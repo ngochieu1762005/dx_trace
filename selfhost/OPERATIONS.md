@@ -134,13 +134,11 @@ Rollback về trước v0.0.5 cần cả mã cũ và backup trước migration. 
 | Biến | Cách cấu hình |
 | --- | --- |
 | `WEBHOOK_URL`, `WEBHOOK_WORKSPACE`, `WEBHOOK_SECRET` | Compose đã truyền vào Core; HTTPS, secret ít nhất 32 ký tự, một workspace mỗi worker. [Hợp đồng webhook](../docs/PLATFORM.md#nhật-ký-và-webhook). |
-| `FILE_SCAN_URL`, `FILE_SCAN_TOKEN` | Compose đã truyền vào Core; dịch vụ do người triển khai cung cấp, nhận byte tệp và trả `{clean:true}`. |
 | `AI_PROVIDER`, `AI_MODEL` | Core hỗ trợ `groq` (mặc định) và `openrouter`. |
 | `OPENROUTER_API_KEY`, `AI_API_KEY` | Khóa riêng cho OpenRouter và Groq tương ứng. Thiếu khóa của nhà cung cấp đã chọn thì trợ lý tra cứu cục bộ. |
 
 Để dùng OpenRouter, đặt `AI_PROVIDER=openrouter` và `OPENROUTER_API_KEY` trong `selfhost/.env` (quyền 600), rồi triển khai lại Core. Để trống `AI_MODEL` để dùng `openrouter/auto` hoặc đặt mã model OpenRouter. Câu hỏi, thống kê kho, cảnh báo và trích đoạn SOP được gửi tới nhà cung cấp khi hỏi trợ lý.
 
-Không có scanner thì tệp mới bị cách ly và không tải xuống; bật scanner không tự quét lại tệp cũ.
 
 ## 7. Chẩn đoán
 
@@ -151,7 +149,7 @@ Không có scanner thì tệp mới bị cách ly và không tải xuống; bậ
 | signin không có `sh` | Dùng `docker inspect` và lọc đúng tên biến không nhạy cảm; không dump toàn bộ environment |
 | Kho trống | Vùng kho, email lời mời trước đăng nhập lần đầu, project Compose/volume |
 | Migration lỗi | Giữ backup, dừng ghi; đọc lỗi Core, không xóa DB hoặc volume |
-| File 423 | Chưa quét sạch; kiểm dịch vụ scanner, không bỏ chặn để tải xuống |
+| File 423 | Tệp cũ chưa được phép tải. Tải lên bản hợp lệ từ nguồn tin cậy |
 | 409 / 503 | Tải lại hồ sơ hoặc thử lại có giãn cách đúng mã yêu cầu; không tự bỏ version guard |
 
 ### Cập nhật dự án Ubuntu đang chạy và bật ký Evidence
