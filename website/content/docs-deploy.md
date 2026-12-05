@@ -35,4 +35,4 @@ Settings → Pages → GitHub Actions. Workflow Documentation tạo artifact và
 
 ## Kiểm tra đúng bản tài liệu trên VPS
 
-Sau khi script triển khai hoàn tất, mở trang đầu tiếng Việt và chọn **H-P-D-I trong vận hành kho**. Chuyển sang tiếng Anh và kiểm tra vẫn ở cùng chủ đề. Tìm SUA-005 bằng ô tìm kiếm rồi mở kết quả. Nếu bản dựng đã có trang mới nhưng tên miền còn giao diện cũ, so thư mục docs trong document root của Caddy với thư mục mà script vừa xuất bản.
+Trước khi chạy script, ghi mã commit bằng `git rev-parse --short=7 HEAD`. Sau khi xuất bản, mở [trang tài liệu](https://dxtrace.hieuds.com/docs/) và so mã đó với mục **Phiên bản tài liệu** ở lề trái. Mở **H-P-D-I trong vận hành kho**, chuyển sang tiếng Anh và kiểm tra vẫn ở cùng chủ đề. Tìm SUA-005 bằng ô tìm kiếm rồi mở kết quả. Nếu bản dựng đã có trang mới nhưng tên miền còn giao diện cũ, so thư mục docs trong document root của Caddy với thư mục mà script vừa xuất bản.

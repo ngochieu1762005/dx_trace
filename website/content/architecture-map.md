@@ -4,7 +4,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Kiến trúc hệ thống DX-TRACE
 
-**Cấu hình trong v0.2.0:** Apache APISIX 3.21.0 là gateway mặc định trong Compose. Overlay Flowable OSS 7.2.0 thực thi quy trình thẩm định độc lập; nghiệp vụ kho và AppKit hiện hữu vẫn dùng runtime cũ. [Kiểm thử tích hợp v0.2.0](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898/job/140410713418) đã đạt; nghiệm thu VPS chưa xác nhận. [Tích hợp](../../docs/THIRD-PARTY-CORE-MIGRATION.md).
+Compose dùng Apache APISIX 3.21.0 làm cổng API mặc định. Core xử lý quy tắc kho và quy trình AppKit tích hợp. Overlay Flowable OSS 7.2.0 chạy các luồng được cấu hình riêng, gồm thẩm định độc lập, thu hồi qua Quality Portal và bàn giao bảo trì. [Hướng dẫn tích hợp](../../docs/THIRD-PARTY-CORE-MIGRATION.md) · [Nghiệm thu trên bản triển khai](../../docs/ACCEPTANCE-2026.md).
 
 ![Sơ đồ triển khai DX-TRACE với các tuyến trình duyệt, thiết bị IoT và dịch vụ giọng nói](../../docs/assets/architecture-current.svg)
 
@@ -20,7 +20,7 @@ Sơ đồ mô tả mã nguồn trên nhánh `main`. Cấu hình Docker chuẩn c
 | Tên miền danh tính | `Caddy → identity:8080` | Keycloak cung cấp OpenID Connect qua miền `warehouse`. |
 | `POST /api/ingest` | `Caddy → app → gateway-api → core` | Bearer của thiết bị. Core đối chiếu khóa và ghi số đo vào kho tương ứng. |
 | Thiết bị thoại tùy chọn | Caddy → Voice Service → App → cổng API → Core qua /api/device-assistant | Khóa ghép nối cho Voice Service và khóa thiết bị gắn với kho cho Core. [Cấu hình ESP32](../../examples/esp32/DXTraceVoice/README.md) |
-| API tích hợp tùy chọn | Tuyến HTTPS riêng → `external-api:8093 → gateway-api → core` | JWT Keycloak, chính sách client và phạm vi mô hình được phép đọc. Cần bật profile và đặt tuyến riêng. |
+| API tích hợp tùy chọn | Tuyến HTTPS riêng → `external-api:8093 → gateway-api → core` | JWT Keycloak và chính sách client theo kho, vùng, mô hình và scope. v1 chỉ đọc, v2 hỗ trợ thêm tạo và chuyển bước có kiểm quyền. [API v2 và SDK](../../docs/EXTERNAL-API-V2.md). |
 
 ## Bên trong Headless Core
 

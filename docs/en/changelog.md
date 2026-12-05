@@ -6,9 +6,11 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Released versus development
 
-The v0.2.0 release includes scoped External API v2, the packaged JavaScript SDK, AppKit decision evidence and maintenance handover with optional Flowable. Earlier version notes describe the features available at their respective tags.
+- [v0.3.1](release-v0.3.1.md) includes lot traceability via QR codes, returns reconciliation by destination, ESP32 measurement retry and improved documentation verification.
+- [v0.3.0](release-v0.3.0.md) introduced the expanded training warehouse and a warehouse assistant that searches operational records.
+- [v0.2.0](release-v0.2.0.md) added scoped External API v2, the packaged JavaScript SDK, AppKit decision evidence and Flowable maintenance handover.
 
-Check the exact [release notes](releases.md) and pinned canonical changelog; main is not a release.
+For changes after v0.3.1, see the [unreleased notes](../releases/UNRELEASED.md).
 
 ## Full source and translation status
 

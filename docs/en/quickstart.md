@@ -6,24 +6,24 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Requirements
 
-Git, Node.js 24+ and pnpm 11.25.0.
+Use Git and Node.js 24+. These commands run the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). To try a feature labelled **main branch**, replace `git switch --detach v0.3.1` with `git switch main`.
 
 ```bash
 git clone https://github.com/ngochieu1762005/dx_trace.git
 cd dx_trace
-npm install --global pnpm@11.25.0
-pnpm install --frozen-lockfile
-pnpm demo
+git switch --detach v0.3.1
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+npm run demo
 ```
 
-Open the loopback address printed by the process. The local demo uses a synthetic identity, not real SSO. Do not expose it publicly.
+Open the [local training warehouse](http://127.0.0.1:8080/?area=training#overview). The demo runs on loopback with a synthetic owner identity and persists data in `selfhost/local-demo-data/`. Use a Docker deployment to exercise Keycloak and the separately deployed Quality Portal.
 
 ## Validate an application
 
 ```bash
 node tools/dxtrace.mjs lint examples/maintenance/app.json
 node tools/dxtrace.mjs bundle-lint examples/bundles/operations.json
-pnpm test
+npm test
 ```
 
 For production use [Docker Compose](selfhost.md) and [deployment checklist](deployment-checklist.md).

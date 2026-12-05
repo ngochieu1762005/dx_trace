@@ -29,7 +29,7 @@ The public docs are static and independently deployable. GitHub Pages remains op
 
 ## Check which documentation is served
 
-After deployment open the Vietnamese index and select the H-P-D-I guide. Switch to English and check the topic is preserved. Search for SUA-005 and open a result. If the build contains the page but the domain shows an older edition, compare Caddy’s document root with the directory published by the deployment script.
+Before publishing, record the checkout revision with `git rev-parse --short=7 HEAD`. After publishing, open the [documentation site](https://dxtrace.hieuds.com/docs/en/) and compare that code with **Revision** in the sidebar. Open the H-P-D-I guide and switch languages to confirm the topic is preserved. Search for SUA-005 and open a result. If the build contains the page but the domain shows an older edition, compare Caddy’s document root with the directory published by the deployment script.
 
 ## Full source and translation status
 

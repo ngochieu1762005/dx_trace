@@ -19,6 +19,7 @@ API nghiệp vụ có tiền tố /api trên domain ứng dụng, không phải 
 | HTTP | Xử lý |
 | --- | --- |
 | 200 | Đọc hoặc lệnh thành công; kiểm body theo endpoint |
+| 202 | Với ingest có `workflowPending`, lô đã được cách ly và quy trình Flowable còn chờ đồng bộ |
 | 400 | Thiếu hoặc sai mã yêu cầu |
 | 401 | Phiên/token thiếu hoặc không hợp lệ |
 | 403 | Không có quyền hoặc origin không hợp lệ |

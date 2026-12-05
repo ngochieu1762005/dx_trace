@@ -2,7 +2,7 @@
 SPDX-License-Identifier: MIT
 DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
-# DX-TRACE v0.3.0 · Final OLP submission
+# DX-TRACE v0.3.0 · OLP release
 
 The training workspace includes 64 lots, 184 shipment records and a partial recall exercise. The warehouse assistant retrieves operational records within the selected workspace. Expiry queries use actual lot dates. Groq and OpenRouter are optional chat providers.
 

@@ -50,9 +50,11 @@ Trong Kho thực hành, tạo hai lô cùng sản phẩm với mã lô và hạn
 
 ## In hồ sơ truy xuất lô
 
-Vào **Truy xuất**, chọn lô rồi bấm **In hồ sơ** để in A4 hoặc lưu PDF. Bản in có thông tin lô, bảng đối soát theo điểm nhận, phiếu xuất và các sự cố liên quan. Bản in ghi thời điểm đồng bộ, kèm mã QR để người có quyền mở lại hồ sơ trong đúng kho.
+**Có trên `main`.** Vào **Truy xuất**, chọn lô rồi bấm **In hồ sơ** để in A4 hoặc lưu PDF. Bản in có thông tin lô, bảng đối soát theo điểm nhận, phiếu xuất và các sự cố liên quan. Bản in ghi thời điểm đồng bộ, kèm mã QR để người có quyền mở lại hồ sơ trong đúng kho.
 
 ## Nhập văn bản từ PDF, DOCX hoặc ảnh
+
+**Có trên `main`.** Ảnh chụp thư viện dùng Kho thực hành trên `main`.
 
 ![Thư viện SOP của Kho thực hành, gồm tài liệu nhập kho, cách ly và thu hồi](../../docs/assets/dxtrace-documents.webp)
 

@@ -4,13 +4,11 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # DX-TRACE documentation
 
-DX-TRACE v0.3.1 uses Apache APISIX as its default Compose gateway. The optional Flowable service runs independent reviews. [Integration guide](third-party-core-migration.md).
+DX-TRACE is an MIT-licensed open-core platform for warehouse operations, food traceability, quality control and coordinated recalls. The warehouse application, Quality Portal and AppKit applications share a Headless Core for identity, authorisation, data and workflows.
 
-DX-TRACE is an MIT-licensed open-core platform for food supply-chain traceability, quality control and coordinated recalls. The same headless core serves a warehouse application and an independently deployed Quality Portal.
+## Release and OLP 2026 evidence
 
-## Evaluate the OLP 2026 release
-
-[v0.3.1 release evidence](https://dxtrace.hieuds.com/en/olp/) · [Demo walkthrough](demo.md) · [Deployment acceptance](acceptance.md)
+[v0.3.1 release assets](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) · [OLP evidence](https://dxtrace.hieuds.com/en/olp/) · [Demo walkthrough](demo.md) · [Deployment acceptance](acceptance.md)
 
 ## Explore the platform
 
@@ -23,7 +21,13 @@ DX-TRACE is an MIT-licensed open-core platform for food supply-chain traceabilit
 
 ## Current scope
 
-Core storage remains SQLite; the PostgreSQL tool supports an offline verified migration rehearsal, not a running PostgreSQL Core. BPMN is a documented subset. Production SSO and recovery require deployment-specific acceptance. Main-branch features may be newer than published releases.
+| Revision | Scope |
+| --- | --- |
+| **v0.3.1** | Published release for reproducible installation and evidence review. A fresh training warehouse has six SOPs. |
+| **Main branch** | A fresh training warehouse has 18 SOPs. Adds A4 lot reports, PDF/DOCX text import, image OCR and permission-checked SOP editing and deletion. The ESP32 voice overlay requires separate configuration. |
+| **Running deployment** | Record the deployed tag or commit. The sidebar revision identifies the documentation build. Check SSO, permissions, tenant isolation and recovery on the deployed system. |
+
+Core uses SQLite WAL for operational data. The PostgreSQL tool supports offline migration rehearsal. Compose uses APISIX by default, and the optional Flowable overlay runs configured workflows. See the [architecture](architecture-map.md), [evidence matrix](evidence.md) and [release notes](releases.md).
 
 ## Choose a starting point
 
