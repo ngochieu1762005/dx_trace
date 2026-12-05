@@ -48,8 +48,10 @@ Trong Kho thực hành, tạo hai lô cùng sản phẩm với mã lô và hạn
 
 Để kiểm tra lượng giữ, nhập 50 hộp, lập phiếu giữ 12 hộp và xem lại tồn khả dụng. Nếu chưa có nghiệp vụ khác, còn 38 hộp khả dụng. Hủy phiếu trước khi giao rồi kiểm tra lại 50 hộp. Với phiếu đã giao, xem hướng dẫn nhận trả trong hồ sơ thu hồi.
 
-## Thêm tài liệu từ PDF hoặc DOCX
+## Nhập văn bản từ PDF, DOCX hoặc ảnh
 
-Mở **Tài liệu → Thêm tài liệu → Nhập PDF hoặc DOCX**. Chọn tệp tối đa 10 MB và xem lại chữ trong ô nội dung trước khi lưu. PDF cần có lớp chữ có thể bôi chọn và giới hạn 100 trang. Nếu có sẵn nội dung trong ô, chữ trích xuất được thêm xuống dưới. Mỗi tài liệu lưu tối đa 20.000 ký tự. Trình duyệt trích chữ trên máy người dùng và chỉ gửi tiêu đề cùng nội dung đã duyệt khi lưu.
+Mở **Tài liệu → Thêm tài liệu → Nhập PDF, DOCX hoặc ảnh**. Chọn tệp tối đa 10 MB. Ảnh JPG, PNG và WebP được nhận dạng chữ (OCR) tiếng Việt và tiếng Anh ngay trên trình duyệt. Chụp rõ, đủ sáng và đặt ảnh đúng chiều. Với PDF, trình duyệt đọc tối đa 100 trang có lớp chữ. Nếu PDF chỉ có ảnh quét, dùng ảnh của từng trang để chạy OCR.
+
+Chữ trích xuất được thêm ở cuối ô nội dung. Kiểm tra lại dấu tiếng Việt, mã lô, số lượng và ngày tháng trước khi lưu. Mỗi tài liệu lưu tối đa 20.000 ký tự. Khi lưu, ứng dụng gửi tiêu đề và nội dung bạn đã duyệt.
 
 Chủ không gian hoặc quản lý có thể mở một tài liệu trong kho hiện tại rồi chọn **Chỉnh sửa** hoặc **Xóa tài liệu**. Xác nhận để xóa. Nếu tài liệu vừa được người khác cập nhật, mở lại tài liệu để xem phiên bản mới trước khi thao tác.

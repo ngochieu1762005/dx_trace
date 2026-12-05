@@ -19,6 +19,7 @@ Nguồn chuẩn: [package.json](../package.json), [pnpm-lock.yaml](../pnpm-lock.
 | qrcode | 1.5.4 | Sinh tem |
 | Zod | 3.25.76 | Kiểm đầu vào |
 | PDF.js | 6.5.438 | Đọc lớp chữ PDF trên trình duyệt |
+| Tesseract.js và Tesseract.js Core | 7.0.0 | OCR ảnh tiếng Việt và tiếng Anh trong trình duyệt |
 | fflate | 0.8.3 | Đọc XML trong DOCX |
 | YAML | 2.8.2 | Đọc cấu hình AppKit |
 | Vite | 8.0.13 | Build frontend (devDependency) |

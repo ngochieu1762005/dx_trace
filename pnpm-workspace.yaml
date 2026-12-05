@@ -32,3 +32,4 @@
 allowBuilds:
   esbuild: true
   fsevents: true
+  tesseract.js: false

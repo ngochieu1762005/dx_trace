@@ -40,6 +40,16 @@ await build({configFile:false,root:'selfhost/ui',publicDir:path.resolve('public'
 
 const licenses = path.resolve(out,'web','licenses');
 await mkdir(licenses,{recursive:true});
-for (const dependency of ['pdfjs-dist','fflate']) {
- await copyFile(path.join('node_modules',dependency,'LICENSE'),path.join(licenses,dependency+'.txt'));
+for (const [dependency,filename] of [
+ ['pdfjs-dist','LICENSE'],['fflate','LICENSE'],
+ ['tesseract.js','LICENSE.md'],['tesseract.js-core','LICENSE']
+]) {
+ await copyFile(path.join('node_modules',dependency,filename),path.join(licenses,dependency+'.txt'));
+}
+
+const ocrLanguages = path.resolve(out,'web','ocr','languages');
+await mkdir(ocrLanguages,{recursive:true});
+for (const language of ['vie','eng']) {
+ const filename = language+'.traineddata.gz';
+ await copyFile(path.join('node_modules','@tesseract.js-data',language,'4.0.0_best_int',filename),path.join(ocrLanguages,filename));
 }
