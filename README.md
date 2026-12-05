@@ -20,12 +20,12 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Cài đặt nhanh
 
-Cần **Node.js 24**, Git và trình duyệt hiện đại. Các lệnh sau chạy bản phát hành **v0.3.1**. Để xem các thay đổi mới hơn, bỏ lệnh `git switch` và ghi lại SHA của checkout khi báo lỗi hoặc trình diễn.
+Cần **Node.js 24**, Git và trình duyệt hiện đại. Các lệnh sau chạy bản phát hành **v0.3.2**. Để xem các thay đổi mới hơn, bỏ lệnh `git switch` và ghi lại SHA của checkout khi báo lỗi hoặc trình diễn.
 
 ```bash
 git clone https://github.com/ngochieu1762005/dx_trace.git
 cd dx_trace
-git switch --detach v0.3.1
+git switch --detach v0.3.2
 npx --yes pnpm@11.25.0 install --frozen-lockfile
 npm run demo
 ```
@@ -167,8 +167,8 @@ Xem [kịch bản diễn tập SUA-005](docs/DEMO.md), [thư viện SOP mẫu](d
 | Nội dung đối chiếu | Minh chứng |
 | --- | --- |
 | Kho công khai, giấy phép theo tệp và cách duy trì dự án | [MIT](LICENSE), [REUSE](REUSE.toml), [thông báo bên thứ ba](THIRD_PARTY_NOTICES.md), [changelog](CHANGELOG.md), [issues](https://github.com/ngochieu1762005/dx_trace/issues) |
-| Release, checksum, SBOM và provenance | [Gói v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1), [GitHub Actions của release](https://github.com/ngochieu1762005/dx_trace/actions/runs/47400598847), [phụ thuộc và giấy phép](DEPENDENCIES.md) |
-| Dựng từ nguồn và chạy ngoài cây mã | [Hướng dẫn build](docs/build-from-source.md), [log cài sạch v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/download/v0.3.1/clean-install.log) |
+| Release, checksum, SBOM và provenance | [Gói v0.3.2](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2), [GitHub Actions của release](https://github.com/ngochieu1762005/dx_trace/actions/workflows/release.yml?query=branch%3Av0.3.2), [phụ thuộc và giấy phép](DEPENDENCIES.md) |
+| Dựng từ nguồn và chạy ngoài cây mã | [Hướng dẫn build](docs/build-from-source.md), [log cài sạch v0.3.2](https://github.com/ngochieu1762005/dx_trace/releases/download/v0.3.2/clean-install.log) |
 | Tích hợp SSO, phân quyền, tách tenant và khôi phục | [Workflow tích hợp](.github/workflows/third-party-core.yml), [bảng nghiệm thu triển khai](docs/ACCEPTANCE-2026.md) |
 | Cài ứng dụng và dùng lại Core | [Kịch bản AppKit, SDK và rollback](docs/demo-guide.md), [Quality Portal](docs/QUALITY-PORTAL.md) |
 | Kiểm chứng quyết định | [Evidence Engine và kiểm ngoại tuyến](docs/BUSINESS-DECISION-PROOF.md), [thử kiểm gói mô phỏng](https://dxtrace.hieuds.com/evidence/) |

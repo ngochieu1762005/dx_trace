@@ -8,11 +8,11 @@ Mỗi bản phát hành có phiên bản Git tương ứng. Quy trình đóng g�
 
 ## Đối chiếu tệp tải về
 
-Với v0.3.1, tải đủ các tệp đính kèm được liệt kê trong `SHA256SUMS` từ [trang phát hành](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). Chạy các lệnh sau trong thư mục chứa các tệp:
+Với v0.3.2, tải đủ các tệp đính kèm được liệt kê trong `SHA256SUMS` từ [trang phát hành](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2). Chạy các lệnh sau trong thư mục chứa các tệp:
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify DX-TRACE-v0.3.1.tar.gz -R ngochieu1762005/dx_trace
+gh attestation verify DX-TRACE-v0.3.2.tar.gz -R ngochieu1762005/dx_trace
 ```
 
 Phép kiểm đầu đối chiếu từng tệp với bản kê. Phép kiểm thứ hai dùng GitHub CLI để kiểm chứng nguồn gốc gói mã nguồn. SBOM mô tả thành phần tìm thấy trong mã nguồn và các gói đã cài khi dựng, với phạm vi khác danh mục hệ điều hành của từng ảnh Docker.

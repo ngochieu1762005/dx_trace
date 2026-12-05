@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/ngochieu1762005/dx_trace"
 
-TAG = "v0.3.1"
+TAG = "v0.3.2"
 
 DOWNLOAD = f"{REPO}/releases/download/{TAG}"
 SOURCE = f"{REPO}/blob/{TAG}"
@@ -57,7 +57,7 @@ def publish(out):
             "applications": heading("Cổng truy xuất", "Trace Portal")+docs("warehouse-guide",tr("Từ nhập kho tới thu hồi","From receiving to recall"))+heading("Cổng kiểm định", "Quality Portal")+docs("recall-guide",tr("Kiểm định và xét duyệt cách ly","Inspection and quarantine review"))+heading("Ứng dụng bảo trì", "Maintenance App")+link(REPO+"/tree/main/examples/maintenance",tr("Gói khai báo, cấu trúc dữ liệu và quy trình BPMN","Maintenance manifest, schemas and BPMN")),
             "benchmarks": "<p>"+tr("Ngày 22/11/2026 · 10.000 hồ sơ ban đầu · SQLite và HTTP loopback · 5 giây mỗi mức tải. Phép đo này chưa bao gồm HTTPS, SSO và Gateway trên VPS.","22 November 2026 · 10,000 initial records · SQLite over HTTP loopback · 5 seconds per load level. VPS HTTPS, SSO and gateway latency are outside this measurement.")+'</p><table><thead><tr><th>'+tr("Đồng thời","Concurrency")+'</th><th>req/s</th><th>p95 (ms)</th><th>'+tr("Lỗi","Errors")+'</th></tr></thead><tbody>'+table+"</tbody></table>"+link(REPO+"/blob/main/docs/benchmarks/platform-after-queue.json",tr("Dữ liệu đo gốc","Measurement data"))+" · "+docs("benchmark",tr("Phương pháp đo","Method")),
             "olp": ("<p>"+tr("Đặng Nhật Minh và Nguyễn Ngọc Hiếu cùng phát triển DX-TRACE. Cả hai là sinh viên ngành Khoa học dữ liệu tại Trường Đại học Khoa học và Công nghệ Hà Nội (USTH).","Đặng Nhật Minh and Nguyễn Ngọc Hiếu developed DX-TRACE together. Both study Data Science at the University of Science and Technology of Hanoi (USTH).")+ "</p>"
-                + heading(f"Bản dự thi {TAG}", f"Competition release {TAG}")
+                + heading(f"Bản phát hành {TAG}", f"Release {TAG}")
                 + link(DOWNLOAD+f"/DX-TRACE-{TAG}.tar.gz",tr("Tải bản phát hành","Download release source")) + " · "
                 + link(DOWNLOAD+"/clean-install.log",tr("Nhật ký cài ngoài thư mục nguồn","Clean installation log"))
                 + "<p>" + link(DOWNLOAD+"/SHA256SUMS",tr("Mã kiểm tra SHA-256","SHA-256 checksums")) + " · "

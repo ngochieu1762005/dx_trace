@@ -8,7 +8,7 @@ DX-TRACE is an MIT-licensed open-core platform for warehouse operations, food tr
 
 ## Release and OLP 2026 evidence
 
-[v0.3.1 release assets](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) · [OLP evidence](https://dxtrace.hieuds.com/en/olp/) · [Demo walkthrough](demo.md) · [Deployment acceptance](acceptance.md)
+[v0.3.2 release assets](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2) · [OLP evidence](https://dxtrace.hieuds.com/en/olp/) · [Demo walkthrough](demo.md) · [Deployment acceptance](acceptance.md)
 
 ## Explore the platform
 
@@ -23,7 +23,7 @@ DX-TRACE is an MIT-licensed open-core platform for warehouse operations, food tr
 
 | Revision | Scope |
 | --- | --- |
-| **v0.3.1** | Published release for reproducible installation and evidence review. A fresh training warehouse has six SOPs. |
+| **v0.3.2** | Published release for reproducible installation and evidence review. A fresh training warehouse has 18 SOPs. |
 | **Main branch** | A fresh training warehouse has 18 SOPs. Adds A4 lot reports, PDF/DOCX text import, image OCR and permission-checked SOP editing and deletion. The ESP32 voice overlay requires separate configuration. |
 | **Running deployment** | Record the deployed tag or commit. The sidebar revision identifies the documentation build. Check SSO, permissions, tenant isolation and recovery on the deployed system. |
 

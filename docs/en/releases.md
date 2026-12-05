@@ -16,4 +16,4 @@ This English edition is a curated guide, not a line-for-line translation. For ex
 
 ## Release notes
 
-[v0.3.1](release-v0.3.1.md) · [v0.3.0](release-v0.3.0.md) · [v0.2.0](release-v0.2.0.md) · [v0.1.0](release-v0.1.0.md) · [v0.0.7](release-v0.0.7.md) · [v0.0.6](release-v0.0.6.md) · [v0.0.5](release-v0.0.5.md) · [v0.0.4](release-v0.0.4.md) · [v0.0.3](release-v0.0.3.md) · [v0.0.2](release-v0.0.2.md)
+[v0.3.2](release-v0.3.2.md) · [v0.3.1](release-v0.3.1.md) · [v0.3.0](release-v0.3.0.md) · [v0.2.0](release-v0.2.0.md) · [v0.1.0](release-v0.1.0.md) · [v0.0.7](release-v0.0.7.md) · [v0.0.6](release-v0.0.6.md) · [v0.0.5](release-v0.0.5.md) · [v0.0.4](release-v0.0.4.md) · [v0.0.3](release-v0.0.3.md) · [v0.0.2](release-v0.0.2.md)

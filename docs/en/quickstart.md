@@ -6,12 +6,12 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Requirements
 
-Use Git and Node.js 24+. These commands run the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). To try a feature labelled **main branch**, replace `git switch --detach v0.3.1` with `git switch main`.
+Use Git and Node.js 24+. These commands run the [v0.3.2 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2). To try a feature labelled **main branch**, replace `git switch --detach v0.3.2` with `git switch main`.
 
 ```bash
 git clone https://github.com/ngochieu1762005/dx_trace.git
 cd dx_trace
-git switch --detach v0.3.1
+git switch --detach v0.3.2
 npx --yes pnpm@11.25.0 install --frozen-lockfile
 npm run demo
 ```
