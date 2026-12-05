@@ -45,10 +45,11 @@ def docx():
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("DX_DOCUMENT_CHROMIUM_PATH"))
-    page = browser.new_page()
+    page = browser.new_page(viewport={"width": 390, "height": 844})
     page.goto("http://127.0.0.1:8080/?area=training#documents")
     page.get_by_role("button", name="Thêm tài liệu").click()
     dialog = page.get_by_role("dialog")
+    assert dialog.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
     picker = dialog.get_by_label("Nhập PDF hoặc DOCX")
     title = dialog.get_by_label("Tên tài liệu")
     body = dialog.get_by_label("Nội dung quy trình")

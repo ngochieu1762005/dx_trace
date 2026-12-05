@@ -397,3 +397,6 @@ body:has(.warehouse-dialog[open]){overflow:hidden}
 
 .trace-picker {display:flex;flex:1 1 26rem;flex-wrap:wrap;gap:.5rem;min-width:0}
 .trace-picker input,.trace-picker select {flex:1 1 12rem;min-width:0;max-width:100%;width:100%}
+
+.document-import label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.document-import input{width:100%;min-width:0}
