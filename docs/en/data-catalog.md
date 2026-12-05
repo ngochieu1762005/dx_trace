@@ -2,11 +2,7 @@
 SPDX-License-Identifier: MIT
 DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
-# ClamAV and catalog
-
-## Scanning
-
-Optional scanner overlay connects Core to an authenticated scanning adapter and ClamAV. Uploads remain quarantined when scanning is not configured; reject malware and fail closed on scanner errors. Old pending files are not automatically rescanned.
+# Data catalog
 
 ## Catalog tooling
 

@@ -23,7 +23,7 @@ DX-TRACE is an MIT-licensed open-core platform for food supply-chain traceabilit
 
 ## Current scope
 
-Core storage remains SQLite; the PostgreSQL tool supports an offline verified migration rehearsal, not a running PostgreSQL Core. BPMN is a documented subset. Production SSO, malware scanning and recovery require deployment-specific acceptance. Main-branch features may be newer than published releases.
+Core storage remains SQLite; the PostgreSQL tool supports an offline verified migration rehearsal, not a running PostgreSQL Core. BPMN is a documented subset. Production SSO and recovery require deployment-specific acceptance. Main-branch features may be newer than published releases.
 
 ## Choose a starting point
 

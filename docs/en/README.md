@@ -21,6 +21,6 @@ This directory provides curated English documentation. The Vietnamese canonical 
 | Evaluation | [Demo](demo.md) · [Evaluation](evaluation.md) · [Acceptance](acceptance.md) · [Capability matrix](capability-matrix.md) |
 | Start using DX-TRACE | [Learning paths](learning-paths.md) · [Accounts and roles](identity-guide.md) · [Glossary](glossary.md) |
 | Architecture and deployment | [Core architecture](architecture.md) · [Gateway and SSO](gateway-sso.md) · [PostgreSQL migration](postgres.md) · [Troubleshooting](troubleshooting.md) |
-| Build applications | [Codebase](codebase.md) · [Models](platform.md) · [Model governance](model-governance.md) · [Model access](model-access.md) · [BPMN](bpmn.md) · [Process runtime](process-runtime.md) |
+| Build applications | [Codebase](codebase.md) · [Models](platform.md) · [Model governance](model-governance.md) · [Model access](model-access.md) · [BPMN](bpmn.md) · [Process runtime](process-runtime.md) · [Data catalog](data-catalog.md) |
 | Integrate | [HTTP API](api.md) · [External API v1](external-api.md) · [External API v2](external-api-v2.md) |
 | Maintain and upgrade | [Publish docs](docs-deploy.md) · [Dependencies](dependencies.md) · [Roadmap](roadmap.md) · [Changelog](changelog.md) · [Release notes](releases.md) |

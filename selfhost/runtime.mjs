@@ -68,6 +68,6 @@ const provider = process.env.AI_PROVIDER || 'groq';
 if (!['groq', 'openrouter'].includes(provider)) throw new Error('AI_PROVIDER must be groq or openrouter');
 const chatKey = provider === 'openrouter' ? process.env.OPENROUTER_API_KEY : process.env.AI_API_KEY;
 
-export const env={DB,BUCKET,AI_PROVIDER:provider,AI_API_KEY:chatKey,AI_MODEL:process.env.AI_MODEL,FILE_SCAN_URL:process.env.FILE_SCAN_URL,FILE_SCAN_TOKEN:process.env.FILE_SCAN_TOKEN};
+export const env={DB,BUCKET,AI_PROVIDER:provider,AI_API_KEY:chatKey,AI_MODEL:process.env.AI_MODEL};
 export const identity=new AsyncLocalStorage();
 export const getSessionUser=()=>identity.getStore()??null;

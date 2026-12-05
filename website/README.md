@@ -43,5 +43,5 @@ Quy trình Documentation trên GitHub dựng lại website và cung cấp gói `
 | Đánh giá và sử dụng | [Ma trận năng lực](content/capability-matrix.md) · [Thuật ngữ](content/glossary.md) · [Tài khoản và quyền](content/identity-guide.md) · [Khắc phục sự cố](content/troubleshooting.md) |
 | Nền tảng và tích hợp | [Gateway và SSO](content/gateway-sso.vi.md) · [API tích hợp](content/external-api.vi.md) · [AppKit v1](content/appkit.vi.md) · [Gói ứng dụng](content/application-bundles.vi.md) |
 | Mô hình và quy trình | [Quản trị mô hình](content/model-governance.vi.md) · [Quyền mô hình](content/model-access.vi.md) · [BPMN](content/bpmn.vi.md) · [Thực thi quy trình](content/process-runtime.vi.md) |
-| Vận hành | [PostgreSQL](content/postgres.vi.md) · [Quét tệp](content/scanner.vi.md) · [Chuỗi cung ứng](content/supply-chain.vi.md) |
+| Vận hành | [PostgreSQL](content/postgres.vi.md) · [Danh mục dữ liệu](content/data-catalog.vi.md) · [Chuỗi cung ứng](content/supply-chain.vi.md) |
 | Bản dịch ghi chú phát hành | [v0.2.0](content/release-v0.2.0.vi.md) · [v0.0.7](content/release-v0.0.7.vi.md) · [v0.0.6](content/release-v0.0.6.vi.md) · [v0.0.5](content/release-v0.0.5.vi.md) · [v0.0.4](content/release-v0.0.4.vi.md) · [v0.0.3](content/release-v0.0.3.vi.md) · [v0.0.2](content/release-v0.0.2.vi.md) |

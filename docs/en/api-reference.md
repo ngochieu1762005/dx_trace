@@ -44,8 +44,8 @@ The static reference documents the HTTP endpoints, authentication and constraint
 | `GET /api/sensor-history/{deviceId}` | session | Up to 100 readings per page. |
 | `POST /api/documents` | writer | Content up to 20000 characters. |
 | `POST /api/assistant` | session | Question 2–2000 chars; optional external LLM; no business writes. |
-| `POST /api/files` | writer | Multipart file + entity; PNG/JPEG/PDF up to 5 MiB; quarantine until clean. |
-| `GET /api/files/{id}` | session | Binary attachment; 423 when scan is not clean. |
+| `POST /api/files` | writer | Multipart file + entity; PNG/JPEG/PDF up to 5 MiB. |
+| `GET /api/files/{id}` | session | Binary attachment; 423 when the attachment is unavailable. |
 
 ## AppKit & catalog
 

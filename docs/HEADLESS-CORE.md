@@ -74,7 +74,7 @@ python3 -m unittest discover -s tests -p '*_test.py'
 
 `npm run demo` dùng backend cùng tiến trình, danh tính thử và loopback để chạy được trên PC không Docker. Không dùng chế độ này làm bằng chứng SSO hay phân tách dịch vụ.
 
-Caddy là biên HTTPS; Gateway nội bộ có policy hạn chế nhưng chưa có cổng tự đăng ký API client bên ngoài, quota phân tán hoặc quản trị policy nâng cao. Có truy vết cảm biến và xuất dữ liệu lạnh kiểm checksum; chưa có lakehouse, lineage toàn hệ thống, GitOps tự phục hồi, quét mã độc mặc định, object storage phân tán hoặc PostgreSQL cho nghiệp vụ. AI là tích hợp tùy chọn, không phải thành phần bắt buộc của Core.
+Caddy là biên HTTPS; Gateway nội bộ có policy hạn chế nhưng chưa có cổng tự đăng ký API client bên ngoài, quota phân tán hoặc quản trị policy nâng cao. Có truy vết cảm biến và xuất dữ liệu lạnh kiểm checksum; chưa có lakehouse, lineage toàn hệ thống, GitOps tự phục hồi, object storage phân tán hoặc PostgreSQL cho nghiệp vụ. AI là tích hợp tùy chọn, không phải thành phần bắt buộc của Core.
 
 ## Đóng gói ứng dụng khai báo
 

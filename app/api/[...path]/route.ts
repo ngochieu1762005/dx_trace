@@ -34,7 +34,7 @@
  */
 import project from '../../../package.json' with {type:'json'};
 import {previewBundle,installBundle} from '../../../lib/bundle-store.ts';
-import {verifyUpload} from '../../../lib/upload-policy.mjs';
+import {canDownloadAttachment} from '../../../lib/attachments.mjs';
 import {buildCatalog} from '../../../lib/data-catalog.mjs';
 import {PlatformError,modelOpenApi} from '../../../lib/platform.mjs';
 import {workflowToBpmn,bpmnToWorkflow} from '../../../lib/bpmn.mjs';
@@ -275,7 +275,7 @@ async function route(req:Request){try{
   return await assistantAnswer(await snapshot(c),question);
  }
  if(kind==='files'&&req.method==='GET'){
-  const r=await read(c.workspace),f=r.data.files.find((f:any)=>f.id===key);if(!f)throw new DomainError('Không tìm thấy tệp',404);if(f.scan!=='clean')throw new DomainError('Tệp chưa được kiểm dịch, đang cách ly',423);
+  const r=await read(c.workspace),f=r.data.files.find((f:any)=>f.id===key);if(!f)throw new DomainError('Không tìm thấy tệp',404);if(!canDownloadAttachment(f))throw new DomainError('Tệp này hiện không khả dụng để tải xuống',423);
   const object=await env.BUCKET?.get(c.workspace+'/'+f.hash);if(!object)throw new DomainError('Không tìm thấy nội dung tệp',404);return new Response(object.body,{headers:{'content-type':'application/octet-stream','content-disposition':`attachment; filename*=UTF-8''${encodeURIComponent(f.name)}`,'X-Content-Type-Options':'nosniff','cache-control':'no-store'}})
  }
  if(req.method!=='POST')throw new DomainError('Không tìm thấy API',404);
@@ -284,8 +284,7 @@ async function route(req:Request){try{
   if(Number(req.headers.get('content-length')||0)>6*1024*1024)throw new DomainError('Tệp tối đa 5 MB',413);
   const form=await req.formData(),file=form.get('file');if(!(file instanceof File)||!file.size||file.size>5*1024*1024)throw new DomainError('Chọn PNG, JPEG hoặc PDF tối đa 5 MB',422);
   const bytes=await file.arrayBuffer(),a=new Uint8Array(bytes);const mime=a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71?'image/png':a[0]===255&&a[1]===216&&a[2]===255?'image/jpeg':new TextDecoder().decode(a.slice(0,5))==='%PDF-'?'application/pdf':'';if(!mime)throw new DomainError('Định dạng tệp không hợp lệ',422);
-  const scan=await verifyUpload(bytes,env);
-  const digest=await hash(bytes);await env.BUCKET.put(c.workspace+'/'+digest,bytes,{httpMetadata:{contentType:'application/octet-stream'}});const result=await change(c,'file.create',{entity:String(form.get('entity')||''),name:file.name,mime,size:file.size,hash:digest,scan},crypto.randomUUID());return json(result);
+  const digest=await hash(bytes);await env.BUCKET.put(c.workspace+'/'+digest,bytes,{httpMetadata:{contentType:'application/octet-stream'}});const result=await change(c,'file.create',{entity:String(form.get('entity')||''),name:file.name,mime,size:file.size,hash:digest},crypto.randomUUID());return json(result);
  }
  const b:any=await req.json(),requestId=req.headers.get('idempotency-key')||'';
  if(kind==='devices'&&!key){manager(c);const result=await change(c,'device.create',b,requestId);if(await q('SELECT hash FROM device_keys WHERE workspace=? AND device=?',c.workspace,result.id).first())throw new DomainError('Thiết bị đã được tạo. Khóa chỉ hiển thị một lần.',409);const token=crypto.randomUUID()+crypto.randomUUID();await q('INSERT INTO device_keys(hash,workspace,device) VALUES(?,?,?)',await hash(token),c.workspace,result.id).run();return json({...result,token})}

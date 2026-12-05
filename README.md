@@ -279,7 +279,6 @@ Nghiệp vụ kho truyền thống vẫn nằm trong JSON của `workspaces`. H�
 | --- | --- |
 | Open Food Facts | Chỉ gửi mã sản phẩm để lấy tên, nhãn hiệu, lượng đóng gói; cache 24 giờ, timeout 12 giây. Không thay thế hồ sơ nguồn gốc của lô. |
 | Groq / OpenRouter | Tùy chọn: câu hỏi, thống kê, cảnh báo và SOP liên quan. Chọn `AI_PROVIDER` và đặt khóa tương ứng trong `selfhost/.env`. |
-| Quét tệp | Tùy chọn `FILE_SCAN_URL/TOKEN`; gửi byte tệp, yêu cầu kết quả sạch mới cho tải xuống. Không cấu hình thì tệp ở trạng thái cách ly. |
 | Webhook | Tùy chọn HTTPS, một workspace mỗi worker; payload ledger ký HMAC, thử lại có giới hạn; bên nhận phải chống trùng. |
 
 QR được giải mã ngay trong trình duyệt. [Danh mục API](docs/API.md) · [Webhook](docs/PLATFORM.md#nhật-ký-và-webhook).
@@ -400,7 +399,7 @@ Bài đo cục bộ 10.000 hồ sơ ban đầu, 1/10/25 client đồng thời, 1
 - Workflow JSON có điều kiện và vai trò; hỗ trợ xuất/nhập **tập con BPMN 2.0** qua API. Bộ thực thi hỗ trợ nhánh song song và bộ đếm giờ theo tập khai báo; mô hình BPMN tổng quát và thiết kế kéo thả còn ngoài phạm vi. [Chi tiết và giới hạn](docs/BPMN.md).
 - SQLite và kho tệp cục bộ; chưa có HA, PostgreSQL nghiệp vụ hoặc object storage phân tán.
 - JSON kho truyền thống vẫn có giới hạn 1,8 MB; payload từng hồ sơ/mô hình mở rộng giới hạn 512 KiB.
-- Quét mã độc và AI là tích hợp tùy chọn; AI không tự quyết định thu hồi.
+- AI sinh văn bản là tích hợp tùy chọn. Người có thẩm quyền quyết định thu hồi.
 - Ledger chưa có neo hash bên ngoài, không chống được quản trị viên viết lại toàn bộ DB.
 
 Xem [ma trận minh chứng](docs/EVIDENCE.md) để đối chiếu phạm vi từng bài kiểm và [lộ trình](ROADMAP.md) để theo dõi công việc phát triển.

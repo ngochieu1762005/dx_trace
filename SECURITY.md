@@ -18,7 +18,7 @@ Báo cáo nên có version/commit, điều kiện tái hiện, phạm vi ảnh h
 - Core không publish cổng host, yêu cầu token riêng; app không gắn volume dữ liệu kho.
 - Vai trò nằm trong DB ứng dụng. API kiểm quyền, trạng thái và version trước ghi.
 - Kho thực hành tách dữ liệu nhưng không phải môi trường sandbox cho mã tùy ý.
-- Tệp kiểm định dạng/hash; chỉ download khi scanner xác nhận sạch. Không có scanner mặc định, không coi magic bytes là quét mã độc.
+- Tệp đính kèm được kiểm định dạng đầu tệp và kích thước, lưu cùng SHA-256. Yêu cầu tải về phải có phiên đăng nhập thuộc kho chứa hồ sơ.
 - Ledger phát hiện sửa chuỗi khi hash không được tính lại; quản trị viên có toàn quyền DB vẫn có thể viết lại. Không phải chữ ký số hoặc nhật ký bất biến có neo ngoài.
 
 ## Bí mật và dữ liệu
@@ -29,7 +29,7 @@ Nếu lộ khóa: thu hồi/đổi khóa trước, kiểm phạm vi sử dụng,
 
 ## Tích hợp ngoài
 
-Groq / OpenRouter có thể nhận câu hỏi, SOP và ngữ cảnh kho khi bật. Scanner nhận nội dung tệp. Webhook gửi sự kiện của workspace đã chọn, gồm cả lịch sử chưa giao; bên nhận kiểm HMAC, timestamp và chống trùng theo event ID. Quản trị viên phải kiểm đích dịch vụ, quyền dữ liệu và vòng đời bí mật trước khi bật.
+Groq / OpenRouter có thể nhận câu hỏi, SOP và ngữ cảnh kho khi bật. Webhook gửi sự kiện của workspace đã chọn, gồm cả lịch sử chưa giao; bên nhận kiểm HMAC, timestamp và chống trùng theo event ID. Quản trị viên phải kiểm đích dịch vụ, quyền dữ liệu và vòng đời bí mật trước khi bật.
 
 ## Trước vận hành
 

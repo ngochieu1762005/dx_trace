@@ -37,7 +37,7 @@ Ngoại lệ: plan chỉ đọc; assistant không ghi nghiệp vụ; members/rol
 | POST | `/ingest` | `{id,temperature,recorded}`; số đo với thời gian UTC |
 | GET | `/sensor-history/{deviceId}?offset=0` | Tối đa 100 số đo và `nextOffset` |
 | POST | `/documents`, `/assistant` | Thêm SOP; hỏi bằng `{question}` |
-| POST / GET | `/files`, `/files/{id}` | Upload multipart hoặc download khi `scan=clean` |
+| POST / GET | `/files`, `/files/{id}` | Upload multipart hoặc download trong phạm vi kho |
 | POST | `/workflow`, `/workflow/{id}/transition` | Đề xuất nội bộ và chuyển trạng thái |
 | POST | `/workspace` | Đổi tên kho theo quyền nghiệp vụ |
 | POST | `/members`, `/members/{id}/role` | Owner mời email/cập nhật vai trò; không đổi owner bằng endpoint này |
@@ -93,7 +93,7 @@ Nếu chưa rõ yêu cầu trước đã được ghi hay chưa, dùng lại `re
 
 ## Tệp và tích hợp ngoài
 
-Upload dùng `FormData` gồm `file` và `entity`. Hỗ trợ PNG/JPEG/PDF đến 5 MiB, kiểm byte đầu định dạng và tính SHA-256. Không cấu hình scanner thì `scan=pending`; download trả 423. Scanner ngoài nhận byte, trả JSON `{clean:true}` khi sạch. Chưa có endpoint quét lại tự động cho tệp cũ đang pending.
+Upload dùng `FormData` gồm `file` và `entity`. Hỗ trợ PNG/JPEG/PDF đến 5 MiB, kiểm byte đầu định dạng và tính SHA-256. Tệp mới được tải xuống dưới dạng đính kèm trong cùng kho. Tệp cũ từng bị chặn hoặc chưa được duyệt vẫn trả 423.
 
 Barcode trả `barcode,name,brand,quantity,source,url,license`; kết quả là thông tin tham khảo, không chứng minh xuất xứ lô. Assistant mặc định trả `mode: retrieval`; khi Core có khóa Groq / OpenRouter, có thể trả `mode: llm`. Xem [cấu hình vận hành](../selfhost/OPERATIONS.md).
 

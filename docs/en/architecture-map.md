@@ -30,14 +30,13 @@ Optional Flowable uses private `coreworkflow` and `workflowdb` networks and a se
 | --- | --- | --- |
 | PostgreSQL, `identitydata` | Keycloak, via `dbnet` | Users, realm configuration and identity data |
 | SQLite WAL, `warehouse.sqlite` | Core, via the `warehouse` volume | Warehouse state, device readings, audit events, AppKit records and commands |
-| `objects/<workspace>/<sha256>` | Core, in the same `warehouse` volume | Attachment bytes, with file metadata and scan status tracked by warehouse |
+| `objects/<workspace>/<sha256>` | Core, in the same `warehouse` volume | Attachment bytes, with file metadata tracked by warehouse |
 
 The Core process executes warehouse rules, AppKit transitions and persisted timers. A failed inspection can be linked to a quarantine incident by an authorised manager. The webhook worker uses the audit ledger and sends signed events when configured. Keep the Core and identity backups together for recovery. [Operating workflows](operating-workflows.md) · [Backup and restore](backup-restore.md) · [Audit verification](audit.md)
 
 ## Integration boundaries
 
 - The browser decodes camera QR and barcodes. Core can look up product metadata via Open Food Facts and cache the result in SQLite.
-- The optional file scanner connects Core to `scan-api` and ClamAV. Files are downloadable after a clean result.
 - The assistant searches warehouse documents by default. With a Core API key configured, it can send the query, operational statistics, alerts and matching excerpts to Groq / OpenRouter.
 - Local demo mode uses a loopback server and a synthetic account. Use the Docker deployment for separate services and an identity provider. The PostgreSQL migration test exercises offline export and import of business data.
 
