@@ -97,15 +97,41 @@ async function readPdf(bytes: Uint8Array) {
  }
 }
 
+function readImage(file: File): Promise<string> {
+ return new Promise((resolve,reject)=>{
+  const worker = new Worker(new URL('./document-ocr.worker.ts',import.meta.url));
+  const finish = ({text='',error}: {text?: string;error?: string})=>{
+   window.clearTimeout(timeout);
+   worker.terminate();
+   if (error) reject(new ImportError(error));
+   else resolve(text);
+  };
+  const timeout = window.setTimeout(()=>finish({error:'OCR mất quá nhiều thời gian. Hãy thử ảnh nhỏ hơn.'}),60_000);
+  worker.onmessage = ({data})=>finish(data);
+  worker.onerror = ()=>finish({error:'Không thể khởi động OCR. Hãy tải lại trang và thử lại.'});
+  worker.postMessage(file);
+ });
+}
+
 export async function importDocument(file: File) {
  const extension = file.name.split('.').at(-1)?.toLowerCase();
- if (extension!=='pdf' && extension!=='docx') throw new ImportError('Chọn tệp PDF hoặc DOCX.');
+ const isImage = extension==='jpg' || extension==='jpeg' || extension==='png' || extension==='webp';
+ if (!isImage && extension!=='pdf' && extension!=='docx') {
+  throw new ImportError('Chọn tệp PDF, DOCX hoặc ảnh JPG, PNG, WebP.');
+ }
  if (!file.size || file.size>fileLimit) throw new ImportError('Chọn tệp có nội dung, tối đa 10 MB.');
  try {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const content = (extension==='pdf' ? await readPdf(bytes) : await readDocx(bytes)).trim();
+  let text;
+  if (isImage) text = await readImage(file);
+  else {
+   const bytes = new Uint8Array(await file.arrayBuffer());
+   text = extension==='pdf' ? await readPdf(bytes) : await readDocx(bytes);
+  }
+  const content = text.trim();
+  if (isImage && !content) throw new ImportError('Không tìm thấy chữ trong ảnh. Hãy thử ảnh rõ hơn.');
+  if (content.length>textLimit) throw new ImportError('Tài liệu có quá nhiều chữ. Hãy tách thành các tệp nhỏ hơn.');
   if (!content) throw new ImportError(extension==='pdf'
-   ? 'PDF không có lớp chữ. Hãy dùng bản PDF có thể bôi chọn chữ hoặc tệp DOCX.'
+   ? 'PDF không có lớp chữ. Hãy chọn PDF có thể bôi chữ, tệp DOCX hoặc ảnh từng trang để dùng OCR.'
    : 'Tệp DOCX không có đoạn chữ để nhập.');
   return {title:file.name.slice(0,-extension.length-1).trim().slice(0,200),content};
  } catch (error) {

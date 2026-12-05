@@ -32,6 +32,7 @@ Phiên bản và mã giấy phép dưới đây đối chiếu với metadata c�
 | [ZXing Library](https://github.com/zxing-js/library) | 0.23.0 | Apache-2.0 | Bộ giải mã, định dạng và tùy chọn nhận dạng |
 | [qrcode](https://github.com/soldair/node-qrcode) | 1.5.4 | MIT | Sinh mã QR cho tem truy xuất |
 | [PDF.js](https://mozilla.github.io/pdf.js/) | 6.5.438 | Apache-2.0 | Đọc lớp chữ PDF trong trình duyệt |
+| [Tesseract.js](https://github.com/naptha/tesseract.js) và Tesseract.js Core | 7.0.0 | Apache-2.0 | Nhận dạng chữ tiếng Việt và tiếng Anh từ ảnh trong trình duyệt |
 | [fflate](https://github.com/101arrowz/fflate) | 0.8.3 | MIT | Đọc mục XML chứa văn bản trong DOCX |
 | [YAML](https://github.com/eemeli/yaml) | 2.8.2 | ISC | Đọc cấu hình AppKit |
 | [Zod](https://zod.dev/) | 3.25.76 | MIT | Kiểm tra cấu trúc dữ liệu đầu vào API |

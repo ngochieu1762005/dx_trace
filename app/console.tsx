@@ -168,7 +168,7 @@ export default function Console(){
  function deviceForm(){if(!s.lots.length)return toast('Cần có lô trước khi kết nối thiết bị');form('Kết nối thiết bị','Khóa chỉ hiển thị một lần. Thiết bị gửi dữ liệu qua HTTPS.','devices',[f('name','Tên thiết bị'),f('lot','Lô theo dõi','select','',s.lots.map((l:any)=>[l.id,l.code+' · '+l.product]))])}
  function documentForm(doc?:{id:string;title:string;content:string;version?:number}){
    form(doc?'Chỉnh sửa tài liệu':'Thêm tài liệu SOP',
-    'Nhập nội dung hoặc lấy chữ từ PDF/DOCX rồi kiểm tra trước khi lưu.',
+    'Nhập nội dung hoặc lấy chữ từ PDF, DOCX hay ảnh rồi kiểm tra trước khi lưu.',
     doc?'documents/'+encodeURIComponent(doc.id)+'/update':'documents',
     [f('title','Tên tài liệu','text',doc?.title),f('content','Nội dung quy trình','textarea',doc?.content)],
     doc?{version:doc.version??1}:{});
@@ -343,8 +343,8 @@ export default function Console(){
  </main></div>
  {scanning&&<Scanner onResult={scanned} onClose={()=>setScanning(false)}/>}
  {notice&&<div className="toast" role="status"><CheckCircle2 size={17}/>{notice}</div>}{modal&&<WorkspaceDialog labelledBy="modal-title" busy={busy} onDismiss={()=>setModal(null)}><div className="modal-header"><div><h2 id="modal-title">{modal.title}</h2><p>{modal.description}</p></div><button className="icon" disabled={busy} onClick={()=>setModal(null)} aria-label="Đóng"><X size={20}/></button></div>{modal.fields&&<form onSubmit={submit}>{modal.endpoint.startsWith('documents')&&<div className="pad document-import">
- <label><b>Nhập PDF hoặc DOCX</b><input type="file" accept=".pdf,.docx" disabled={busy} onChange={selectDocument}/></label>
- <p className="muted">{busy?'Đang xử lý…':'Tối đa 10 MB. Chữ trích xuất được thêm vào ô nội dung.'}</p>
+ <label><b>Nhập PDF, DOCX hoặc ảnh</b><input type="file" accept=".pdf,.docx,.jpg,.jpeg,.png,.webp" disabled={busy} onChange={selectDocument}/></label>
+ <p className="muted" role="status">{busy?'Đang xử lý tài liệu…':'Tối đa 10 MB mỗi tệp. OCR hỗ trợ ảnh JPG, PNG và WebP có chữ tiếng Việt hoặc tiếng Anh.'}</p>
  </div>}<div className="form-grid">{modal.fields.map((x:any)=><label key={x.name} className={['textarea','select'].includes(x.type)||modal.fields.length<4?'span-2':''}><span>{x.label}{!x.optional&&<i>*</i>}</span>{x.type==='select'?<select name={x.name} defaultValue={x.value||x.options?.[0]?.[0]} required={!x.optional}>{x.options.map(([v,t]:any)=><option key={v} value={v}>{t}</option>)}</select>:x.type==='textarea'?<textarea name={x.name} defaultValue={x.value} rows={5} required={!x.optional}/>:<input name={x.name} type={x.type} defaultValue={x.value} required={!x.optional} step={x.type==='number'?'any':undefined}/>}</label>)}</div>{formError&&<div className="form-error">{formError}</div>}<div className="modal-footer"><button type="button" className="secondary" disabled={busy} onClick={()=>setModal(null)}>Hủy</button><button disabled={busy}>{busy?<Loader2 className="spin" size={16}/>:<Check size={16}/>}Lưu thông tin</button></div></form>}{modal.sensor&&<div className="pad">{modal.sensor.readings.length?<Table headers={['Thời gian đo','Nhiệt độ']}>{modal.sensor.readings.map((v:any)=><tr key={v.id}><td>{date(v.recorded,true)}</td><td>{v.temperature} °C{v.synthetic&&<small className="cold-chain-fixture">Mô phỏng</small>}</td></tr>)}</Table>:<p>Chưa có số đo mới từ thiết bị này.</p>}<div className="actions">{modal.sensor.offset>0&&<button disabled={busy} onClick={()=>sensorHistory(modal.sensor.id,modal.sensor.name,modal.sensor.offset-100)}>Trang trước</button>}{modal.sensor.nextOffset!==null&&<button disabled={busy} onClick={()=>sensorHistory(modal.sensor.id,modal.sensor.name,modal.sensor.nextOffset)}>Trang sau</button>}</div></div>}{modal.document&&<>
  {manager&&<div className="actions pad">
   <button type="button" className="secondary" onClick={()=>documentForm(modal.document)}>Chỉnh sửa</button>

@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: MIT
 # DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 """Check local browser document import with synthetic files."""
+from base64 import b64decode
 from io import BytesIO
 import os
+import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from playwright.sync_api import expect, sync_playwright
@@ -50,7 +52,7 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Thêm tài liệu").click()
     dialog = page.get_by_role("dialog")
     assert dialog.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
-    picker = dialog.get_by_label("Nhập PDF hoặc DOCX")
+    picker = dialog.get_by_label("Nhập PDF, DOCX hoặc ảnh")
     title = dialog.get_by_label("Tên tài liệu")
     body = dialog.get_by_label("Nội dung quy trình")
 
@@ -67,6 +69,32 @@ with sync_playwright() as playwright:
                             "buffer":docx()})
     expected = "SOP PDF traceable lot\n\nBiên bản nhập kho\n\nKiểm tra đủ số lượng."
     expect(body).to_have_value(expected)
+
+    picker.set_input_files({"name":"broken.png","mimeType":"image/png","buffer":b"not an image"})
+    expect(dialog).to_contain_text("Chọn ảnh JPG, PNG hoặc WebP hợp lệ.")
+    expect(body).to_have_value(expected)
+
+    ocr_line = "Mã lô SUA-005: 50 hộp."
+    for extension, mime in [("png","image/png"),("jpg","image/jpeg"),("webp","image/webp")]:
+        image = page.evaluate("""([mime, text]) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1250;
+            canvas.height = 240;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'black';
+            ctx.font = '60px sans-serif';
+            ctx.fillText(text, 45, 115);
+            return canvas.toDataURL(mime).split(',')[1];
+        }""", [mime, ocr_line])
+        picker.set_input_files({"name":f"SOP.{extension}","mimeType":mime,"buffer":b64decode(image)})
+        expect(body).to_have_value(re.compile(re.escape(expected) + r"\s+" + re.escape(ocr_line)), timeout=30000)
+        expect(title).to_have_value("SOP-PDF")
+        if extension != "webp":
+            body.fill(expected)
+
+    expected = body.input_value()
     title.fill("Tài liệu nhập thử")
     with page.expect_request(lambda req: "/api/documents?" in req.url and req.method == "POST") as request:
         dialog.get_by_role("button", name="Lưu thông tin").click()
@@ -97,4 +125,4 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("heading", name="Tài liệu", exact=True)).to_be_visible()
     expect(edited_card).to_have_count(0)
 
-    print("PASS PDF text, scanned PDF feedback, Unicode DOCX, editable preview, text-only save, edit and confirmed delete")
+    print("PASS PDF text, scanned PDF feedback, Unicode DOCX, OCR PNG/JPG/WebP, text-only save, edit and confirmed delete")

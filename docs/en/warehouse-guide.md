@@ -25,9 +25,11 @@ Create two practice lots for the same product with different lot codes and expir
 
 Receive 50 units and reserve 12. With no other movements there should be 38 available. Cancel the undelivered reservation and check that 50 are available again. For a completed delivery, follow the return procedure in the recall guide.
 
-## Import a document from PDF or DOCX
+## Import text from PDF, DOCX, or an image
 
-Open **Documents → Add document** and select a PDF or DOCX up to 10 MB. Review the extracted text before saving. PDFs require selectable text and can contain up to 100 pages. The import appends text to any existing draft. Each saved document can contain up to 20,000 characters. Extraction is local to the browser, and saving sends only the title and reviewed text.
+Open **Documents → Add document** and select a file up to 10 MB. The browser recognizes Vietnamese and English text in JPG, PNG, and WebP images using OCR. Use a sharp, well-lit image with the text upright. PDFs require selectable text and can contain up to 100 pages. For a scanned PDF, use a separate image of each page to run OCR.
+
+The extracted text is appended to the draft. Review accents, lot codes, quantities, and dates before saving. Each saved document can contain up to 20,000 characters. Saving sends the title and reviewed text.
 
 Warehouse owners and managers can edit or delete documents from the document viewer. Deletion requires confirmation. Reopen a document if another user updated it while you were working.
 
