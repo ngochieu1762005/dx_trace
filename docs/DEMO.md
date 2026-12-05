@@ -62,7 +62,15 @@ Trên bản cài v0.3.1, dùng [kịch bản AppKit CLI](demo-guide.md) để c�
 
 Ở trạng thái mẫu ban đầu, SUA-005 có Long Biên nhận 30, trả 17; Tây Hồ nhận 20, chưa trả; Thanh Xuân giữ phiếu 12 chưa giao. Còn cần nhận trả **33 hộp** và xử lý riêng phiếu 12 hộp chưa giao. Luôn đọc số hiện tại trên giao diện trước khi trình bày.
 
-![Kho thực hành v0.3.0 hiển thị số lượng đã giao, đã nhận trả và còn phải thu theo điểm nhận](assets/training-recall-v0.3.0.webp)
+![Hồ sơ thu hồi SUA-005 có số lượng đã giao, đã nhận trả, còn phải thu và phiếu chưa giao](assets/dxtrace-recall.webp)
+
+Ảnh chụp từ Kho thực hành trên `main`.
+
+## Thư viện SOP
+
+Trong **Kho thực hành → Tài liệu**, tìm SOP theo tiêu đề, mã hoặc nội dung. Mở quy trình cách ly, đối chiếu bảng theo điểm nhận với hồ sơ SUA-005, rồi thử nhập tài liệu PDF, DOCX hoặc ảnh trên `main`.
+
+![Kho tài liệu với SOP cách ly, nhập kho, xuất theo hạn dùng và đối soát](assets/dxtrace-documents.webp)
 
 ## Khi dịch vụ ngoài không sẵn sàng
 

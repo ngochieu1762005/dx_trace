@@ -22,6 +22,12 @@ Sơ đồ mô tả mã nguồn trên nhánh `main`. Cấu hình Docker chuẩn c
 | Thiết bị thoại tùy chọn | Caddy → Voice Service → App → cổng API → Core qua /api/device-assistant | Khóa ghép nối cho Voice Service và khóa thiết bị gắn với kho cho Core. [Cấu hình ESP32](../../examples/esp32/DXTraceVoice/README.md) |
 | API tích hợp tùy chọn | Tuyến HTTPS riêng → `external-api:8093 → gateway-api → core` | JWT Keycloak, chính sách client và phạm vi mô hình được phép đọc. Cần bật profile và đặt tuyến riêng. |
 
+## Bên trong Headless Core
+
+![Các lớp trong Core từ API nội bộ đến phân quyền, nghiệp vụ và lưu trữ](../../docs/assets/headless-core.svg)
+
+[Xem mô tả và cách kiểm thử Core](../../docs/HEADLESS-CORE.md).
+
 ## Yêu cầu từ trình duyệt đi qua đâu
 
 1. Người dùng vào kho qua Caddy. OAuth2 Proxy thực hiện đăng nhập OIDC với Keycloak, quản lý cookie phiên và truyền danh tính đến App.

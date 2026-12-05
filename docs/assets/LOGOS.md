@@ -9,3 +9,5 @@ Các biểu tượng React, Vite, Docker, PostgreSQL, Node.js, SQLite, Git, GitH
 Những sơ đồ nhắc đến Caddy, Keycloak, OAuth2 Proxy, Open Food Facts và Groq sử dụng ký hiệu chức năng do DX-TRACE vẽ (định tuyến, đăng nhập, xác thực, thông tin hàng hóa và xử lý). Tên sản phẩm dùng để nhận diện công nghệ; nhãn hiệu thuộc chủ sở hữu tương ứng.
 
 Khối, mũi tên, ký hiệu nghiệp vụ và cách trình bày của DX-TRACE áp dụng [MIT](../../LICENSE). Phạm vi triển khai hiện hành được mô tả trong [kiến trúc](../architecture.md).
+
+Ảnh `dxtrace-*.webp` được chụp từ bản chạy cục bộ với Kho thực hành và dữ liệu tổng hợp. Ảnh Quality Portal dùng hai bước cài mô hình và lập phiếu mẫu trong một môi trường tách riêng.
