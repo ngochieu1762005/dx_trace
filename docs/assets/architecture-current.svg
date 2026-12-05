@@ -1,104 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 1060" role="img" aria-labelledby="title desc">
-<!-- SPDX-License-Identifier: MIT -->
-<title>DX-TRACE · Kiến trúc triển khai</title>
-<desc>Các tuyến trình duyệt, thiết bị và tích hợp qua Caddy, cổng API và lõi nghiệp vụ.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#426887"/></marker></defs>
-<rect width="1240" height="1020" rx="20" fill="#f4f7fa"/>
-<g font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="720" viewBox="0 0 1260 720" role="img" aria-labelledby="title description">
+  <!-- SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+       SPDX-License-Identifier: MIT
+       DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu -->
+  <title id="title">3. Architecture Diagram — DX-TRACE</title>
+  <desc id="description">Trình duyệt đi qua Caddy, OAuth2 Proxy, App React và Apache APISIX đến Core headless. OAuth2 Proxy dùng Keycloak và PostgreSQL để quản lý định danh. Thiết bị IoT kết nối qua HTTPS để gửi số đo nhiệt độ hoặc dùng dịch vụ thoại tùy chọn. Core lưu dữ liệu trong SQLite WAL, tệp đính kèm trong kho riêng, hỗ trợ Flowable BPMN và xuất gói bằng chứng quyết định.</desc>
+  <defs>
+    <linearGradient id="blue" x2="0%" y2="100%"><stop stop-color="#dceafb"/><stop offset="1" stop-color="#7ba8de"/></linearGradient>
+    <linearGradient id="blueHard" x2="0%" y2="100%"><stop stop-color="#dcebf7"/><stop offset="1" stop-color="#3672ae"/></linearGradient>
+    <linearGradient id="green" x2="0%" y2="100%"><stop stop-color="#dfefd7"/><stop offset="1" stop-color="#89bd75"/></linearGradient>
+    <linearGradient id="red" x2="0%" y2="100%"><stop stop-color="#ffd6cf"/><stop offset="1" stop-color="#ef9d91"/></linearGradient>
+    <linearGradient id="amber" x2="0%" y2="100%"><stop stop-color="#ffc84d"/><stop offset="1" stop-color="#ee9a08"/></linearGradient>
+    <linearGradient id="purple" x2="0%" y2="100%"><stop stop-color="#8a73ed"/><stop offset="1" stop-color="#0960a5"/></linearGradient>
+    <linearGradient id="paper" x2="100%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7eff2"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10 2.7 5Z" fill="#13181a"/>
+    </marker>
+    <g id="database" stroke="#ab6a15" stroke-width="1.8">
+      <path d="M0 15V84c0 8.5 22.4 15 50 15s50-6.5 50-15V15Z" fill="url(#amber)"/>
+      <path d="M0 61c0 8.5 22.4 15 50 15s50-6.5 50-15M0 38c0 8.5 22.4 15 50 15s50-6.5 50-15" fill="none" opacity=".8"/>
+      <ellipse cx="50" cy="15" rx="50" ry="15" fill="#f5aa14"/>
+    </g>
+    <style>
+      text{font-family:Arial,"Liberation Sans",sans-serif;fill:#11191c}
+      .title{font-size:23px;font-weight:600}
+      .label{font-size:14px}
+      .strong{font-weight:700}
+      .small{font-size:11px}
+      .mini{font-size:10.5px}
+      .center{text-anchor:middle}
+      .wire,.both,.branch{fill:none;stroke:#171d20;stroke-width:1.35;stroke-dasharray:8 8;stroke-linejoin:round}
+      .wire,.both{marker-end:url(#arrow)}
+      .both{marker-start:url(#arrow)}
+      .white{fill:white}
+    </style>
+  </defs>
 
-<text x="34" y="48" font-size="29" font-weight="700" fill="#16334d">DX-TRACE</text>
-<text x="34" y="79" font-size="20" font-weight="400" fill="#35526a">Kiến trúc triển khai · Docker Compose</text>
-<text x="865" y="75" font-size="15" font-weight="400" fill="#35526a">Nét đứt: tuyến tùy chọn</text>
-<rect x="32" y="110" width="284" height="76" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<text x="48" y="141" font-size="18" font-weight="700" fill="#16334d">Trình duyệt</text>
-<text x="48" y="164" font-size="14" font-weight="400" fill="#35526a">Kho · Kiểm định · Tài liệu</text>
-<rect x="366" y="110" width="300" height="76" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<text x="382" y="141" font-size="18" font-weight="700" fill="#16334d">Thiết bị IoT</text>
-<text x="382" y="164" font-size="14" font-weight="400" fill="#35526a">POST /api/ingest · Bearer</text>
-<rect x="716" y="110" width="492" height="76" rx="10" fill="#fffaf0" stroke="#b88b42" />
-<text x="732" y="141" font-size="18" font-weight="700" fill="#16334d">Ứng dụng tích hợp</text>
-<text x="732" y="164" font-size="14" font-weight="400" fill="#35526a">OIDC JWT · Tuyến HTTPS do quản trị viên cấu hình</text>
-<path d="M174 186V216" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M516 186V216" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M1136 186V216" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<rect x="32" y="216" width="1176" height="77" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<svg x="48" y="229" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#355d76" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13m-4-4 4 4-4 4M21 17H8m4-4-4 4 4 4"/></svg>
-<text x="82" y="247" font-size="18" font-weight="700" fill="#16334d">Caddy · HTTPS</text>
-<text x="48" y="270" font-size="14" font-weight="400" fill="#35526a">Tên miền giới thiệu và tài liệu: tệp tĩnh trên VPS   |   Tên miền kho: phiên hoặc đầu dò   |   Tên miền danh tính: Keycloak</text>
-<path d="M176 293V337" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M1136 293V337" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<text x="47" y="322" font-size="15" font-weight="400" fill="#35526a">Web và API kho</text>
-<text x="528" y="322" font-size="15" fill="#35526a">Tên miền danh tính</text>
-<rect x="32" y="337" width="288" height="81" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<svg x="48" y="350" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#355d76" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/></svg>
-<text x="82" y="368" font-size="18" font-weight="700" fill="#16334d">OAuth2 Proxy · signin</text>
-<text x="48" y="391" font-size="14" font-weight="400" fill="#35526a">OIDC, cookie và danh tính</text>
-<rect x="367" y="337" width="303" height="81" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<svg x="383" y="350" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#355d76" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
-<text x="417" y="368" font-size="18" font-weight="700" fill="#16334d">Keycloak · identity</text>
-<text x="383" y="391" font-size="14" font-weight="400" fill="#35526a">Miền warehouse · client dx-trace</text>
-<rect x="714" y="337" width="226" height="81" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<image x="730" y="350" width="25" height="25" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBkPSJNOTMuODA5IDkyLjExMmMuNzg1LTYuNTMzLjU1LTcuNDkyIDUuNDE2LTYuNDMzbDEuMjM1LjEwOGMzLjc0Mi4xNyA4LjYzNy0uNjAyIDExLjUxMy0xLjkzOCA2LjE5MS0yLjg3MyA5Ljg2MS03LjY2OCAzLjc1OC02LjQwOS0xMy45MjQgMi44NzMtMTQuODgxLTEuODQyLTE0Ljg4MS0xLjg0MiAxNC43MDMtMjEuODE1IDIwLjg0OS00OS41MDggMTUuNTQzLTU2LjI4Ny0xNC40Ny0xOC40ODktMzkuNTE3LTkuNzQ2LTM5LjkzNi05LjUybC0uMTM0LjAyNWMtMi43NTEtLjU3MS01LjgzLS45MTItOS4yODktLjk2OC02LjMwMS0uMTA0LTExLjA4MiAxLjY1Mi0xNC43MDkgNC40MDIgMCAwLTQ0LjY4My0xOC40MDktNDIuNjA0IDIzLjE1MS40NDIgOC44NDEgMTIuNjcyIDY2Ljg5OCAyNy4yNiA0OS4zNjIgNS4zMzItNi40MTIgMTAuNDg0LTExLjgzNCAxMC40ODQtMTEuODM0IDIuNTU4IDEuNjk5IDUuNjIyIDIuNTY3IDguODM0IDIuMjU1bC4yNDktLjIxMmMtLjA3OC43OTYtLjA0NCAxLjU3NS4wOTkgMi40OTctMy43NTcgNC4xOTktMi42NTMgNC45MzYtMTAuMTY2IDYuNDgyLTcuNjAyIDEuNTY2LTMuMTM2IDQuMzU1LS4yMjEgNS4wODQgMy41MzUuODg0IDExLjcxMiAyLjEzNiAxNy4yMzgtNS41OThsLS4yMi44ODJjMS40NzQgMS4xOCAxLjM3NSA4LjQ3NyAxLjU4MyAxMy42OS4yMDkgNS4yMTQuNTU4IDEwLjA3OSAxLjYyMSAxMi45NDggMS4wNjMgMi44NjggMi4zMTcgMTAuMjU2IDEyLjE5MSA4LjE0IDguMjUyLTEuNzY0IDE0LjU2MS00LjMwOSAxNS4xMzYtMjcuOTg1Ii8+PHBhdGggZD0iTTc1LjQ1OCAxMjUuMjU2Yy00LjM2NyAwLTcuMjExLTEuNjg5LTguOTM4LTMuMzItMi42MDctMi40Ni0zLjY0MS01LjYyOS00LjI1OS03LjUyMmwtLjI2Ny0uNzljLTEuMjQ0LTMuMzU4LTEuNjY2LTguMTkzLTEuOTE2LTE0LjQxOS0uMDM4LS45MzUtLjA2NC0xLjg5OC0uMDkzLTIuOTE5LS4wMjEtLjc0Ny0uMDQ3LTEuNjg0LS4wODUtMi42NjRhMTguOCAxOC44IDAgMDEtNC45NjIgMS41NjhjLTMuMDc5LjUyNi02LjM4OS4zNTYtOS44NC0uNTA3LTIuNDM1LS42MDktNC45NjUtMS44NzEtNi40MDctMy44Mi00LjIwMyAzLjY4MS04LjIxMiAzLjE4Mi0xMC4zOTYgMi40NTMtMy44NTMtMS4yODUtNy4zMDEtNC44OTYtMTAuNTQyLTExLjAzNy0yLjMwOS00LjM3NS00LjU0Mi0xMC4wNzUtNi42MzgtMTYuOTQzLTMuNjUtMTEuOTYtNS45NjktMjQuNTU3LTYuMTc1LTI4LjY5M0M0LjI5MiAyMy42OTggNy43NzcgMTQuNDQgMTUuMjk2IDkuMTI5IDI3LjE1Ny43NTEgNDUuMTI4IDUuNjc4IDUxLjY4IDcuOTE1YzQuNDAyLTIuNjUzIDkuNTgxLTMuOTQ0IDE1LjQzMy0zLjg1MSAzLjE0My4wNTEgNi4xMzYuMzI3IDguOTE2LjgyMyAyLjktLjkxMiA4LjYyOC0yLjIyMSAxNS4xODUtMi4xMzkgMTIuMDgxLjE0NCAyMi4wOTIgNC44NTIgMjguOTQ5IDEzLjYxNSA0Ljg5NCA2LjI1MiAyLjQ3NCAxOS4zODEuNTk3IDI2LjY1MS0yLjY0MiAxMC4yMjYtNy4yNzEgMjEuMTAyLTEyLjk1NyAzMC41NyAxLjU0NC4wMTEgMy43ODEtLjE3NCA2Ljk2MS0uODMxIDYuMjc0LTEuMjk1IDguMTA5IDIuMDY5IDguNjA3IDMuNTc1IDEuOTk1IDYuMDQyLTYuNjc3IDEwLjYwOC05LjM4MiAxMS44NjQtMy40NjYgMS42MDktOS4xMTcgMi41ODktMTMuNzQ1IDIuMzc3bC0uMjAyLS4wMTMtMS4yMTYtLjEwNy0uMTIgMS4wMTQtLjExNi45OTFjLS4zMTEgMTEuOTk5LTIuMDI1IDE5LjU5OC01LjU1MiAyNC42MTktMy42OTcgNS4yNjQtOC44MzUgNi43MzktMTMuMzYxIDcuNzA5LTEuNTQ0LjMzLTIuOTQ3LjQ3NC00LjIxOS40NzR6bS05LjE5LTQzLjY3MWMyLjgxOSAyLjI1NiAzLjA2NiA2LjUwMSAzLjI4NyAxNC40MzQuMDI4Ljk5LjA1NCAxLjkyNy4wODkgMi44MDIuMTA2IDIuNjUuMzU1IDguODU1IDEuMzI3IDExLjQ3Ny4xMzcuMzcxLjI2Ljc0Ny4zOSAxLjE0NiAxLjA4MyAzLjMxNiAxLjYyNiA0Ljk3OSA2LjMwOSAzLjk3OCAzLjkzMS0uODQzIDUuOTUyLTEuNTk5IDcuNTM0LTMuODUxIDIuMjk5LTMuMjc0IDMuNTg1LTkuODYgMy44MjEtMTkuNTc1bDQuNzgzLjExNi00Ljc1LS41Ny4xNC0xLjE4NmMuNDU1LTMuOTEuNzgzLTYuNzM0IDMuMzk2LTguNjAyIDIuMDk3LTEuNDk4IDQuNDg2LTEuMzUzIDYuMzg5LTEuMDEtMi4wOTEtMS41OC0yLjY2OS0zLjQzMy0yLjgyMy00LjE5M2wtLjM5OS0xLjk2NSAxLjEyMS0xLjY2M2M2LjQ1Ny05LjU4IDExLjc4MS0yMS4zNTQgMTQuNjA5LTMyLjMwNCAyLjkwNi0xMS4yNTEgMi4wMi0xNy4yMjYgMS4xMzQtMTguMzU2LTExLjcyOS0xNC45ODctMzIuMDY4LTguNzk5LTM0LjE5Mi04LjA5N2wtLjM1OS4xOTQtMS44LjMzNS0uOTIyLS4xOTFjLTIuNTQyLS41MjgtNS4zNjYtLjgyLTguMzkzLS44NjktNC43NTYtLjA4LTguNTkzIDEuMDQ0LTExLjczOSAzLjQzMWwtMi4xODMgMS42NTUtMi41MzMtMS4wNDNjLTUuNDEyLTIuMjEzLTIxLjMwOC02LjY2Mi0yOS42OTYtLjcyMS00LjY1NiAzLjI5OC02Ljc3NyA5Ljc2LTYuMzA1IDE5LjIwNy4xNTYgMy4xMTkgMi4yNzUgMTQuOTI2IDUuNzcxIDI2LjM3NyA0LjgzMSAxNS44MjUgOS4yMjEgMjEuMDgyIDExLjA1NCAyMS42OTMuMzIuMTA4IDEuMTUtLjUzNyAxLjk3Ni0xLjUyOWEyNzAuNzA4IDI3MC43MDggMCAwMTEwLjY5NC0xMi4wN2wyLjc3LTIuOTE1IDMuMzQ5IDIuMjI1YzEuMzUuODk3IDIuODM5IDEuNDA2IDQuMzY4IDEuNTAybDcuOTg3LTYuODEyLTEuMTU3IDExLjgwOGMtLjAyNi4yNjUtLjAzOS42MjYuMDY1IDEuMjk2bC4zNDggMi4yMzgtMS41MSAxLjY4OC0uMTc0LjE5NiA0LjM4OCAyLjAyNSAxLjgzNi0yLjMwMXoiLz48cGF0aCBmaWxsPSIjMzM2NzkxIiBkPSJNMTE1LjczMSA3Ny40NGMtMTMuOTI1IDIuODczLTE0Ljg4Mi0xLjg0Mi0xNC44ODItMS44NDIgMTQuNzAzLTIxLjgxNiAyMC44NDktNDkuNTEgMTUuNTQ1LTU2LjI4N0MxMDEuOTI0LjgyMyA3Ni44NzUgOS41NjYgNzYuNDU3IDkuNzkzbC0uMTM1LjAyNGMtMi43NTEtLjU3MS01LjgzLS45MTEtOS4yOTEtLjk2Ny02LjMwMS0uMTAzLTExLjA4IDEuNjUyLTE0LjcwNyA0LjQwMiAwIDAtNDQuNjg0LTE4LjQwOC00Mi42MDYgMjMuMTUxLjQ0MiA4Ljg0MiAxMi42NzIgNjYuODk5IDI3LjI2IDQ5LjM2MyA1LjMzMi02LjQxMiAxMC40ODMtMTEuODM0IDEwLjQ4My0xMS44MzQgMi41NTkgMS42OTkgNS42MjIgMi41NjcgOC44MzMgMi4yNTVsLjI1LS4yMTJjLS4wNzguNzk2LS4wNDIgMS41NzUuMSAyLjQ5Ny0zLjc1OCA0LjE5OS0yLjY1NCA0LjkzNi0xMC4xNjcgNi40ODItNy42MDIgMS41NjYtMy4xMzYgNC4zNTUtLjIyIDUuMDg0IDMuNTM0Ljg4NCAxMS43MTIgMi4xMzYgMTcuMjM3LTUuNTk4bC0uMjIxLjg4MmMxLjQ3MyAxLjE4IDIuNTA3IDcuNjcyIDIuMzM0IDEzLjU1Ny0uMTc0IDUuODg1LS4yOSA5LjkyNi44NzEgMTMuMDgyIDEuMTYgMy4xNTYgMi4zMTYgMTAuMjU2IDEyLjE5MiA4LjE0IDguMjUyLTEuNzY4IDEyLjUyOC02LjM1MSAxMy4xMjQtMTMuOTk1LjQyMi01LjQzNSAxLjM3Ny00LjYzMSAxLjQzOC05LjQ5bC43NjctMi4zYy44ODQtNy4zNjcuMTQtOS43NDMgNS4yMjUtOC42MzhsMS4yMzUuMTA4YzMuNzQyLjE3IDguNjM5LS42MDIgMTEuNTE0LTEuOTM4IDYuMTktMi44NzEgOS44NjEtNy42NjcgMy43NTgtNi40MDh6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTc1Ljk1NyAxMjIuMzA3Yy04LjIzMiAwLTEwLjg0LTYuNTE5LTExLjkwNy05LjE4NS0xLjU2Mi0zLjkwNy0xLjg5OS0xOS4wNjktMS41NTEtMzEuNTAzYTEuNTkgMS41OSAwIDAxMS42NC0xLjU1IDEuNTk0IDEuNTk0IDAgMDExLjU1IDEuNjM5Yy0uNDAxIDE0LjM0MS4xNjggMjcuMzM3IDEuMzI0IDMwLjIyOSAxLjgwNCA0LjUwOSA0LjU0IDguNDUzIDEyLjI3NSA2Ljc5NiA3LjM0My0xLjU3NSAxMC4wOTMtNC4zNTkgMTEuMzE4LTExLjQ2Ljk0LTUuNDQ5IDIuNzk5LTIwLjk1MSAzLjAyOC0yNC4wMWExLjU5MyAxLjU5MyAwIDAxMS43MS0xLjQ3MiAxLjU5NyAxLjU5NyAwIDAxMS40NzIgMS43MWMtLjIzOSAzLjE4NS0yLjA4OSAxOC42NTctMy4wNjUgMjQuMzE1LTEuNDQ2IDguMzg3LTUuMTg1IDEyLjE5MS0xMy43OTQgMTQuMDM3LTEuNDYzLjMxMy0yLjc5Mi40NTMtNCAuNDU0ek0zMS4zMjEgOTAuNDY2YTYuNzEgNi43MSAwIDAxLTIuMTE2LS4zNWMtNS4zNDctMS43ODQtMTAuNDQtMTAuNDkyLTE1LjEzOC0yNS44ODUtMy41NzYtMTEuNzE3LTUuODQyLTIzLjk0Ny02LjA0MS0yNy45MjItLjU4OS0xMS43ODQgMi40NDUtMjAuMTIxIDkuMDItMjQuNzc4IDEzLjAwNy05LjIxNiAzNC44ODgtLjQ0IDM1LjgxMy0uMDYyYTEuNTk2IDEuNTk2IDAgMDEtMS4yMDcgMi45NTVjLS4yMTEtLjA4Ni0yMS4xOTMtOC40OTItMzIuNzY4LS4yODUtNS42MjIgMy45ODYtOC4yMDMgMTEuMzkyLTcuNjcyIDIyLjAxMS4xNjcgMy4zNDkgMi4yODQgMTUuMjg1IDUuOTA2IDI3LjE0OSA0LjE5NCAxMy43NDIgOC45NjcgMjIuNDEzIDEzLjA5NiAyMy43OS42NDguMjE2IDIuNjIuODczIDUuNDM5LTIuNTE3QTI0NS4yNzIgMjQ1LjI3MiAwIDAxNDUuODggNzMuMDQ2YTEuNTk2IDEuNTk2IDAgMDEyLjMwNCAyLjIwOGMtLjA0OC4wNS00Ljg0NyA1LjA2Ny0xMC4wNzcgMTEuMzU5LTIuNDc3IDIuOTc5LTQuODUxIDMuODUzLTYuNzg2IDMuODUzem02OS40MjktMTMuNDQ1YTEuNTk2IDEuNTk2IDAgMDEtMS4zMjItMi40ODdjMTQuODYzLTIyLjA1NSAyMC4wOC00OC43MDQgMTUuNjEyLTU0LjQxNC01LjYyNC03LjE4Ni0xMy41NjUtMTAuOTM5LTIzLjYwNC0xMS4xNTYtNy40MzMtLjE2LTEzLjM0MSAxLjczOC0xNC4zMDcgMi4wNjlsLS4yNDMuMDk5Yy0uOTcxLjMwNS0xLjcxNi0uMjI3LTEuOTk3LS44NDlhMS42IDEuNiAwIDAxLjYzMS0yLjAyNWMuMDQ2LS4wMjcuMTkyLS4wODkuNDI5LS4xNzZsLS4wMjEuMDA2LjAyMS0uMDA3YzEuNjQxLS42MDEgNy42MzktMi40IDE1LjA2OC0yLjMxNSAxMS4xMDguMTE4IDIwLjI4NCA0LjQwMSAyNi41MzQgMTIuMzg4IDIuOTU3IDMuNzc5IDIuOTY0IDEyLjQ4NS4wMTkgMjMuODg3LTMuMDAyIDExLjYyNS04LjY1MSAyNC4xMTgtMTUuNDk3IDM0LjI3Ny0uMzA2LjQ1Ny0uODEuNzAzLTEuMzIzLjcwM3ptLjc2IDEwLjIxYy0yLjUzOCAwLTQuODEzLS4zNTgtNi4xNzUtMS4xNzQtMS40LS44MzktMS42NjctMS45NzktMS43MDItMi41ODQtLjM4Mi02LjcxIDMuMzItNy44NzggNS4yMDgtOC40MTEtLjI2My0uMzk4LS42MzctLjg2Ni0xLjAyNC0xLjM0OS0xLjEwMS0xLjM3Ni0yLjYwOS0zLjI2LTMuNzcxLTYuMDc4LS4xODItLjQ0LS43NTItMS40NjMtMS40MTItMi42NDgtMy41NzktNi40MTgtMTEuMDI2LTE5Ljc3My02LjI0Mi0yNi42MTIgMi4yMTQtMy4xNjUgNi42MjMtNC40MTEgMTMuMTE5LTMuNzE2Qzk3LjYgMjguODM3IDg4LjUgMTAuNjI1IDY2LjkwNyAxMC4yNzFjLTYuNDk0LS4xMDgtMTEuODIgMS44ODktMTUuODIyIDUuOTMtOC45NiA5LjA0OS04LjYzNiAyNS40MjItOC42MzEgMjUuNTg2YTEuNTk1IDEuNTk1IDAgMTEtMy4xOS4wODRjLS4wMi0uNzI3LS4zNTQtMTcuOTA5IDkuNTU0LTI3LjkxNkM1My40NTUgOS4yNzIgNTkuNTU5IDYuOTYgNjYuOTYgNy4wODFjMTMuODE0LjIyNyAyMi43MDYgNy4yNSAyNy43MzIgMTMuMTAxIDUuNDc5IDYuMzc3IDguMTY1IDEzLjQxMSA4LjM4NiAxNS43NTkuMTY1IDEuNzQ2LTEuMDg4IDIuMDk1LTEuMzQxIDIuMTQ3bC0uNTc2LjAxM2MtNi4zNzUtMS4wMjEtMTAuNDY1LS4zMTItMTIuMTU2IDIuMTA0LTMuNjM5IDUuMjAxIDMuNDA2IDE3LjgzNCA2LjQxNCAyMy4yMjkuNzY4IDEuMzc2IDEuMzIyIDIuMzcxIDEuNTc2IDIuOTg1Ljk4OCAyLjM5NiAyLjI3NyA0LjAwNiAzLjMxMiA1LjMuOTExIDEuMTM4IDEuNyAyLjEyNSAxLjk4MiAzLjI4My4xMzEuMjMgMS45OSAyLjk4IDEzLjAyMS43MDMgMi43NjUtLjU3IDQuNDIzLS4wODMgNC45MyAxLjQ1Ljk5NyAzLjAxNS00LjU5NyA2LjUzMi03LjY5NCA3Ljk3LTIuNzc1IDEuMjktNy4yMDQgMi4xMDYtMTEuMDM2IDIuMTA2em0tNC42OTYtNC4wMjFjLjM1LjM1MyAyLjEwMS45NjIgNS43MjcuODA2IDMuMjI0LS4xMzggNi42MjQtLjgzOSA4LjY2NC0xLjc4NiAyLjYwOS0xLjIxMiA0LjM1MS0yLjU2NyA1LjI1My0zLjQ5MmwtLjUuMDkyYy03LjA1MyAxLjQ1Ni0xMi4wNDIgMS4yNjItMTQuODI4LS41NzdhNi4xNjIgNi4xNjIgMCAwMS0uNTQtLjQwMWMtLjMwMi4xMTktLjU4MS4xOTctLjc4LjI1My0xLjU4LjQ0My0zLjIxNC45MDItMi45OTYgNS4xMDV6bS00NS41NjIgOC45MTVjLTEuNzUyIDAtMy41OTYtLjIzOS01LjQ3OS0uNzEtMS45NTEtLjQ4OC01LjI0LTEuOTU3LTUuMTktNC4zNy4wNTctMi43MDcgMy45OTQtMy41MTkgNS40NzYtMy44MjQgNS4zNTQtMS4xMDMgNS43MDMtMS41NDUgNy4zNzYtMy42Ny40ODgtLjYxOSAxLjA5NS0xLjM5IDEuOTIzLTIuMzE0IDEuMjI5LTEuMzc2IDIuNTcyLTIuMDczIDMuOTkyLTIuMDczLjk4OSAwIDEuOC4zMzUgMi4zMzYuNTU4IDEuNzA4LjcwOCAzLjEzMyAyLjQyIDMuNzE5IDQuNDY3LjUyOSAxLjg0Ny4yNzYgMy42MjUtLjcxIDUuMDA2LTMuMjM3IDQuNTMzLTcuODg2IDYuOTMtMTMuNDQzIDYuOTN6bS03LjIyMi00Ljk0M2MuNDgxLjM3MiAxLjQ0NS44NjkgMi41MTggMS4xMzcgMS42MzEuNDA4IDMuMjEzLjYxNSA0LjcwNS42MTUgNC41NDYgMCA4LjE5Ni0xLjg4MiAxMC44NDctNS41OTQuNTUzLS43NzQuMzg3LTEuNzU3LjIzOS0yLjI3NC0uMzEtMS4wODMtMS4wOC0yLjA2OC0xLjg3My0yLjM5Ny0uNDMtLjE3OC0uNzg3LS4zMTQtMS4xMTUtLjMxNC0uMTc2IDAtLjcxMiAwLTEuNjE0IDEuMDA5YTQxLjE0NiA0MS4xNDYgMCAwMC0xLjc5NCAyLjE2MmMtMi4wODQgMi42NDYtMy4wMzkgMy41NDQtOS4yMzkgNC44MjEtMS41MTMuMzEtMi4yODkuNjI2LTIuNjc0LjgzNXptMTIuMjY5LTcuMzZhMS41OTYgMS41OTYgMCAwMS0xLjU3NS0xLjM1NCA4LjIxOCA4LjIxOCAwIDAxLS4wOC0uNzk5Yy00LjA2NC0uMDc2LTcuOTg1LTEuODItMTAuOTYyLTQuOTI2LTMuNzY0LTMuOTI3LTUuNDc3LTkuMzY4LTQuNjk5LTE0LjkyNy44NDUtNi4wMzcuNTI5LTExLjM2Ni4zNTktMTQuMjI5LS4wNDctLjc5Ni0uMDgxLTEuMzcxLS4wNzktMS43NjkuMDAzLS41MDUuMDEzLTEuODQ0IDQuNDg5LTQuMTEzIDEuNTkyLS44MDcgNC43ODQtMi4yMTUgOC4yNzEtMi41NzYgNS43NzctLjU5NyA5LjU4NSAxLjk3NiAxMC43MjUgNy4yNDYgMy4wNzcgMTQuMjI4LjI0NCAyMC41MjEtMS44MjUgMjUuMTE3LS4zODUuODU2LS43NDkgMS42NjQtMS4wNCAyLjQ0N2wtLjI1Ny42OWMtMS4wOTMgMi45MzEtMi4wMzggNS40NjMtMS43NDggNy4zNTRhMS41OTUgMS41OTUgMCAwMS0xLjMzNSAxLjgxOWwtLjI0NC4wMnpNNDIuNDY0IDQyLjI2bC4wNjIgMS4xMzljLjE3NiAyLjk3NC41MDQgOC41MDgtLjM4NCAxNC44Ni0uNjQxIDQuNTg1Ljc1OSA5LjA2IDMuODQzIDEyLjI3NiAyLjQzNyAyLjU0MiA1LjY0NCAzLjk0NSA4Ljk0IDMuOTQ1aC4wNjhjLjM2OS0xLjU1NS45ODItMy4xOTcgMS42NDItNC45NjZsLjI1NS0uNjg2Yy4zMjktLjg4NC43MTQtMS43NCAxLjEyMi0yLjY0NiAxLjk5MS00LjQyNCA0LjQ3LTkuOTMxIDEuNjE1LTIzLjEzMi0uNTY1LTIuNjE1LTEuOTM2LTQuMTI4LTQuMTg5LTQuNjI3LTQuNjI4LTEuMDIyLTExLjUyNSAyLjQ1OS0xMi45NzQgMy44Mzd6bTkuNjMtLjY3N2MtLjA4LjU2NCAxLjAzMyAyLjA3IDIuNDg1IDIuMjcxIDEuNDQ5LjIwMyAyLjY4OS0uOTc1IDIuNzY4LTEuNTM5LjA3OS0uNTY0LTEuMDMzLTEuMTg2LTIuNDg1LTEuMzg4LTEuNDUxLS4yMDItMi42OTEuMDkyLTIuNzY4LjY1NnptMi44MTggMi44MjZsLS40MDctLjAyOGMtLjktLjEyNS0xLjgxLS42OTItMi40MzMtMS41MTgtLjIxOS0uMjktLjU3Ni0uODUyLS41MDUtMS4zNTQuMTAxLS43MzYuOTk5LTEuMTc3IDIuNC0xLjE3Ny4zMTMgMCAuNjM5LjAyMy45NjcuMDY5Ljc2Ni4xMDYgMS40NzcuMzI3IDIuMDAyLjYyLjkxLjUwOC45NzcgMS4wNzUuOTM2IDEuMzY4LS4xMTIuODEzLTEuNDA1IDIuMDItMi45NiAyLjAyem0tMi4yODktMi43MzJjLjA0NS4zNDguOTA3IDEuNDk2IDIuMDI5IDEuNjUxbC4yNjEuMDE4YzEuMDM2IDAgMS44MS0uODE1IDEuOTAxLTEuMDgyLS4wOTYtLjE4Mi0uNzYyLS42MzQtMi4wMjUtLjgxYTUuODIzIDUuODIzIDAgMDAtLjgyMS0uMDU5Yy0uODEyIDAtMS4yNDMuMTgzLTEuMzQ1LjI4MnptNDMuNjA1LTEuMjQ1Yy4wNzkuNTY0LTEuMDMzIDIuMDctMi40ODQgMi4yNzItMS40NS4yMDItMi42OTEtLjk3NS0yLjc3MS0xLjUzOS0uMDc2LS41NjQgMS4wMzYtMS4xODcgMi40ODYtMS4zODggMS40NS0uMjAzIDIuNjg5LjA5MiAyLjc2OS42NTV6bS0yLjgxOSAyLjU2Yy0xLjM5NiAwLTIuNjAxLTEuMDg2LTIuNy0xLjc5MS0uMTE1LS44NDYgMS4yNzgtMS40ODkgMi43MTItMS42ODguMzE2LS4wNDQuNjI5LS4wNjYuOTMtLjA2NiAxLjIzOCAwIDIuMDU4LjM2MyAyLjE0Ljk0OS4wNTMuMzc5LS4yMzguOTY0LS43MzkgMS40OTItLjMzMS4zNDctMS4wMjYuOTQ4LTEuOTczIDEuMDc5bC0uMzcuMDI1em0uOTQzLTMuMDEzYy0uMjc2IDAtLjU2NC4wMjEtLjg1Ni4wNjEtMS40NDEuMjAxLTIuMzAxLjc3OS0yLjI1OSAxLjA4OS4wNDguMzQxLjk2OCAxLjMzMiAyLjE3MyAxLjMzMmwuMjk3LS4wMjFjLjc4Ny0uMTA5IDEuMzc4LS42MjMgMS42Ni0uOTE5LjQ0My0uNDY1LjYxOS0uOTAzLjU5OC0xLjA1Mi0uMDI4LS4xOTgtLjU2LS40OS0xLjYxMy0uNDl6bTMuOTY1IDMyLjg0M2ExLjU5NCAxLjU5NCAwIDAxLTEuMzI0LTIuNDgzYzMuMzk4LTUuMDc1IDIuNzc2LTEwLjI1IDIuMTc1LTE1LjI1NS0uMjU3LTIuMTMyLS41MjEtNC4zMzctLjQ1My02LjQ1My4wNy0yLjE3Ny4zNDctMy45NzMuNjE0LTUuNzEuMzE3LTIuMDU4LjYxNy00LjAwMi40OTMtNi4zMWExLjU5NSAxLjU5NSAwIDExMy4xODYtLjE3MmMuMTQyIDIuNjM4LS4xOTcgNC44MzgtLjUyNSA2Ljk2Ny0uMjUzIDEuNjQzLS41MTUgMy4zNDItLjU3OCA1LjMyNy0uMDYxIDEuODc0LjE3OCAzLjg2NC40MzEgNS45Ny42NCA1LjMyMiAxLjM2NSAxMS4zNTQtMi42OTEgMTcuNDExYTEuNTk2IDEuNTk2IDAgMDEtMS4zMjguNzA4eiIvPjwvc3ZnPg=="/>
-<text x="764" y="368" font-size="18" font-weight="700" fill="#16334d">PostgreSQL</text>
-<text x="730" y="391" font-size="14" font-weight="400" fill="#35526a">identitydb · dbnet</text>
-<rect x="972" y="337" width="236" height="81" rx="10" fill="#fffaf0" stroke="#b88b42" />
-<text x="988" y="368" font-size="18" font-weight="700" fill="#16334d">External API · 8093</text>
-<text x="988" y="391" font-size="14" font-weight="400" fill="#35526a">JWT, chính sách chỉ đọc</text>
-<path d="M510 293V337" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M332 293V474H320" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<text x="345" y="453" font-size="15" font-weight="400" fill="#35526a">/api/ingest</text>
-<path d="M320 374H326M338 374H367" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M670 374H714" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M176 418V465" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<rect x="32" y="465" width="288" height="91" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<image x="48" y="478" width="25" height="25" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjNjFEQUZCIj48Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIxMS40Ii8+PHBhdGggZD0iTTEwNy4zIDQ1LjJjLTIuMi0uOC00LjUtMS42LTYuOS0yLjMuNi0yLjQgMS4xLTQuOCAxLjUtNy4xIDIuMS0xMy4yLS4yLTIyLjUtNi42LTI2LjEtMS45LTEuMS00LTEuNi02LjQtMS42LTcgMC0xNS45IDUuMi0yNC45IDEzLjktOS04LjctMTcuOS0xMy45LTI0LjktMTMuOS0yLjQgMC00LjUuNS02LjQgMS42LTYuNCAzLjctOC43IDEzLTYuNiAyNi4xLjQgMi4zLjkgNC43IDEuNSA3LjEtMi40LjctNC43IDEuNC02LjkgMi4zQzguMiA1MCAxLjQgNTYuNiAxLjQgNjRzNi45IDE0IDE5LjMgMTguOGMyLjIuOCA0LjUgMS42IDYuOSAyLjMtLjYgMi40LTEuMSA0LjgtMS41IDcuMS0yLjEgMTMuMi4yIDIyLjUgNi42IDI2LjEgMS45IDEuMSA0IDEuNiA2LjQgMS42IDcuMSAwIDE2LTUuMiAyNC45LTEzLjkgOSA4LjcgMTcuOSAxMy45IDI0LjkgMTMuOSAyLjQgMCA0LjUtLjUgNi40LTEuNiA2LjQtMy43IDguNy0xMyA2LjYtMjYuMS0uNC0yLjMtLjktNC43LTEuNS03LjEgMi40LS43IDQuNy0xLjQgNi45LTIuMyAxMi41LTQuOCAxOS4zLTExLjQgMTkuMy0xOC44cy02LjgtMTQtMTkuMy0xOC44ek05Mi41IDE0LjdjNC4xIDIuNCA1LjUgOS44IDMuOCAyMC4zLS4zIDIuMS0uOCA0LjMtMS40IDYuNi01LjItMS4yLTEwLjctMi0xNi41LTIuNS0zLjQtNC44LTYuOS05LjEtMTAuNC0xMyA3LjQtNy4zIDE0LjktMTIuMyAyMS0xMi4zIDEuMyAwIDIuNS4zIDMuNS45ek04MS4zIDc0Yy0xLjggMy4yLTMuOSA2LjQtNi4xIDkuNi0zLjcuMy03LjQuNC0xMS4yLjQtMy45IDAtNy42LS4xLTExLjItLjQtMi4yLTMuMi00LjItNi40LTYtOS42LTEuOS0zLjMtMy43LTYuNy01LjMtMTAgMS42LTMuMyAzLjQtNi43IDUuMy0xMCAxLjgtMy4yIDMuOS02LjQgNi4xLTkuNiAzLjctLjMgNy40LS40IDExLjItLjQgMy45IDAgNy42LjEgMTEuMi40IDIuMiAzLjIgNC4yIDYuNCA2IDkuNiAxLjkgMy4zIDMuNyA2LjcgNS4zIDEwLTEuNyAzLjMtMy40IDYuNi01LjMgMTB6bTguMy0zLjNjMS41IDMuNSAyLjcgNi45IDMuOCAxMC4zLTMuNC44LTcgMS40LTEwLjggMS45IDEuMi0xLjkgMi41LTMuOSAzLjYtNiAxLjItMi4xIDIuMy00LjIgMy40LTYuMnpNNjQgOTcuOGMtMi40LTIuNi00LjctNS40LTYuOS04LjMgMi4zLjEgNC42LjIgNi45LjIgMi4zIDAgNC42LS4xIDYuOS0uMi0yLjIgMi45LTQuNSA1LjctNi45IDguM3ptLTE4LjYtMTVjLTMuOC0uNS03LjQtMS4xLTEwLjgtMS45IDEuMS0zLjMgMi4zLTYuOCAzLjgtMTAuMyAxLjEgMiAyLjIgNC4xIDMuNCA2LjEgMS4yIDIuMiAyLjQgNC4xIDMuNiA2LjF6bS03LTI1LjVjLTEuNS0zLjUtMi43LTYuOS0zLjgtMTAuMyAzLjQtLjggNy0xLjQgMTAuOC0xLjktMS4yIDEuOS0yLjUgMy45LTMuNiA2LTEuMiAyLjEtMi4zIDQuMi0zLjQgNi4yek02NCAzMC4yYzIuNCAyLjYgNC43IDUuNCA2LjkgOC4zLTIuMy0uMS00LjYtLjItNi45LS4yLTIuMyAwLTQuNi4xLTYuOS4yIDIuMi0yLjkgNC41LTUuNyA2LjktOC4zem0yMi4yIDIxbC0zLjYtNmMzLjguNSA3LjQgMS4xIDEwLjggMS45LTEuMSAzLjMtMi4zIDYuOC0zLjggMTAuMy0xLjEtMi4xLTIuMi00LjItMy40LTYuMnpNMzEuNyAzNWMtMS43LTEwLjUtLjMtMTcuOSAzLjgtMjAuMyAxLS42IDIuMi0uOSAzLjUtLjkgNiAwIDEzLjUgNC45IDIxIDEyLjMtMy41IDMuOC03IDguMi0xMC40IDEzLTUuOC41LTExLjMgMS40LTE2LjUgMi41LS42LTIuMy0xLTQuNS0xLjQtNi42ek03IDY0YzAtNC43IDUuNy05LjcgMTUuNy0xMy40IDItLjggNC4yLTEuNSA2LjQtMi4xIDEuNiA1IDMuNiAxMC4zIDYgMTUuNi0yLjQgNS4zLTQuNSAxMC41LTYgMTUuNUMxNS4zIDc1LjYgNyA2OS42IDcgNjR6bTI4LjUgNDkuM2MtNC4xLTIuNC01LjUtOS44LTMuOC0yMC4zLjMtMi4xLjgtNC4zIDEuNC02LjYgNS4yIDEuMiAxMC43IDIgMTYuNSAyLjUgMy40IDQuOCA2LjkgOS4xIDEwLjQgMTMtNy40IDcuMy0xNC45IDEyLjMtMjEgMTIuMy0xLjMgMC0yLjUtLjMtMy41LS45ek05Ni4zIDkzYzEuNyAxMC41LjMgMTcuOS0zLjggMjAuMy0xIC42LTIuMi45LTMuNS45LTYgMC0xMy41LTQuOS0yMS0xMi4zIDMuNS0zLjggNy04LjIgMTAuNC0xMyA1LjgtLjUgMTEuMy0xLjQgMTYuNS0yLjUuNiAyLjMgMSA0LjUgMS40IDYuNnptOS0xNS42Yy0yIC44LTQuMiAxLjUtNi40IDIuMS0xLjYtNS0zLjYtMTAuMy02LTE1LjYgMi40LTUuMyA0LjUtMTAuNSA2LTE1LjUgMTMuOCA0IDIyLjEgMTAgMjIuMSAxNS42IDAgNC43LTUuOCA5LjctMTUuNyAxMy40eiIvPjwvZz48L3N2Zz4="/>
-<text x="82" y="496" font-size="18" font-weight="700" fill="#16334d">App · 8080</text>
-<text x="48" y="519" font-size="14" font-weight="400" fill="#35526a">React và chuyển tiếp API</text>
-<text x="48" y="540" font-size="14" font-weight="400" fill="#35526a">appnet</text>
-<rect x="367" y="465" width="303" height="91" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<text x="383" y="496" font-size="18" font-weight="700" fill="#16334d">Quality Portal · 8090</text>
-<text x="383" y="519" font-size="14" font-weight="400" fill="#35526a">Chỉ phục vụ tệp tĩnh</text>
-<text x="383" y="540" font-size="14" font-weight="400" fill="#35526a">Trình duyệt gọi /api cùng nguồn</text>
-<path d="M320 516H367" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<rect x="782" y="465" width="426" height="91" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<text x="798" y="496" font-size="18" font-weight="700" fill="#16334d">Apache APISIX · 8082</text>
-<text x="798" y="519" font-size="14" font-weight="400" fill="#35526a">Khóa ứng dụng · lọc và giới hạn yêu cầu</text>
-<text x="798" y="540" font-size="14" font-weight="400" fill="#35526a">appnet / privcore</text>
-<path d="M320 540V580H752V515H782" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M1090 418V465" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<text x="367" y="601" font-size="15" font-weight="400" fill="#35526a">API kho · khóa ứng dụng</text>
-<path d="M995 556V627" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<text x="1008" y="601" font-size="15" font-weight="400" fill="#35526a">Khóa Core riêng</text>
-<rect x="32" y="627" width="1176" height="106" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<image x="48" y="640" width="25" height="25" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNNjYuOTU4LjgyNWE2LjA3IDYuMDcgMCAwIDAtNi4wMzUgMEwxMS4xMDMgMjkuNzZjLTEuODk1IDEuMDcyLTIuOTYgMy4wOTUtMi45NiA1LjI0djU3Ljk4OGMwIDIuMTQzIDEuMTgzIDQuMTY3IDIuOTU4IDUuMjRsNDkuODIgMjguOTM0YTYuMDcgNi4wNyAwIDAgMCA2LjAzNiAwbDQ5LjgyLTI4LjkzNWMxLjg5NC0xLjA3MiAyLjk1OC0zLjA5NiAyLjk1OC01LjI0VjM1YzAtMi4xNDQtMS4xODMtNC4xNjctMi45NTgtNS4yNHoiLz48cGF0aCBmaWxsPSJ1cmwoI2IpIiBkPSJNMTE2Ljg5NyAyOS43NiA2Ni44NDEuODI1QTguMTYxIDguMTYxIDAgMCAwIDY1LjMwMi4yM0w5LjIxIDk2Ljc5OGE2LjI1MSA2LjI1MSAwIDAgMCAxLjY1NyAxLjQzbDUwLjA1NyAyOC45MzRjMS40Mi44MzMgMy4wNzYgMS4wNzIgNC42MTUuNTk1bDUyLjY2LTk2LjkyNWEzLjcwMiAzLjcwMiAwIDAgMC0xLjMwMi0xLjA3MnoiLz48cGF0aCBmaWxsPSJ1cmwoI2MpIiBkPSJNMTE2Ljg5OCA5OC4yMjVjMS40Mi0uODMzIDIuNDg1LTIuMjYyIDIuOTU4LTMuODFMNjUuMDY2LjEwOGMtMS40Mi0uMjM4LTIuOTU5LS4xMTktNC4yNi43MTVMMTEuMTA0IDI5LjYzOWw1My42MDYgOTguMzU1Yy43MS0uMTIgMS41NC0uMzU4IDIuMjUtLjcxNXoiLz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIzNC41MTMiIHgyPSIyNy4xNTciIHkxPSIxNS41MzUiIHkyPSIzMC40NDgiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEyOS4yNDIgLTczLjcxNSkgc2NhbGUoNi4xODUyMykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjM0Y4NzNGIi8+PHN0b3Agb2Zmc2V0PSIuMzMiIHN0b3AtY29sb3I9IiMzRjhCM0QiLz48c3RvcCBvZmZzZXQ9Ii42MzciIHN0b3AtY29sb3I9IiMzRTk2MzgiLz48c3RvcCBvZmZzZXQ9Ii45MzQiIHN0b3AtY29sb3I9IiMzREE5MkUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzREFFMkIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjMwLjAwOSIgeDI9IjUwLjUzMyIgeTE9IjIzLjM1OSIgeTI9IjguMjg4IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjkuMjQyIC03My43MTUpIHNjYWxlKDYuMTg1MjMpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuMTM4IiBzdG9wLWNvbG9yPSIjM0Y4NzNGIi8+PHN0b3Agb2Zmc2V0PSIuNDAyIiBzdG9wLWNvbG9yPSIjNTJBMDQ0Ii8+PHN0b3Agb2Zmc2V0PSIuNzEzIiBzdG9wLWNvbG9yPSIjNjRCNzQ5Ii8+PHN0b3Agb2Zmc2V0PSIuOTA4IiBzdG9wLWNvbG9yPSIjNkFCRjRCIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgxPSIyMS45MTciIHgyPSI0MC41NTUiIHkxPSIyMi4yNjEiIHkyPSIyMi4yNjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEyOS4yNDIgLTczLjcxNSkgc2NhbGUoNi4xODUyMykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4wOTIiIHN0b3AtY29sb3I9IiM2QUJGNEIiLz48c3RvcCBvZmZzZXQ9Ii4yODciIHN0b3AtY29sb3I9IiM2NEI3NDkiLz48c3RvcCBvZmZzZXQ9Ii41OTgiIHN0b3AtY29sb3I9IiM1MkEwNDQiLz48c3RvcCBvZmZzZXQ9Ii44NjIiIHN0b3AtY29sb3I9IiMzRjg3M0YiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48L3N2Zz4K"/>
-<text x="82" y="658" font-size="18" font-weight="700" fill="#16334d">Lõi nghiệp vụ · core :8081</text>
-<text x="48" y="681" font-size="14" font-weight="400" fill="#35526a">Kho và thiết bị · Kiểm định và thu hồi · Phân quyền theo kho · AppKit và quy trình · Định thời</text>
-<text x="48" y="702" font-size="14" font-weight="400" fill="#35526a">Giao dịch SQLite · Kiểm tra phiên bản · Chống gửi lại · Nhật ký và webhook</text>
-<path d="M174 733V784" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M468 733V784" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M757 733V784" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
-<path d="M1059 733V784" stroke="#426887" stroke-width="2.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<rect x="32" y="784" width="274" height="118" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<path d="M49 804c0-7 24-7 24 0v13c0 7-24 7-24 0z M49 804c0 7 24 7 24 0" fill="#e2f0fc" stroke="#296183" stroke-width="1.6"/>
-<text x="82" y="815" font-size="18" font-weight="700" fill="#16334d">Cơ sở dữ liệu SQLite</text>
-<text x="48" y="838" font-size="14" font-weight="400" fill="#35526a">Lô và phiếu giao nhận</text>
-<text x="48" y="859" font-size="14" font-weight="400" fill="#35526a">Mô hình, hồ sơ, số đo</text>
-<text x="48" y="880" font-size="14" font-weight="400" fill="#35526a">Nhật ký và hàng đợi webhook</text>
-<rect x="326" y="784" width="274" height="118" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<text x="342" y="815" font-size="18" font-weight="700" fill="#16334d">Kho tệp · warehouse</text>
-<text x="342" y="838" font-size="14" font-weight="400" fill="#35526a">objects/&lt;workspace&gt;/&lt;sha256&gt;</text>
-<text x="342" y="859" font-size="14" font-weight="400" fill="#35526a">Tải xuống theo quyền</text>
-<text x="342" y="880" font-size="14" font-weight="400" fill="#35526a">Kiểm dịch theo cấu hình</text>
-<rect x="620" y="784" width="274" height="118" rx="10" fill="#ffffff" stroke="#b8ccdc" />
-<text x="636" y="815" font-size="18" font-weight="700" fill="#16334d">Open Food Facts</text>
-<text x="636" y="838" font-size="14" font-weight="400" fill="#35526a">Tra cứu bằng mã sản phẩm</text>
-<text x="636" y="859" font-size="14" font-weight="400" fill="#35526a">Bộ nhớ đệm trong SQLite</text>
-<rect x="914" y="784" width="294" height="118" rx="10" fill="#fffaf0" stroke="#b88b42" />
-<text x="930" y="815" font-size="18" font-weight="700" fill="#16334d">Dịch vụ tùy chọn</text>
-<text x="930" y="838" font-size="14" font-weight="400" fill="#35526a">scan-api → ClamAV</text>
-<text x="930" y="859" font-size="14" font-weight="400" fill="#35526a">Groq · Trợ lý khi có khóa</text>
-<text x="930" y="880" font-size="14" font-weight="400" fill="#35526a">Webhook HTTPS · HMAC</text>
-<text x="32" y="948" font-size="15" font-weight="400" fill="#35526a">VPS Ubuntu: Caddy chạy trên host, chỉ chuyển tiếp vào cổng loopback. Gateway và Core dùng mạng Docker.</text>
-<text x="32" y="976" font-size="15" font-weight="400" fill="#35526a">Sao lưu và xác minh: SQLite + tệp kho, cơ sở dữ liệu định danh và mốc kiểm chứng nhật ký.</text>
-</g><text x="32" y="1025" font-size="15" fill="#35526a">Tùy chọn: Core → Flowable OSS → PostgreSQL riêng; xuất dữ liệu cảm biến lạnh có kiểm chứng.</text>
+  <rect width="1260" height="720" fill="#fff"/>
+  <path d="M1229 0V720" stroke="#dedede"/>
+  <text x="32" y="39" class="title">3. Architecture Diagram — DX-TRACE</text>
+
+  <!-- Edges are placed before the component artwork so labels stay on a clean white surface. -->
+  <g>
+    <path class="wire" d="M134 128H178"/>
+    <path class="wire" d="M289 128H349"/>
+    <path class="wire" d="M477 128H544"/>
+    <path class="wire" d="M685 128H744"/>
+    <path class="wire" d="M876 128H954"/>
+    <path class="wire" d="M235 100V69H614V99"/>
+    <path class="wire" d="M285 304H318V215H235V158"/>
+    <path class="wire" d="M205 157V226H22V558H540"/>
+    <path class="wire" d="M668 558H710V184H662V158"/>
+
+    <path class="wire" d="M133 315H199"/>
+    <path class="wire" d="M199 344H133"/>
+    <path class="both" d="M413 157V269"/>
+    <path class="wire" d="M413 332V390"/>
+    <path class="wire" d="M614 158V269"/>
+
+    <path class="branch" d="M1037 167V215"/>
+    <path class="wire" d="M1037 215H936V265"/>
+    <path class="wire" d="M1037 215H1121V266"/>
+    <path class="wire" d="M1037 215V486H990"/>
+    <path class="wire" d="M1120 128H1197V487H1182"/>
+    <path class="wire" d="M1118 519V580"/>
+  </g>
+
+  <!-- Original vector symbols drawn in the reference's desktop-icon style. -->
+  <g transform="translate(51 96)" stroke="#4e6978" stroke-width="2">
+    <path d="M8 52h66v11H8Z" fill="#8ba5b5"/>
+    <rect x="1" y="9" width="80" height="44" rx="5" fill="url(#paper)"/>
+    <rect x="9" y="16" width="47" height="28" rx="1.5" fill="#fff"/>
+    <path d="M14 34h8l4-10 8 16 5-7h11" fill="none" stroke="#487994" stroke-width="1.6"/>
+    <circle cx="66" cy="23" r="2.5" fill="#88bb79"/>
+    <circle cx="66" cy="36" r="2.5" fill="#88bb79"/>
+    <path d="M59 10V2h9" fill="none"/>
+  </g>
+  <text x="92" y="179" class="label center strong">Thiết bị IoT</text>
+  <text x="92" y="196" class="small center">ESP32 · Gateway IoT</text>
+
+  <g>
+    <rect x="179" y="101" width="110" height="56" rx="1.5" fill="url(#red)" stroke="#a55c54"/>
+    <path d="M179 116H289" stroke="#d68a82"/>
+    <text x="234" y="135" class="label center strong">Caddy</text>
+    <text x="234" y="150" class="small center">Biên HTTPS</text>
+
+    <rect x="350" y="100" width="127" height="57" rx="1.5" fill="url(#green)" stroke="#6b9361"/>
+    <text x="413.5" y="126" class="label center strong">OAuth2 Proxy</text>
+    <text x="413.5" y="144" class="small center">Phiên đăng nhập</text>
+
+    <rect x="545" y="100" width="140" height="58" rx="12" fill="url(#blue)" stroke="#6b8db0"/>
+    <text x="615" y="126" class="label center strong">DX-TRACE App</text>
+    <text x="615" y="144" class="small center">Giao diện React</text>
+
+    <rect x="745" y="100" width="131" height="58" rx="12" fill="url(#blue)" stroke="#6b8db0"/>
+    <text x="810.5" y="126" class="label center strong">Apache APISIX</text>
+    <text x="810.5" y="144" class="small center">API Gateway</text>
+
+    <rect x="955" y="91" width="165" height="76" rx="13" fill="url(#blue)" stroke="#6b8db0"/>
+    <text x="1037.5" y="117" class="label center strong">Headless Core</text>
+    <text x="1037.5" y="136" class="small center">Nghiệp vụ kho · AppKit</text>
+    <text x="1037.5" y="152" class="small center">RBAC · Cách ly tenant</text>
+  </g>
+
+  <g class="small center">
+    <text x="426" y="61">POST /api/ingest · Telemetry nhiệt độ · Bearer thiết bị</text>
+    <text x="709" y="119">/api</text>
+    <text x="915" y="119">Khóa Core</text>
+    <text x="273" y="206">HTTPS</text>
+    <text x="441" y="215">OIDC</text>
+    <text x="641" y="215">UI riêng</text>
+    <text x="1037" y="205">Lưu dữ liệu</text>
+    <text x="1158" y="118">BPMN</text>
+    <text x="265" y="549">Thiết bị thoại (tùy chọn) · /voice/ask và /voice/result/…</text>
+    <text x="718" y="433" text-anchor="start">/api/device-assistant</text>
+    <text x="718" y="449" text-anchor="start">Trợ lý theo kho</text>
+  </g>
+
+  <g transform="translate(49 275)">
+    <circle cx="42" cy="48" r="43" fill="#dce9f9" stroke="#6c90bc" stroke-width="2"/>
+    <path d="M11 76c2-13 12-10 20-14v-9c-4.5-4.7-7-9.1-7-15 0-11 7.4-18 18-18s18 7 18 18c0 5.9-2.5 10.3-7 15v9c8 4 18 1 20 14" fill="none" stroke="#7396be" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="91" y="386" class="label center strong">Người dùng kho</text>
+  <g transform="translate(200 281)">
+    <rect width="86" height="64" x="0" y="0" rx="5" fill="url(#blueHard)" stroke="#5d81a6"/>
+    <rect x="7" y="7" width="72" height="45" fill="#fff"/>
+    <path d="M33 62h21v10c0 4 8 5 14 5v5H18v-5c8-1 15-2 15-5Z" fill="#4d80bb"/>
+  </g>
+  <text x="243" y="386" class="label center strong">Trình duyệt</text>
+
+  <g>
+    <rect x="350" y="270" width="127" height="62" rx="12" fill="url(#blue)" stroke="#6b8db0"/>
+    <text x="413.5" y="297" class="label center strong">Keycloak</text>
+    <text x="413.5" y="316" class="small center">Định danh / SSO</text>
+    <use href="#database" transform="translate(371 390) scale(.84)"/>
+    <text x="413" y="489" class="label center strong">PostgreSQL</text>
+    <text x="413" y="506" class="small center">Dữ liệu định danh</text>
+
+    <rect x="536" y="270" width="156" height="62" rx="5" fill="url(#paper)" stroke="#6d889b"/>
+    <path d="M548 283h25l8 8v26h-33z" fill="white" stroke="#668295"/>
+    <path d="M573 283v8h8m-28 7h22m-22 6h22m-22 6h15" fill="none" stroke="#668295"/>
+    <text x="634" y="298" class="label center strong">Quality Portal</text>
+    <text x="634" y="316" class="small center">Giao diện kiểm định</text>
+  </g>
+
+  <g>
+    <use href="#database" transform="translate(886 267)"/>
+    <text x="936" y="324" class="label center strong white">SQLite WAL</text>
+    <text x="936" y="387" class="label center strong">Dữ liệu cấu trúc</text>
+    <text x="936" y="404" class="small center">Lô hàng · Số đo · Nhật ký</text>
+
+    <path d="M1081 286h26l8 8h47v53h-81Z" fill="url(#amber)" stroke="#a66b20" stroke-width="1.6"/>
+    <path d="M1081 347l8-39h80l-7 39Z" fill="#ffcf58" stroke="#a66b20" stroke-width="1.6"/>
+    <path d="M1105 287v-15h37l10 10v23h-47z" fill="url(#paper)" stroke="#4e6978" stroke-width="1.5"/>
+    <path d="M1142 273v10h10m-39 8h30m-30 6h30" fill="none" stroke="#4e6978"/>
+    <text x="1122" y="387" class="label center strong">Kho tệp riêng</text>
+    <text x="1122" y="404" class="small center">Đính kèm theo workspace</text>
+  </g>
+
+  <g>
+    <rect x="1054" y="454" width="128" height="65" rx="12" fill="#f8d9d1" stroke="#98675d"/>
+    <text x="1118" y="483" class="label center strong">Flowable</text>
+    <text x="1118" y="501" class="small center">BPMN · Tùy chọn</text>
+    <use href="#database" transform="translate(1084 580) scale(.68)"/>
+    <text x="1118" y="665" class="label center strong">PostgreSQL</text>
+    <text x="1118" y="681" class="small center">Dữ liệu workflow</text>
+
+    <g transform="translate(926 454)">
+      <rect width="64" height="64" fill="url(#purple)"/>
+      <g stroke="#fff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 12h20l10 10v27H17zM37 12v10h10M23 26h11m-11 6h9m-9 6h6"/>
+        <path d="m33 40 7-3 7 3v5c0 4-3.4 7-7 8.8-3.6-1.8-7-4.8-7-8.8zM37 45l2 2 4-4"/>
+        <path d="M12 20h-4v23h4m39-22h5v22h-4"/>
+      </g>
+    </g>
+    <text x="958" y="539" class="label center strong">Bằng chứng quyết định</text>
+    <text x="958" y="556" class="small center">Gói SHA-256 / Ed25519</text>
+  </g>
+
+  <g>
+    <rect x="540" y="528" width="128" height="60" rx="11" fill="url(#blue)" stroke="#6b8db0"/>
+    <text x="604" y="554" class="label center strong">Voice Service</text>
+    <text x="604" y="574" class="small center">Xử lý âm thanh</text>
+  </g>
+
+  <text x="33" y="663" class="small">Thiết bị kết nối qua HTTPS theo từng API. Chỉ số mới như độ ẩm cần mở rộng luồng tiếp nhận và lưu dữ liệu.</text>
+  <text x="33" y="683" class="small">DX-TRACE · Luồng triển khai chính</text>
 </svg>

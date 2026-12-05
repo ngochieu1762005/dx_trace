@@ -6,7 +6,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 **Cấu hình trong v0.2.0:** Apache APISIX 3.21.0 là gateway mặc định trong Compose. Overlay Flowable OSS 7.2.0 thực thi quy trình thẩm định độc lập; nghiệp vụ kho và AppKit hiện hữu vẫn dùng runtime cũ. [Kiểm thử tích hợp v0.2.0](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898/job/140410713418) đã đạt; nghiệm thu VPS chưa xác nhận. [Tích hợp](../../docs/THIRD-PARTY-CORE-MIGRATION.md).
 
-![Sơ đồ triển khai DX-TRACE với các tuyến người dùng, đầu dò và tích hợp](../../docs/assets/architecture-current.svg)
+![Sơ đồ triển khai DX-TRACE với các tuyến trình duyệt, thiết bị IoT và dịch vụ giọng nói](../../docs/assets/architecture-current.svg)
 
 Sơ đồ mô tả mã nguồn trên nhánh `main`. Cấu hình Docker chuẩn chạy Caddy trong Compose. Với VPS dùng Caddy trên máy chủ, tệp ghi đè Compose chuyển các điểm vào cần thiết sang cổng loopback. [Compose chuẩn](../../selfhost/compose.yaml) · [Cấu hình Ubuntu](../../selfhost/compose.ubuntu-edge.yaml) · [Ví dụ Caddy](../../selfhost/Caddyfile.ubuntu.saas.snippet)
 
@@ -19,6 +19,7 @@ Sơ đồ mô tả mã nguồn trên nhánh `main`. Cấu hình Docker chuẩn c
 | `/apps/quality/` | `signin → app → quality-portal:8090` | App lấy tệp tĩnh từ container kiểm định. JavaScript trong trình duyệt gọi `/api` trên cùng tên miền kho bằng phiên hiện tại. |
 | Tên miền danh tính | `Caddy → identity:8080` | Keycloak cung cấp OpenID Connect qua miền `warehouse`. |
 | `POST /api/ingest` | `Caddy → app → gateway-api → core` | Bearer của thiết bị. Core đối chiếu khóa và ghi số đo vào kho tương ứng. |
+| Thiết bị thoại tùy chọn | Caddy → Voice Service → App → cổng API → Core qua /api/device-assistant | Khóa ghép nối cho Voice Service và khóa thiết bị gắn với kho cho Core. [Cấu hình ESP32](../../examples/esp32/DXTraceVoice/README.md) |
 | API tích hợp tùy chọn | Tuyến HTTPS riêng → `external-api:8093 → gateway-api → core` | JWT Keycloak, chính sách client và phạm vi mô hình được phép đọc. Cần bật profile và đặt tuyến riêng. |
 
 ## Yêu cầu từ trình duyệt đi qua đâu

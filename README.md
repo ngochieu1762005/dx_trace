@@ -223,7 +223,7 @@ Chọn **Nghiệp vụ mở rộng → Thư viện mẫu → Xem kế hoạch �
 <a id="architecture"></a>
 ## Kiến trúc hệ thống
 
-[![Kiến trúc toàn hệ thống: danh tính, gateway, hai ứng dụng, Core, dữ liệu và tích hợp](docs/assets/architecture-current.svg)](docs/assets/architecture-current.svg)
+[![Kiến trúc triển khai DX-TRACE với các tuyến trình duyệt, thiết bị IoT và dịch vụ giọng nói](docs/assets/architecture-current.svg)](docs/assets/architecture-current.svg)
 
 Sơ đồ mô tả cấu hình Compose trên nhánh `main` và cách đặt Caddy trên VPS Ubuntu. Xem [bản đồ kiến trúc đầy đủ](website/content/architecture-map.md) để đối chiếu từng tuyến với cấu hình, dữ liệu và mã nguồn.
 

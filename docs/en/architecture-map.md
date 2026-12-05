@@ -6,7 +6,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 **Release v0.2.0:** Apache APISIX 3.21.0 is the default Compose gateway. Optional Flowable OSS 7.2.0 executes an independent review process; existing warehouse and AppKit workflows keep their legacy runtime. The [v0.2.0 integration job](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898/job/140410713418) passed; production acceptance remains separate. [Integration](third-party-core-migration.md).
 
-![Deployment architecture with browser, sensor and integration routes](../../docs/assets/architecture-current-en.svg)
+![Deployment architecture with browser, IoT device and voice service routes](../../docs/assets/architecture-current-en.svg)
 
 The diagram describes the Compose deployment on `main`. Base Compose runs Caddy as a container. The Ubuntu override uses the host Caddy and loopback bindings for the application and identity entry points. The product and documentation sites are static files served by the host. [Base Compose](../../selfhost/compose.yaml) · [Ubuntu override](../../selfhost/compose.ubuntu-edge.yaml)
 
@@ -17,6 +17,7 @@ The diagram describes the Compose deployment on `main`. Base Compose runs Caddy 
 | Warehouse UI | Caddy → OAuth2 Proxy → App → API gateway → Core | Keycloak OIDC session. Core enforces warehouse scope, role and operation permissions. |
 | Quality Portal | App retrieves static files from `quality-portal:8090`. The browser calls the same-origin `/api`. | Existing warehouse session and Core permissions for inspections, review and quarantine. |
 | `POST /api/ingest` | Caddy → App → API gateway → Core | Core validates the device Bearer credential and resolves the warehouse. |
+| Optional voice device | Caddy → Voice Service → App → API gateway → Core via /api/device-assistant | A pairing key for Voice Service and a warehouse-scoped device key for Core. [ESP32 setup](../../examples/esp32/DXTraceVoice/README.md) |
 | External API | Operator-configured HTTPS route → `external-api:8093` → API gateway → Core | Optional Keycloak JWT resource server with client and model policies for read access. |
 | Identity host | Caddy → Keycloak | Realm `warehouse` and its OIDC endpoints. |
 
