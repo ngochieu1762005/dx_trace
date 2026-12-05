@@ -29,6 +29,8 @@ Receive 50 units and reserve 12. With no other movements there should be 38 avai
 
 Open **Documents → Add document** and select a PDF or DOCX up to 10 MB. Review the extracted text before saving. PDFs require selectable text and can contain up to 100 pages. The import appends text to any existing draft. Each saved document can contain up to 20,000 characters. Extraction is local to the browser, and saving sends only the title and reviewed text.
 
+Warehouse owners and managers can edit or delete documents from the document viewer. Deletion requires confirmation. Reopen a document if another user updated it while you were working.
+
 ## Full source and translation status
 
 This English edition is a curated guide, not a line-for-line translation. For exact implementation details, see the [canonical source](../../website/content/warehouse-guide.md).
