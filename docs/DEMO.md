@@ -42,6 +42,10 @@ Kho thực hành phiên bản dữ liệu 3 có 64 lô, 184 phiếu giao nhận,
 
 Trong Tổng quan, chọn **Mở hướng dẫn diễn tập** để đến ba hồ sơ đầu. Biểu đồ giao nhận đếm số phiếu được lập theo ngày UTC. Danh sách ưu tiên xuất chỉ lấy các lô đang hoạt động, còn hàng và còn hạn.
 
+## Hồ sơ mẫu trong Nghiệp vụ mở rộng
+
+Trong **Kho thực hành → Nghiệp vụ mở rộng**, chủ kho và quản lý có thể mở sẵn năm mô hình với 15 hồ sơ. Ví dụ, `DEMO-OPS-M001` là yêu cầu bảo trì quá hạn, `DEMO-OPS-P002` là đề nghị mua sắm đã chuyển cấp và `DEMO-OPS-S002` có hai nhánh xử lý sau bước tiếp nhận. Hồ sơ sử dụng tài khoản giả lập. Có thể duyệt phiếu bảo trì bằng tài khoản có quyền để thấy trạng thái thay đổi.
+
 ## Minh chứng ứng dụng triển khai độc lập
 
 Mở `/apps/quality/` khi đã triển khai service `quality-portal` sau lớp đăng nhập. Chủ không gian cài ứng dụng từ manifest; nhân viên nhập phiếu, gửi thẩm định; tài khoản người tạo bị chặn tự phê duyệt và tài khoản quản lý **khác người** duyệt được. Đối chiếu hồ sơ trong **Nghiệp vụ mở rộng**, trên môi trường thử cô lập có thể dừng riêng giao diện thứ hai và xác nhận Core vẫn trả API thành công. [Từng bước](QUALITY-PORTAL.md).

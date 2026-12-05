@@ -33,6 +33,10 @@ From the warehouse overview, **Mở hướng dẫn diễn tập** opens the case
 
 ![v0.3.0 training warehouse showing delivered, returned and outstanding units by destination](../assets/training-recall-v0.3.0.webp)
 
+## Sample records in Extended Operations
+
+Open Extended Operations in the training warehouse as an owner or manager. Five models contain 15 records, including overdue maintenance request `DEMO-OPS-M001`, escalated purchase request `DEMO-OPS-P002`, and parallel maintenance example `DEMO-OPS-S002`. The records use synthetic identities. Use an authorized account to review a maintenance request and confirm the status change.
+
 ## Evidence
 
 Record commit, roles, actual results and failures. A local demo does not establish production SSO or throughput.
