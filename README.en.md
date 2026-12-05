@@ -98,7 +98,7 @@ A store has already received part of a lot when an inspection fails. The warehou
 
 | Quality Portal | Maintenance portal |
 | --- | --- |
-| [![Sample inspection record and intake form](docs/assets/dxtrace-quality.webp)](docs/en/quality-portal.md) | [![Maintenance application with a sample equipment request](docs/assets/dxtrace-maintenance.webp)](docs/demo-guide.md) |
+| [![Sample inspection record and intake form](docs/assets/dxtrace-quality.webp)](docs/en/quality-portal.md) | [AppKit installation guide](docs/demo-guide.md) |
 | A separately deployed frontend that shares the warehouse session and Core permissions. | An AppKit package provides a separate portal route and uses the same Core data and workflows. |
 
 [All screenshots from the practice warehouse on main](README.md#applications).

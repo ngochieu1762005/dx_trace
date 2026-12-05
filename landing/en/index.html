@@ -29,6 +29,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
     <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="#nen-tang">Platform</a>
+      <a href="#kien-truc">Architecture</a>
       <a href="/en/applications/">Applications</a>
       <a href="/en/olp/">OLP 2026 · v0.3.1</a>
       <a href="/docs/en/">Documentation</a>
@@ -86,6 +87,18 @@ npm run demo</code></pre>
         <figure class="core-diagram">
           <a href="/docs/assets/docs/architecture-current-en.svg"><img src="/docs/assets/docs/architecture-current-en.svg" alt="Application and device paths through Caddy and APISIX to Headless Core and its data stores" loading="lazy" decoding="async"></a>
         </figure>
+        <div class="core-section-heading core-detail" id="headless-core">
+          <h3>Layers inside Headless Core</h3>
+          <a class="underlink" href="/docs/en/architecture-map/">Read the architecture guide</a>
+        </div>
+        <figure class="core-diagram">
+          <a href="/docs/assets/docs/headless-core.svg" aria-label="Open the full-size diagram"><img src="/docs/assets/docs/headless-core.svg" alt="Layers inside Headless Core" loading="lazy" decoding="async"></a>
+        </figure>
+        <dl class="core-layer-list">
+          <div><dt>Receive the request</dt><dd>The private API receives requests from the gateway. Core resolves identity, workspace and access scope.</dd></div>
+          <div><dt>Apply business rules</dt><dd>Core checks inputs and transition conditions. Workflows enforce roles at each step and record changes.</dd></div>
+          <div><dt>Store records and evidence</dt><dd>Core owns SQLite WAL and file storage. Optional integrations such as Flowable extend configured workflows.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -117,9 +130,20 @@ npm run demo</code></pre>
             <div><h3>Warehouse and traceability</h3><p>Manage lots, shipments, sensor readings and returns by destination.</p></div></a></li>
           <li><a href="/docs/en/quality-portal/"><img src="/docs/assets/docs/dxtrace-quality.webp" alt="Screenshot of Quality Portal" loading="lazy" decoding="async">
             <div><h3>Quality Portal</h3><p>A separately deployed inspection app that shares Core permissions and the warehouse session.</p></div></a></li>
-          <li><a href="/docs/en/app-tutorial/"><img src="/docs/assets/docs/dxtrace-maintenance.webp" alt="Screenshot of Maintenance portal" loading="lazy" decoding="async">
-            <div><h3>Maintenance portal</h3><p>Install an AppKit package to open /maintenance and process equipment requests.</p></div></a></li>
       </ul>
+    </section>
+
+    <section class="wrap section" id="sua-005" aria-labelledby="recall-title">
+      <div class="core-section-heading">
+        <div><h2 id="recall-title">How a lot is recalled</h2><p>Follow lot SUA-005 through the Practice Warehouse, from sensor readings to decision evidence.</p></div>
+        <a class="underlink" href="/docs/en/warehouse-guide/">Explore the warehouse guide</a>
+      </div>
+      <ol class="core-recall-steps">
+        <li><h3>Identify the lot and its readings</h3><p>Find the lot by code or QR label. Match the device ID and measurement time to its temperature history.</p></li>
+        <li><h3>Quarantine and review</h3><p>Open the incident to see the reason for quarantine, related records and status. Assigned roles control who can advance the workflow or approve a recall.</p></li>
+        <li><h3>Reconcile by destination</h3><p>Compare quantities delivered, returned and outstanding. The initial SUA-005 dataset has 33 units to recover and 12 held in the warehouse on an undelivered shipment.</p></li>
+        <li><h3>Verify the decision</h3><p>Open the evidence record to inspect the actor, policy and inputs. A signed evidence archive can be verified offline.</p></li>
+      </ol>
     </section>
 
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">

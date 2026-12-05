@@ -147,8 +147,6 @@ Mở trực tiếp các tình huống chuỗi lạnh, thu hồi và rà soát h�
 
 **Cổng bảo trì**
 
-[![Cổng bảo trì với hồ sơ đầu dò mẫu](docs/assets/dxtrace-maintenance.webp)](docs/assets/dxtrace-maintenance.webp)
-
 Mở ứng dụng cài từ gói AppKit, tạo và xử lý hồ sơ bảo trì.
 
 Xem [kịch bản diễn tập SUA-005](docs/DEMO.md), [thư viện SOP mẫu](docs/DEMO.md#thư-viện-sop) và [hướng dẫn cài ứng dụng AppKit](docs/demo-guide.md).

@@ -29,6 +29,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
     <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Danh mục</button>
     <nav id="site-nav" aria-label="Điều hướng chính">
       <a href="#nen-tang">Nền tảng</a>
+      <a href="#kien-truc">Kiến trúc</a>
       <a href="/applications/">Ứng dụng</a>
       <a href="/olp/">OLP 2026 · v0.3.1</a>
       <a href="/docs/">Tài liệu</a>
@@ -86,6 +87,18 @@ npm run demo</code></pre>
         <figure class="core-diagram">
           <a href="/docs/assets/docs/architecture-current.svg"><img src="/docs/assets/docs/architecture-current.svg" alt="Sơ đồ đường đi từ ứng dụng và thiết bị qua Caddy, APISIX đến Headless Core và kho dữ liệu" loading="lazy" decoding="async"></a>
         </figure>
+        <div class="core-section-heading core-detail" id="headless-core">
+          <h3>Các lớp trong Headless Core</h3>
+          <a class="underlink" href="/docs/architecture-map/">Đọc bản đồ kiến trúc</a>
+        </div>
+        <figure class="core-diagram">
+          <a href="/docs/assets/docs/headless-core.svg" aria-label="Mở sơ đồ kích thước đầy đủ"><img src="/docs/assets/docs/headless-core.svg" alt="Các lớp trong Headless Core" loading="lazy" decoding="async"></a>
+        </figure>
+        <dl class="core-layer-list">
+          <div><dt>Tiếp nhận yêu cầu</dt><dd>API nội bộ nhận yêu cầu qua gateway. Core xác định danh tính, không gian làm việc và phạm vi được phép truy cập.</dd></div>
+          <div><dt>Áp dụng quy tắc nghiệp vụ</dt><dd>Core kiểm tra dữ liệu và điều kiện chuyển trạng thái. Workflow kiểm vai trò ở mỗi bước và ghi lại thay đổi trên hồ sơ.</dd></div>
+          <div><dt>Lưu dữ liệu và bằng chứng</dt><dd>Core sở hữu SQLite WAL và kho tệp. Các tích hợp như Flowable mở rộng những luồng được cấu hình.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -117,9 +130,20 @@ npm run demo</code></pre>
             <div><h3>Kho và truy xuất</h3><p>Quản lý lô, giao nhận, số đo và thu hồi theo điểm nhận.</p></div></a></li>
           <li><a href="/docs/quality-portal/"><img src="/docs/assets/docs/dxtrace-quality.webp" alt="Ảnh giao diện Quality Portal" loading="lazy" decoding="async">
             <div><h3>Quality Portal</h3><p>Giao diện kiểm định triển khai riêng, dùng chung phiên và quyền trên Core.</p></div></a></li>
-          <li><a href="/docs/app-tutorial/"><img src="/docs/assets/docs/dxtrace-maintenance.webp" alt="Ảnh giao diện Cổng bảo trì" loading="lazy" decoding="async">
-            <div><h3>Cổng bảo trì</h3><p>Cài gói AppKit để mở /maintenance và xử lý hồ sơ thiết bị.</p></div></a></li>
       </ul>
+    </section>
+
+    <section class="wrap section" id="sua-005" aria-labelledby="recall-title">
+      <div class="core-section-heading">
+        <div><h2 id="recall-title">Một lô hàng được thu hồi như thế nào?</h2><p>Theo dõi lô SUA-005 trong Kho thực hành, từ dữ liệu đầu dò đến hồ sơ quyết định.</p></div>
+        <a class="underlink" href="/docs/warehouse-guide/">Xem hướng dẫn Kho thực hành</a>
+      </div>
+      <ol class="core-recall-steps">
+        <li><h3>Nhận diện lô và nguồn số đo</h3><p>Dùng mã lô hoặc tem QR để mở hồ sơ. Mã thiết bị và thời điểm đo giúp đối chiếu dữ liệu nhiệt độ với lịch sử của lô.</p></li>
+        <li><h3>Cách ly và thẩm định</h3><p>Mở sự cố để xem lý do cách ly, phiếu liên quan và trạng thái. Vai trò được cấp quyết định ai có thể chuyển bước hoặc duyệt thu hồi.</p></li>
+        <li><h3>Đối soát theo từng điểm nhận</h3><p>So sánh số đã giao, số nhận trả và số còn phải thu. Với bộ dữ liệu ban đầu của SUA-005, còn 33 hộp phải thu và 12 hộp đang giữ trong kho trên một phiếu chưa giao.</p></li>
+        <li><h3>Kiểm tra căn cứ của quyết định</h3><p>Mở hồ sơ bằng chứng để xem người thực hiện, chính sách và dữ liệu đầu vào. Gói đã ký có thể kiểm tra ngoại tuyến.</p></li>
+      </ol>
     </section>
 
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">

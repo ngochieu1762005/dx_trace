@@ -386,7 +386,19 @@ progress::-moz-progress-bar { background: var(--blue); }
 .core-table a { color: var(--blue); }
 .core-table a:hover { text-decoration: underline; }
 .core-applications { padding-top: 0; }
-.core-app-list { gap: clamp(14px, 2vw, 24px); }
+.core-detail { margin-top: clamp(32px, 5vw, 64px); }
+.core-layer-list, .core-recall-steps {
+  display: grid;
+  gap: 0 clamp(24px, 4vw, 56px);
+  margin: 1.5rem 0 0;
+}
+.core-layer-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.core-recall-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline-start: 1.5rem; }
+.core-layer-list > div, .core-recall-steps > li { border-top: 1px solid var(--line); padding-block: 1rem; }
+.core-layer-list dt { font-weight: 700; }
+.core-layer-list dd, .core-recall-steps p { margin: .4rem 0 0; color: var(--muted); }
+.core-recall-steps li::marker { color: var(--blue); font-weight: 700; }
+.core-app-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
 .core-app-list li { min-width: 0; }
 .core-app-list a { display: block; height: 100%; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
 .core-app-list a:hover { border-color: #8faecb; }
@@ -420,7 +432,7 @@ progress::-moz-progress-bar { background: var(--blue); }
   .core-home .masthead .locale { border: 0; }
 }
 @media (max-width: 760px) {
-  .core-hero-inner, .core-app-list { grid-template-columns: minmax(0, 1fr); }
+  .core-hero-inner, .core-app-list, .core-layer-list, .core-recall-steps { grid-template-columns: minmax(0, 1fr); }
   .core-hero h1 { max-width: 19ch; }
   .core-services { grid-template-columns: minmax(0, 1fr); }
   .core-services li:not(:nth-child(3n+1)) { border-inline-start: 0; }
