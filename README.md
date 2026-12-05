@@ -11,7 +11,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 [![Release](https://img.shields.io/github/v/release/ngochieu1762005/dx_trace?label=release&color=1769e0)](https://github.com/ngochieu1762005/dx_trace/releases)
 [![License MIT](https://img.shields.io/badge/license-MIT-21834d)](LICENSE)
 
-[English](README.en.md) · [Ứng dụng](https://app.dxtrace.hieuds.com/) · [Tài liệu](https://dxtrace.hieuds.com/docs/) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Cài đặt nhanh](#quick-setup) · [Kiến trúc](#architecture)
+[English](README.en.md) · [Ứng dụng](https://app.dxtrace.hieuds.com/) · [Tài liệu](https://dxtrace.hieuds.com/docs/) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Ảnh tính năng](#applications) · [Cài đặt nhanh](#quick-setup) · [Kiến trúc](#architecture)
 
 <a id="introduction"></a>
 <a id="features"></a>
@@ -24,15 +24,76 @@ Nhập lô và tạo tem QR. Khi hàng đã được phân phối, dữ liệu �
 
 <a id="applications"></a>
 
-| Truy xuất lô | Đối soát thu hồi |
-| --- | --- |
-| [![Hồ sơ SUA-005, ngưỡng bảo quản và số đo đầu dò](docs/assets/dxtrace-trace.webp)](docs/assets/dxtrace-trace.webp) | [![Số lượng đã giao, đã nhận trả và còn phải thu của SUA-005](docs/assets/dxtrace-recall.webp)](docs/assets/dxtrace-recall.webp) |
-| Xem nguồn gốc, số đo, phiếu giao nhận và in hồ sơ A4. | Theo dõi hàng còn tại từng điểm nhận và phiếu giữ hàng chưa giao. |
-| **Quality Portal** | **Nghiệp vụ mở rộng** |
-| [![Cổng kiểm định với danh sách phiếu và biểu mẫu tạo phiếu](docs/assets/dxtrace-quality.webp)](docs/assets/dxtrace-quality.webp) | [![Hồ sơ bảo trì mẫu trong Nghiệp vụ mở rộng](docs/assets/dxtrace-operations.webp)](docs/assets/dxtrace-operations.webp) |
-| Lập phiếu kiểm định và chuyển cho người có quyền thẩm định. | Cài mô hình bảo trì, mua sắm và các quy trình khai báo qua AppKit. |
+## Ảnh chụp tính năng
 
-Ảnh chụp từ **Kho thực hành** trên `main` với dữ liệu tổng hợp. Xem [kịch bản diễn tập SUA-005](docs/DEMO.md) và [thư viện SOP mẫu](docs/DEMO.md#thư-viện-sop).
+Ảnh chụp từ **Kho thực hành** với dữ liệu mẫu. Chọn ảnh để xem kích thước đầy đủ.
+
+### Vận hành kho
+
+| Lô hàng | Giao nhận |
+| --- | --- |
+| [![Danh sách lô, bộ lọc tồn kho và tra cứu mã vạch](docs/assets/dxtrace-lots.webp)](docs/assets/dxtrace-lots.webp) | [![Danh sách phiếu giao nhận với trạng thái giao và nhận trả](docs/assets/dxtrace-shipments.webp)](docs/assets/dxtrace-shipments.webp) |
+| Nhập lô, lọc theo tồn và hạn dùng, tra mã sản phẩm và xuất CSV. | Lập phiếu xuất, xác nhận giao hàng và ghi nhận hàng trả. |
+
+| Đối tác | Thiết bị |
+| --- | --- |
+| [![Danh bạ nhà cung cấp và điểm nhận của kho thực hành](docs/assets/dxtrace-partners.webp)](docs/assets/dxtrace-partners.webp) | [![Các đầu dò nhiệt độ kèm số đo theo lô](docs/assets/dxtrace-devices.webp)](docs/assets/dxtrace-devices.webp) |
+| Quản lý nhà cung cấp, điểm nhận và thông tin liên hệ. | Xem nhiệt độ theo lô và phát hiện đầu dò mất cập nhật. |
+
+### Truy xuất và thu hồi
+
+| Truy xuất lô | Sự cố và thu hồi |
+| --- | --- |
+| [![Hồ sơ SUA-005 với nguồn hàng và số đo đầu dò](docs/assets/dxtrace-trace.webp)](docs/assets/dxtrace-trace.webp) | [![Đối soát lô SUA-005 theo điểm nhận](docs/assets/dxtrace-recall.webp)](docs/assets/dxtrace-recall.webp) |
+| Xem nguồn gốc, tồn kho, điều kiện bảo quản và lịch sử giao nhận. | Khoanh vùng sự cố và đối chiếu số hàng đã giao, đã trả, còn phải thu. |
+
+| Tem QR | Quét QR và mã vạch |
+| --- | --- |
+| [![Tem QR của lô SUA-005](docs/assets/dxtrace-qr.webp)](docs/assets/dxtrace-qr.webp) | [![Hộp thoại quét bằng camera, ảnh hoặc nhập mã](docs/assets/dxtrace-scanner.webp)](docs/assets/dxtrace-scanner.webp) |
+| Tải tem để mở đúng hồ sơ lô khi quét lại. | Quét bằng camera, tải ảnh mã hoặc nhập mã thủ công. |
+
+| Hồ sơ in A4 | Việc cần làm |
+| --- | --- |
+| [![Trang đầu bản in hồ sơ truy xuất SUA-005](docs/assets/dxtrace-lot-print.webp)](docs/assets/dxtrace-lot-print.webp) | [![Hàng đợi công việc với các hồ sơ được ưu tiên](docs/assets/dxtrace-inbox.webp)](docs/assets/dxtrace-inbox.webp) |
+| In thông tin lô, phạm vi phân phối và tình trạng thu hồi. | Mở các việc đến hạn và đi thẳng tới hồ sơ cần xử lý. |
+
+### Tài liệu và phối hợp
+
+| Thư viện SOP | Nhập tài liệu và OCR |
+| --- | --- |
+| [![Tài liệu hướng dẫn cách ly, nhập kho và đối soát](docs/assets/dxtrace-documents.webp)](docs/assets/dxtrace-documents.webp) | [![Biểu mẫu nhập SOP từ PDF, DOCX hoặc ảnh](docs/assets/dxtrace-document-import.webp)](docs/assets/dxtrace-document-import.webp) |
+| Tìm và đọc quy trình nội bộ theo mã, tiêu đề hoặc nội dung. | Trích nội dung từ tệp để kiểm tra và chỉnh sửa trước khi lưu SOP. |
+
+| Trợ lý nghiệp vụ | Đề xuất nội bộ |
+| --- | --- |
+| [![Kết quả tra cứu quy trình thu hồi và nguồn SOP](docs/assets/dxtrace-assistant.webp)](docs/assets/dxtrace-assistant.webp) | [![Đề xuất bổ sung đầu dò đang chờ duyệt](docs/assets/dxtrace-requests.webp)](docs/assets/dxtrace-requests.webp) |
+| Tra cứu dữ liệu kho và quy trình có dẫn nguồn từ tài liệu nội bộ. | Soạn đề xuất, gửi duyệt và theo dõi kết quả. |
+
+| Nhật ký và kiểm chứng | Cài đặt không gian |
+| --- | --- |
+| [![Nhật ký và bảng kiểm chứng quyết định nghiệp vụ](docs/assets/dxtrace-audit.webp)](docs/assets/dxtrace-audit.webp) | [![Thiết lập không gian, vai trò thành viên và tích hợp](docs/assets/dxtrace-settings.webp)](docs/assets/dxtrace-settings.webp) |
+| Xem quyết định, kiểm chữ ký và xuất dữ liệu. | Quản lý quyền truy cập, thành viên và cấu hình tích hợp. |
+
+**Hướng dẫn trong app**
+
+[![Các hồ sơ thực hành và hướng dẫn thao tác trong app](docs/assets/dxtrace-guide.webp)](docs/assets/dxtrace-guide.webp)
+
+Mở trực tiếp các tình huống chuỗi lạnh, thu hồi và rà soát hồ sơ.
+
+### Ứng dụng dùng chung Headless Core
+
+| Nghiệp vụ mở rộng | Quality Portal |
+| --- | --- |
+| [![Danh sách hồ sơ bảo trì mẫu trong Nghiệp vụ mở rộng](docs/assets/dxtrace-operations.webp)](docs/assets/dxtrace-operations.webp) | [![Cổng kiểm định với phiếu mẫu và biểu mẫu lập phiếu](docs/assets/dxtrace-quality.webp)](docs/assets/dxtrace-quality.webp) |
+| Quản lý mô hình và quy trình AppKit cho bảo trì, mua sắm và các nghiệp vụ khác. | Lập phiếu kiểm định và chuyển cho người có quyền thẩm định. |
+
+**Cổng bảo trì**
+
+[![Cổng bảo trì với hồ sơ đầu dò mẫu](docs/assets/dxtrace-maintenance.webp)](docs/assets/dxtrace-maintenance.webp)
+
+Mở ứng dụng cài từ gói AppKit, tạo và xử lý hồ sơ bảo trì.
+
+Xem [kịch bản diễn tập SUA-005](docs/DEMO.md), [thư viện SOP mẫu](docs/DEMO.md#thư-viện-sop) và [hướng dẫn cài ứng dụng AppKit](docs/demo-guide.md).
 
 <a id="quick-setup"></a>
 <a id="requirements"></a>
