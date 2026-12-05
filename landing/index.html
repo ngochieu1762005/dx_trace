@@ -10,16 +10,16 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafbf8">
   <title>DX-TRACE · Lõi nguồn mở để xây ứng dụng nghiệp vụ</title>
-  <meta name="description" content="Headless Core nguồn mở cho định danh, dữ liệu, API, quy trình và bằng chứng quyết định. Dùng chung cho kho, kiểm định và ứng dụng AppKit.">
+  <meta name="description" content="Headless Core nguồn mở cho định danh, dữ liệu, API, quy trình và bằng chứng quyết định. Được minh họa qua ứng dụng Kho và truy xuất.">
   <meta property="og:title" content="DX-TRACE · Lõi nguồn mở để xây ứng dụng nghiệp vụ">
-  <meta property="og:description" content="Headless Core nguồn mở cho định danh, dữ liệu, API, quy trình và bằng chứng quyết định. Dùng chung cho kho, kiểm định và ứng dụng AppKit.">
+  <meta property="og:description" content="Headless Core nguồn mở cho định danh, dữ liệu, API, quy trình và bằng chứng quyết định. Được minh họa qua ứng dụng Kho và truy xuất.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://dxtrace.hieuds.com/docs/assets/docs/dxtrace-overview.webp">
   <link rel="alternate" hreflang="vi" href="https://dxtrace.hieuds.com/">
   <link rel="alternate" hreflang="en" href="https://dxtrace.hieuds.com/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=16">
+  <link rel="stylesheet" href="/assets/site.css?v=17">
   <script defer src="/assets/site.js?v=12"></script>
 </head>
 <body class="core-home">
@@ -43,7 +43,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
         <div>
           <a class="core-release" href="https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1">Bản phát hành v0.3.1</a>
           <h1 id="hero-title">Lõi nguồn mở để xây ứng dụng nghiệp vụ</h1>
-          <p class="intro">DX-TRACE cung cấp định danh, API, dữ liệu, quy trình và bằng chứng quyết định qua một Headless Core. Kho, kiểm định và bảo trì là ba ứng dụng dùng chung lõi đó.</p>
+          <p class="intro">DX-TRACE cung cấp định danh, API, dữ liệu, quy trình và bằng chứng quyết định qua một Headless Core. Ứng dụng Kho và truy xuất minh họa các dịch vụ đó.</p>
           <div class="hero-actions">
             <a class="button" href="/docs/quickstart/">Bắt đầu cài đặt</a>
             <a class="core-secondary" href="https://github.com/ngochieu1762005/dx_trace">Mã nguồn trên GitHub</a>
@@ -109,17 +109,22 @@ npm run demo</code></pre>
     <section class="wrap section core-applications" id="san-pham" aria-labelledby="applications-title">
       <div class="core-section-heading">
         <div><h2 id="applications-title">Ứng dụng chạy trên lõi</h2>
-        <p>Các giao diện dưới đây dùng chung dịch vụ của Core. Ảnh chụp từ Kho thực hành trên nhánh main.</p></div>
+        <p>Ảnh chụp từ Kho thực hành trên nhánh main.</p></div>
         <a class="underlink" href="/applications/">Xem ứng dụng và cách cài</a>
       </div>
-      <ul class="core-app-list">
-          <li><a href="/docs/warehouse-guide/"><img src="/docs/assets/docs/dxtrace-overview.webp" alt="Ảnh giao diện Kho và truy xuất" loading="lazy" decoding="async">
-            <div><h3>Kho và truy xuất</h3><p>Quản lý lô, giao nhận, số đo và thu hồi theo điểm nhận.</p></div></a></li>
-          <li><a href="/docs/quality-portal/"><img src="/docs/assets/docs/dxtrace-quality.webp" alt="Ảnh giao diện Quality Portal" loading="lazy" decoding="async">
-            <div><h3>Quality Portal</h3><p>Giao diện kiểm định triển khai riêng, dùng chung phiên và quyền trên Core.</p></div></a></li>
-          <li><a href="/docs/app-tutorial/"><img src="/docs/assets/docs/dxtrace-maintenance.webp" alt="Ảnh giao diện Cổng bảo trì" loading="lazy" decoding="async">
-            <div><h3>Cổng bảo trì</h3><p>Cài gói AppKit để mở /maintenance và xử lý hồ sơ thiết bị.</p></div></a></li>
-      </ul>
+      <div class="core-app-showcase">
+        <a class="core-app-preview" href="/docs/warehouse-guide/">
+          <img src="/docs/assets/docs/dxtrace-overview.webp" alt="Tổng quan Kho thực hành" width="1440" height="1000" loading="lazy" decoding="async">
+        </a>
+        <div class="core-app-details">
+          <h3><a href="/docs/warehouse-guide/">Kho và truy xuất</a></h3>
+          <p>Quản lý lô, giao nhận, số đo và thu hồi theo điểm nhận.</p>
+          <ul>
+            <li><a href="/docs/quality-portal/">Quality Portal</a> · Cổng riêng để lập và thẩm định phiếu kiểm định.</li>
+            <li><a href="/docs/app-tutorial/">Cổng bảo trì</a> · Ứng dụng mẫu cài qua AppKit để xử lý yêu cầu bảo trì thiết bị.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">

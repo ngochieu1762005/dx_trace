@@ -8,7 +8,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 # DX-TRACE
 
-**An open-source headless core for business applications.** DX-TRACE provides identity, APIs, data, workflows and decision evidence through one Headless Core. The warehouse, Quality Portal and maintenance portal demonstrate how different applications share those services.
+**An open-source headless core for business applications.** DX-TRACE provides identity, APIs, data, workflows and decision evidence through one Headless Core. The warehouse and traceability app demonstrates these services.
 
 [![CI](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-21834d)](LICENSE)
@@ -96,10 +96,8 @@ A store has already received part of a lot when an inspection fails. The warehou
 
 ### Independent applications
 
-| Quality Portal | Maintenance portal |
-| --- | --- |
-| [![Sample inspection record and intake form](docs/assets/dxtrace-quality.webp)](docs/en/quality-portal.md) | [![Maintenance application with a sample equipment request](docs/assets/dxtrace-maintenance.webp)](docs/demo-guide.md) |
-| A separately deployed frontend that shares the warehouse session and Core permissions. | An AppKit package provides a separate portal route and uses the same Core data and workflows. |
+- [Quality Portal](docs/en/quality-portal.md) · A separate app for creating and reviewing inspection records.
+- [Maintenance portal](docs/demo-guide.md) · An AppKit example for handling equipment maintenance requests.
 
 [All screenshots from the practice warehouse on main](README.md#applications).
 

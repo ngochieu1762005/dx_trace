@@ -5,7 +5,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 # DX-TRACE
 
-**Lõi nguồn mở để xây ứng dụng nghiệp vụ theo kiến trúc DX-OS.** DX-TRACE cung cấp định danh, API, dữ liệu, quy trình và bằng chứng quyết định qua một Headless Core. Kho và truy xuất, Quality Portal và cổng bảo trì minh họa cách nhiều ứng dụng dùng chung các dịch vụ đó.
+**Lõi nguồn mở để xây ứng dụng nghiệp vụ theo kiến trúc DX-OS.** DX-TRACE cung cấp định danh, API, dữ liệu, quy trình và bằng chứng quyết định qua một Headless Core. Ứng dụng Kho và truy xuất minh họa cách dùng các dịch vụ đó.
 
 [![CI](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ngochieu1762005/dx_trace?label=release&color=1769e0)](https://github.com/ngochieu1762005/dx_trace/releases)
@@ -80,6 +80,9 @@ Nhập lô và tạo tem QR. Khi hàng đã được phân phối, dữ liệu �
 
 [![Tổng quan Kho thực hành, nhịp giao nhận, ưu tiên xuất và cảnh báo thu hồi](docs/assets/dxtrace-overview.webp)](docs/DEMO.md)
 
+- [Quality Portal](docs/QUALITY-PORTAL.md) · Cổng riêng để lập và thẩm định phiếu kiểm định.
+- [Cổng bảo trì](docs/demo-guide.md) · Ứng dụng mẫu cài qua AppKit để xử lý yêu cầu bảo trì thiết bị.
+
 <a id="applications"></a>
 
 ## Ảnh chụp tính năng
@@ -138,18 +141,11 @@ Nhập lô và tạo tem QR. Khi hàng đã được phân phối, dữ liệu �
 
 Mở trực tiếp các tình huống chuỗi lạnh, thu hồi và rà soát hồ sơ.
 
-### Ứng dụng dùng chung Headless Core
+### Nghiệp vụ mở rộng trong Kho thực hành
 
-| Nghiệp vụ mở rộng | Quality Portal |
-| --- | --- |
-| [![Danh sách hồ sơ bảo trì mẫu trong Nghiệp vụ mở rộng](docs/assets/dxtrace-operations.webp)](docs/assets/dxtrace-operations.webp) | [![Cổng kiểm định với phiếu mẫu và biểu mẫu lập phiếu](docs/assets/dxtrace-quality.webp)](docs/assets/dxtrace-quality.webp) |
-| Quản lý mô hình và quy trình AppKit cho bảo trì, mua sắm và các nghiệp vụ khác. | Lập phiếu kiểm định và chuyển cho người có quyền thẩm định. |
+[![Danh sách hồ sơ mẫu trong Nghiệp vụ mở rộng](docs/assets/dxtrace-operations.webp)](docs/assets/dxtrace-operations.webp)
 
-**Cổng bảo trì**
-
-[![Cổng bảo trì với hồ sơ đầu dò mẫu](docs/assets/dxtrace-maintenance.webp)](docs/assets/dxtrace-maintenance.webp)
-
-Mở ứng dụng cài từ gói AppKit, tạo và xử lý hồ sơ bảo trì.
+Quản lý mô hình và quy trình AppKit cho bảo trì, mua sắm và các nghiệp vụ khác.
 
 Xem [kịch bản diễn tập SUA-005](docs/DEMO.md), [thư viện SOP mẫu](docs/DEMO.md#thư-viện-sop) và [hướng dẫn cài ứng dụng AppKit](docs/demo-guide.md).
 
