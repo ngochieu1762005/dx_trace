@@ -27,3 +27,19 @@ if (menu && navigation) {
     if (!navigation.contains(event.target) && !menu.contains(event.target)) setMenu(false);
   });
 }
+
+const commandCopy = document.querySelector('.copy-command');
+if (commandCopy && navigator.clipboard?.writeText) {
+  const terminal = commandCopy.closest('.core-terminal');
+  const command = terminal.querySelector('code');
+  const feedback = terminal.querySelector('.copy-status');
+  commandCopy.hidden = false;
+  commandCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      feedback.textContent = commandCopy.dataset.copied;
+    } catch {
+      feedback.textContent = commandCopy.dataset.copyError;
+    }
+  });
+}

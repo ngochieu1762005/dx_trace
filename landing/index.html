@@ -9,25 +9,26 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafbf8">
-  <title>DX-TRACE · Xây ứng dụng số. Kiểm chứng quyết định nghiệp vụ.</title>
-  <meta name="description" content="Nền tảng chuyển đổi số mã nguồn mở với danh tính dùng chung, dữ liệu khai báo, quy trình nghiệp vụ và bằng chứng quyết định có thể kiểm chứng.">
-  <meta property="og:title" content="DX-TRACE · Xây ứng dụng số. Kiểm chứng quyết định nghiệp vụ.">
-  <meta property="og:description" content="Nền tảng chuyển đổi số mã nguồn mở với danh tính dùng chung, dữ liệu khai báo, quy trình nghiệp vụ và bằng chứng quyết định có thể kiểm chứng.">
+  <title>DX-TRACE · Lõi nguồn mở để xây ứng dụng nghiệp vụ</title>
+  <meta name="description" content="Headless Core nguồn mở cho định danh, dữ liệu, API, quy trình và bằng chứng quyết định. Dùng chung cho kho, kiểm định và ứng dụng AppKit.">
+  <meta property="og:title" content="DX-TRACE · Lõi nguồn mở để xây ứng dụng nghiệp vụ">
+  <meta property="og:description" content="Headless Core nguồn mở cho định danh, dữ liệu, API, quy trình và bằng chứng quyết định. Dùng chung cho kho, kiểm định và ứng dụng AppKit.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
-  <meta property="og:image" content="https://dxtrace.hieuds.com/assets/food-distribution.webp">
+  <meta property="og:image" content="https://dxtrace.hieuds.com/docs/assets/docs/dxtrace-overview.webp">
   <link rel="alternate" hreflang="vi" href="https://dxtrace.hieuds.com/">
   <link rel="alternate" hreflang="en" href="https://dxtrace.hieuds.com/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=15">
-  <script defer src="/assets/site.js?v=11"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=16">
+  <script defer src="/assets/site.js?v=12"></script>
 </head>
-<body>
+<body class="core-home">
   <a class="skip" href="#main">Đến nội dung chính</a>
   <header class="masthead"><div class="wrap masthead-inner">
     <a class="brand" href="/"><img src="/assets/brand-lockup.svg" width="154" height="32" alt="DX-TRACE"></a>
     <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Danh mục</button>
     <nav id="site-nav" aria-label="Điều hướng chính">
+      <a href="#nen-tang">Nền tảng</a>
       <a href="/applications/">Ứng dụng</a>
       <a href="/olp/">OLP 2026 · v0.3.1</a>
       <a href="/docs/">Tài liệu</a>
@@ -37,45 +38,96 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
     </nav>
   </div></header>
   <main id="main">
-    <section class="hero wrap product-cover" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="section-label">DX-OS mã nguồn mở</p>
-        <h1 id="hero-title">Xây ứng dụng số.<br><em>Kiểm chứng quyết định nghiệp vụ.</em></h1>
-        <p class="intro">Nền tảng chuyển đổi số mã nguồn mở với danh tính dùng chung, dữ liệu khai báo, quy trình nghiệp vụ và bằng chứng quyết định có thể kiểm chứng.</p>
-        <div class="hero-actions"><a class="button" href="https://dxtrace.hieuds.com/login">Mở không gian làm việc</a><a class="underlink" href="/developers/">Dành cho lập trình viên</a></div>
+    <section class="core-hero" aria-labelledby="hero-title">
+      <div class="wrap core-hero-inner">
+        <div>
+          <a class="core-release" href="https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1">Bản phát hành v0.3.1</a>
+          <h1 id="hero-title">Lõi nguồn mở để xây ứng dụng nghiệp vụ</h1>
+          <p class="intro">DX-TRACE cung cấp định danh, API, dữ liệu, quy trình và bằng chứng quyết định qua một Headless Core. Kho, kiểm định và bảo trì là ba ứng dụng dùng chung lõi đó.</p>
+          <div class="hero-actions">
+            <a class="button" href="/docs/quickstart/">Bắt đầu cài đặt</a>
+            <a class="core-secondary" href="https://github.com/ngochieu1762005/dx_trace">Mã nguồn trên GitHub</a>
+          </div>
+        </div>
+        <div class="terminal core-terminal">
+          <div class="core-terminal-head">
+            <strong>Chạy Kho thực hành</strong>
+            <button class="copy-command" type="button" data-copied="Đã sao chép" data-copy-error="Hãy chọn và sao chép lệnh trong khung." hidden>Sao chép</button>
+          </div>
+          <pre><code>git clone https://github.com/ngochieu1762005/dx_trace.git
+cd dx_trace
+git switch --detach v0.3.1
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+npm run demo</code></pre>
+          <div class="core-terminal-foot"><a href="/docs/quickstart/">Yêu cầu Node.js 24</a><span class="copy-status" role="status"></span></div>
+        </div>
       </div>
-      <figure class="field-photo">
-        <img src="/assets/food-distribution.webp" width="1440" height="961" fetchpriority="high" alt="Xe nâng di chuyển giữa các dãy kệ tại kho Houston Food Bank">
-        <figcaption>Houston Food Bank · Lance Cheung / USDA</figcaption>
-      </figure>
     </section>
-    <nav class="capability-band wrap" aria-label="Khám phá nền tảng"><a href="/platform/"><strong>Danh tính và phân quyền</strong><span>Keycloak · RBAC</span></a><a href="/platform/"><strong>Quy trình</strong><span>BPMN · Flowable</span></a><a href="/applications/"><strong>AppKit</strong><span>Gói khai báo · CLI</span></a><a href="/evidence/"><strong>Kiểm chứng quyết định</strong><span>Ed25519 · SHA-256</span></a><a href="/developers/"><strong>API tích hợp</strong><span>OAuth2 · SDK TypeScript</span></a><a href="/platform/#data"><strong>Nền tảng dữ liệu</strong><span>Mô hình · Hồ sơ</span></a></nav>
-    <section class="wrap section" id="san-pham" aria-labelledby="operations-title">
-      <p class="section-label">Vai trò trong kho</p>
-      <h2 id="operations-title">Ai xử lý bước tiếp theo?</h2>
-      <div class="resources" id="kiem-chung">
-        <a class="resource" href="/docs/warehouse-guide/"><h3>Nhân viên kho</h3><p>Tra mã lô, tìm phiếu đang giữ và xác định các cửa hàng đã nhận hàng trước khi có cảnh báo.</p></a>
-        <a class="resource" href="/docs/quality-portal/"><h3>Người kiểm định</h3><p>Lập phiếu trong Quality Portal và gửi cho người khác thẩm định. Kết quả không đạt được liên kết với hồ sơ cách ly.</p></a>
-        <a class="resource" href="/evidence/"><h3>Người kiểm tra hồ sơ</h3><p>Thử kiểm chữ ký trên gói bằng chứng mẫu. Sửa một tệp quyết định và so kết quả kiểm tra mã băm.</p></a>
+
+    <section class="wrap section" id="nen-tang" aria-labelledby="services-title">
+      <h2 id="services-title">Dịch vụ của Headless Core</h2>
+      <ul class="core-services">
+          <li><a href="/docs/gateway-sso/"><h3>Định danh và phân quyền</h3><p>Đăng nhập một lần với Keycloak. Core kiểm vai trò và phạm vi dữ liệu của từng không gian.</p></a></li>
+          <li><a href="/docs/architecture-map/"><h3>Cổng API</h3><p>Apache APISIX kiểm lưu lượng và chuyển yêu cầu từ ứng dụng vào Core trên mạng riêng.</p></a></li>
+          <li><a href="/docs/data-catalog/"><h3>Dữ liệu và hồ sơ</h3><p>Khai báo trường, ràng buộc và quyền đọc. Core cung cấp API, danh mục và thông tin nguồn dữ liệu theo mô hình.</p></a></li>
+          <li><a href="/docs/process-runtime/"><h3>Quy trình và tác vụ</h3><p>Chuyển bước theo vai trò, lưu thời hạn và hỗ trợ tập con BPMN. Bật Flowable OSS cho các luồng tích hợp.</p></a></li>
+          <li><a href="/docs/external-api-v2/"><h3>API tích hợp và AppKit</h3><p>Cài gói mô hình và giao diện nghiệp vụ cùng dùng Core. API v2 và SDK giới hạn quyền theo ứng dụng khách.</p></a></li>
+          <li><a href="/docs/business-decision-proof/"><h3>Bằng chứng quyết định</h3><p>Gắn quyết định với tác nhân, chính sách và dữ liệu đầu vào. Gói đã ký có thể được kiểm chứng ngoại tuyến.</p></a></li>
+      </ul>
+    </section>
+
+    <section class="core-architecture section" id="kien-truc" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="core-section-heading">
+          <div><h2 id="architecture-title">Kiến trúc hệ thống</h2>
+          <p>Ứng dụng gọi Core qua cổng API. Core kiểm quyền và xử lý nghiệp vụ trước khi ghi hồ sơ của từng không gian.</p></div>
+          <a class="underlink" href="/docs/architecture-map/">Đọc bản đồ kiến trúc</a>
+        </div>
+        <figure class="core-diagram">
+          <a href="/docs/assets/docs/architecture-current.svg"><img src="/docs/assets/docs/architecture-current.svg" alt="Sơ đồ đường đi từ ứng dụng và thiết bị qua Caddy, APISIX đến Headless Core và kho dữ liệu" loading="lazy" decoding="async"></a>
+        </figure>
       </div>
     </section>
-    <section class="extension wrap" aria-labelledby="extension-title">
- <div><p class="section-label">AppKit SDK &amp; CLI</p><h2 id="extension-title">Thêm một ứng dụng bảo trì</h2>
- <p>Lập trình viên khai báo quyền, mô hình và quy trình trong manifest. Chủ không gian cài gói, mở ứng dụng tại /maintenance và kiểm tra phiên bản đã đăng ký trên Core.</p>
- <div class="hero-actions"><a class="underlink" href="/developers/">Tài liệu lập trình viên</a><a class="underlink" href="/applications/">Khám phá các ứng dụng</a></div></div>
- <div class="terminal"><p>Phiên CLI · Sau khi cài DX-TRACE</p>
- <pre><code>dxtrace app init maintenance
-dxtrace app validate ./maintenance
-dxtrace app install ./maintenance
-dxtrace app list</code></pre></div></section>
+
+    <section class="wrap section" aria-labelledby="components-title">
+      <h2 id="components-title">Các thành phần triển khai</h2>
+      <div class="core-table">
+        <table>
+          <thead><tr><th scope="col">Thành phần</th><th scope="col">Vai trò trong DX-TRACE</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><a href="/docs/gateway-sso/">Keycloak · OAuth2 Proxy</a></th><td>Định danh OIDC và phiên đăng nhập của ứng dụng</td></tr>
+          <tr><th scope="row"><a href="/docs/architecture-map/">Apache APISIX</a></th><td>Cổng API nội bộ và chính sách tuyến</td></tr>
+          <tr><th scope="row"><a href="/docs/architecture/">Node.js · SQLite WAL</a></th><td>API nghiệp vụ, hồ sơ và dữ liệu của từng không gian</td></tr>
+          <tr><th scope="row"><a href="/docs/architecture-map/">PostgreSQL</a></th><td>Lưu danh tính Keycloak và dữ liệu Flowable khi bật overlay</td></tr>
+          <tr><th scope="row"><a href="/docs/native-review/">Flowable OSS</a></th><td>Thẩm định, thu hồi và bàn giao trong các luồng tích hợp</td></tr>
+          <tr><th scope="row"><a href="/docs/external-api-v2/">AppKit · SDK TypeScript</a></th><td>Cài gói và truy cập API từ ứng dụng tích hợp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section core-applications" id="san-pham" aria-labelledby="applications-title">
+      <div class="core-section-heading">
+        <div><h2 id="applications-title">Ứng dụng chạy trên lõi</h2>
+        <p>Các giao diện dưới đây dùng chung dịch vụ của Core. Ảnh chụp từ Kho thực hành trên nhánh main.</p></div>
+        <a class="underlink" href="/applications/">Xem ứng dụng và cách cài</a>
+      </div>
+      <ul class="core-app-list">
+          <li><a href="/docs/warehouse-guide/"><img src="/docs/assets/docs/dxtrace-overview.webp" alt="Ảnh giao diện Kho và truy xuất" loading="lazy" decoding="async">
+            <div><h3>Kho và truy xuất</h3><p>Quản lý lô, giao nhận, số đo và thu hồi theo điểm nhận.</p></div></a></li>
+          <li><a href="/docs/quality-portal/"><img src="/docs/assets/docs/dxtrace-quality.webp" alt="Ảnh giao diện Quality Portal" loading="lazy" decoding="async">
+            <div><h3>Quality Portal</h3><p>Giao diện kiểm định triển khai riêng, dùng chung phiên và quyền trên Core.</p></div></a></li>
+          <li><a href="/docs/app-tutorial/"><img src="/docs/assets/docs/dxtrace-maintenance.webp" alt="Ảnh giao diện Cổng bảo trì" loading="lazy" decoding="async">
+            <div><h3>Cổng bảo trì</h3><p>Cài gói AppKit để mở /maintenance và xử lý hồ sơ thiết bị.</p></div></a></li>
+      </ul>
+    </section>
+
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">
-      <div><p class="section-label">Mã nguồn mở · MIT</p><h2>Tự triển khai DX-TRACE</h2><p>Chạy thử trên máy cá nhân hoặc triển khai lõi dùng chung với Keycloak SSO và Apache APISIX. Cấu hình bổ sung Flowable OSS thực thi quy trình thẩm định độc lập.</p></div>
-      <nav id="nen-tang" aria-label="Tài nguyên triển khai">
+      <div><h2>Tự triển khai DX-TRACE</h2><p>Dùng Docker Compose để chạy App, Core và Keycloak tách tiến trình. Chọn bản phát hành, kiểm SHA-256 và nghiệm thu trên đúng môi trường triển khai.</p></div>
+      <nav id="kiem-chung" aria-label="Triển khai và kiểm chứng">
         <a href="/docs/deployment-checklist/">Hướng dẫn triển khai máy chủ</a>
-        <a href="/docs/architecture-map/">Kiến trúc hệ thống</a>
-        <a href="/docs/third-party-core-migration/">Kiến trúc APISIX và Flowable</a>
-         <a href="/docs/dxos-governance/">Bốn nguyên lý DX-OS</a>
-        <a href="https://github.com/ngochieu1762005/dx_trace">Mã nguồn trên GitHub</a>
+        <a href="/evidence/">Thử kiểm chữ ký quyết định</a>
+        <a href="/olp/">Hồ sơ phát hành và minh chứng OLP</a>
       </nav>
     </div></section>
   </main>

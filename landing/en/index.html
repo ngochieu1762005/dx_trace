@@ -9,25 +9,26 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafbf8">
-  <title>DX-TRACE · Build digital applications. Verify business decisions.</title>
-  <meta name="description" content="A self-hosted digital platform with shared identity, declarative data, workflows and verifiable decision evidence.">
-  <meta property="og:title" content="DX-TRACE · Build digital applications. Verify business decisions.">
-  <meta property="og:description" content="A self-hosted digital platform with shared identity, declarative data, workflows and verifiable decision evidence.">
+  <title>DX-TRACE · An open-source core for business applications</title>
+  <meta name="description" content="An open-source headless Core for identity, data, APIs, workflows and decision evidence. Shared by warehouse, quality and AppKit applications.">
+  <meta property="og:title" content="DX-TRACE · An open-source core for business applications">
+  <meta property="og:description" content="An open-source headless Core for identity, data, APIs, workflows and decision evidence. Shared by warehouse, quality and AppKit applications.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://dxtrace.hieuds.com/assets/food-distribution.webp">
+  <meta property="og:image" content="https://dxtrace.hieuds.com/docs/assets/docs/dxtrace-overview.webp">
   <link rel="alternate" hreflang="vi" href="https://dxtrace.hieuds.com/">
   <link rel="alternate" hreflang="en" href="https://dxtrace.hieuds.com/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=15">
-  <script defer src="/assets/site.js?v=11"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=16">
+  <script defer src="/assets/site.js?v=12"></script>
 </head>
-<body>
+<body class="core-home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead"><div class="wrap masthead-inner">
     <a class="brand" href="/en/"><img src="/assets/brand-lockup.svg" width="154" height="32" alt="DX-TRACE"></a>
     <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
     <nav id="site-nav" aria-label="Main navigation">
+      <a href="#nen-tang">Platform</a>
       <a href="/en/applications/">Applications</a>
       <a href="/en/olp/">OLP 2026 · v0.3.1</a>
       <a href="/docs/en/">Documentation</a>
@@ -37,45 +38,96 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
     </nav>
   </div></header>
   <main id="main">
-    <section class="hero wrap product-cover" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="section-label">OPEN SOURCE · HEADLESS DX-OS</p>
-        <h1 id="hero-title">Build digital applications.<br><em>Verify business decisions.</em></h1>
-        <p class="intro">A self-hosted digital platform with shared identity, declarative data, workflows and verifiable decision evidence.</p>
-        <div class="hero-actions"><a class="button" href="https://dxtrace.hieuds.com/login">Open workspace</a><a class="underlink" href="/en/developers/">Developer docs</a></div>
+    <section class="core-hero" aria-labelledby="hero-title">
+      <div class="wrap core-hero-inner">
+        <div>
+          <a class="core-release" href="https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1">Release v0.3.1</a>
+          <h1 id="hero-title">An open-source core for business applications</h1>
+          <p class="intro">DX-TRACE provides identity, APIs, data, workflows and decision evidence through one Headless Core. Warehouse, quality and maintenance applications all use it.</p>
+          <div class="hero-actions">
+            <a class="button" href="/docs/en/quickstart/">Get started</a>
+            <a class="core-secondary" href="https://github.com/ngochieu1762005/dx_trace">Source on GitHub</a>
+          </div>
+        </div>
+        <div class="terminal core-terminal">
+          <div class="core-terminal-head">
+            <strong>Run the practice warehouse</strong>
+            <button class="copy-command" type="button" data-copied="Copied" data-copy-error="Select and copy the commands from the panel." hidden>Copy</button>
+          </div>
+          <pre><code>git clone https://github.com/ngochieu1762005/dx_trace.git
+cd dx_trace
+git switch --detach v0.3.1
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+npm run demo</code></pre>
+          <div class="core-terminal-foot"><a href="/docs/en/quickstart/">Requires Node.js 24</a><span class="copy-status" role="status"></span></div>
+        </div>
       </div>
-      <figure class="field-photo">
-        <img src="/assets/food-distribution.webp" width="1440" height="961" fetchpriority="high" alt="A forklift moves between storage racks at Houston Food Bank">
-        <figcaption>Houston Food Bank · Lance Cheung / USDA</figcaption>
-      </figure>
     </section>
-    <nav class="capability-band wrap" aria-label="Explore the platform"><a href="/en/platform/"><strong>Identity &amp; Access</strong><span>Keycloak · RBAC</span></a><a href="/en/platform/"><strong>Workflow</strong><span>BPMN · Flowable</span></a><a href="/en/applications/"><strong>AppKit</strong><span>Manifest · CLI</span></a><a href="/en/evidence/"><strong>Evidence Engine</strong><span>Ed25519 · SHA-256</span></a><a href="/en/developers/"><strong>Developer API</strong><span>OAuth2 · TypeScript SDK</span></a><a href="/en/platform/#data"><strong>Data Platform</strong><span>Models · Records</span></a></nav>
-    <section class="wrap section" id="san-pham" aria-labelledby="operations-title">
-      <p class="section-label">Warehouse roles</p>
-      <h2 id="operations-title">Who handles the next step?</h2>
-      <div class="resources" id="kiem-chung">
-        <a class="resource" href="/docs/en/warehouse-guide/"><h3>Warehouse staff</h3><p>Trace a lot to its open reservations and identify the stores that received it before the alert.</p></a>
-        <a class="resource" href="/docs/en/quality-portal/"><h3>Quality inspectors</h3><p>Submit an inspection in Quality Portal for another person to review. Link the failed result to the quarantine case.</p></a>
-        <a class="resource" href="/en/evidence/"><h3>Evidence reviewers</h3><p>Check the signature on the sample evidence bundle. Compare the hash check after a decision file changes.</p></a>
+
+    <section class="wrap section" id="nen-tang" aria-labelledby="services-title">
+      <h2 id="services-title">Headless Core services</h2>
+      <ul class="core-services">
+          <li><a href="/docs/en/gateway-sso/"><h3>Identity and access</h3><p>Sign in once with Keycloak. Core checks roles and the records each workspace can access.</p></a></li>
+          <li><a href="/docs/en/architecture-map/"><h3>API gateway</h3><p>Apache APISIX applies traffic policies and forwards application requests to Core on a private network.</p></a></li>
+          <li><a href="/docs/en/data-catalog/"><h3>Data and records</h3><p>Declare fields, constraints and read scopes. Core provides APIs, a catalog and lineage metadata for each model.</p></a></li>
+          <li><a href="/docs/en/process-runtime/"><h3>Workflows and tasks</h3><p>Enforce role-based transitions, persist deadlines and support a defined BPMN subset. Enable Flowable OSS for integrated workflows.</p></a></li>
+          <li><a href="/docs/en/external-api-v2/"><h3>Integration API and AppKit</h3><p>Install model packages and build applications on shared Core services. API v2 and the SDK scope access by client.</p></a></li>
+          <li><a href="/docs/en/business-decision-proof/"><h3>Decision evidence</h3><p>Bind decisions to their actors, policies and inputs. Verify signed archives offline.</p></a></li>
+      </ul>
+    </section>
+
+    <section class="core-architecture section" id="kien-truc" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="core-section-heading">
+          <div><h2 id="architecture-title">System architecture</h2>
+          <p>Applications reach Core through the API gateway. Core checks permissions and runs business rules before writing each workspace’s records.</p></div>
+          <a class="underlink" href="/docs/en/architecture-map/">Read the architecture guide</a>
+        </div>
+        <figure class="core-diagram">
+          <a href="/docs/assets/docs/architecture-current-en.svg"><img src="/docs/assets/docs/architecture-current-en.svg" alt="Application and device paths through Caddy and APISIX to Headless Core and its data stores" loading="lazy" decoding="async"></a>
+        </figure>
       </div>
     </section>
-    <section class="extension wrap" aria-labelledby="extension-title">
- <div><p class="section-label">AppKit SDK &amp; CLI</p><h2 id="extension-title">Install a maintenance application</h2>
- <p>Developers declare permissions, models and workflows in a manifest. The workspace owner installs the package, opens /maintenance and checks its registered version on the Core.</p>
- <div class="hero-actions"><a class="underlink" href="/en/developers/">Developer guide</a><a class="underlink" href="/en/applications/">Explore the applications</a></div></div>
- <div class="terminal"><p>CLI session · After installing DX-TRACE</p>
- <pre><code>dxtrace app init maintenance
-dxtrace app validate ./maintenance
-dxtrace app install ./maintenance
-dxtrace app list</code></pre></div></section>
+
+    <section class="wrap section" aria-labelledby="components-title">
+      <h2 id="components-title">Deployment components</h2>
+      <div class="core-table">
+        <table>
+          <thead><tr><th scope="col">Component</th><th scope="col">Role in DX-TRACE</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><a href="/docs/en/gateway-sso/">Keycloak · OAuth2 Proxy</a></th><td>OIDC identity and application sessions</td></tr>
+          <tr><th scope="row"><a href="/docs/en/architecture-map/">Apache APISIX</a></th><td>Private API gateway and route policies</td></tr>
+          <tr><th scope="row"><a href="/docs/en/architecture/">Node.js · SQLite WAL</a></th><td>Business APIs and workspace records</td></tr>
+          <tr><th scope="row"><a href="/docs/en/architecture-map/">PostgreSQL</a></th><td>Identity database and optional Flowable storage</td></tr>
+          <tr><th scope="row"><a href="/docs/en/native-review/">Flowable OSS</a></th><td>Review, recall and handover in configured workflows</td></tr>
+          <tr><th scope="row"><a href="/docs/en/external-api-v2/">AppKit · SDK TypeScript</a></th><td>Package installation and integration API clients</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section core-applications" id="san-pham" aria-labelledby="applications-title">
+      <div class="core-section-heading">
+        <div><h2 id="applications-title">Applications on the Core</h2>
+        <p>These applications share Core services. Screenshots are from the practice warehouse on main.</p></div>
+        <a class="underlink" href="/en/applications/">Explore the applications</a>
+      </div>
+      <ul class="core-app-list">
+          <li><a href="/docs/en/warehouse-guide/"><img src="/docs/assets/docs/dxtrace-overview.webp" alt="Screenshot of Warehouse and traceability" loading="lazy" decoding="async">
+            <div><h3>Warehouse and traceability</h3><p>Manage lots, shipments, sensor readings and returns by destination.</p></div></a></li>
+          <li><a href="/docs/en/quality-portal/"><img src="/docs/assets/docs/dxtrace-quality.webp" alt="Screenshot of Quality Portal" loading="lazy" decoding="async">
+            <div><h3>Quality Portal</h3><p>A separately deployed inspection app that shares Core permissions and the warehouse session.</p></div></a></li>
+          <li><a href="/docs/en/app-tutorial/"><img src="/docs/assets/docs/dxtrace-maintenance.webp" alt="Screenshot of Maintenance portal" loading="lazy" decoding="async">
+            <div><h3>Maintenance portal</h3><p>Install an AppKit package to open /maintenance and process equipment requests.</p></div></a></li>
+      </ul>
+    </section>
+
     <section class="deploy" id="nguon-mo"><div class="wrap deploy-layout">
-      <div><p class="section-label">Open source · MIT</p><h2>Self-host DX-TRACE</h2><p>Run a local practice warehouse or deploy a shared core with Keycloak SSO and Apache APISIX. The optional Flowable OSS overlay executes an independent review process.</p></div>
-      <nav id="nen-tang" aria-label="Deployment resources">
+      <div><h2>Self-host DX-TRACE</h2><p>Use Docker Compose to run App, Core and Keycloak as separate services. Select a release, check its SHA-256 manifest and verify it in your target environment.</p></div>
+      <nav id="kiem-chung" aria-label="Deployment and verification">
         <a href="/docs/en/deployment-checklist/">Server deployment guide</a>
-        <a href="/docs/en/architecture-map/">System architecture</a>
-        <a href="/docs/en/third-party-core-migration/">APISIX and Flowable architecture</a>
-         <a href="/docs/en/dxos-governance/">DX-OS governance</a>
-        <a href="https://github.com/ngochieu1762005/dx_trace">Source code on GitHub</a>
+        <a href="/en/evidence/">Verify a sample decision signature</a>
+        <a href="/en/olp/">Release and OLP evidence</a>
       </nav>
     </div></section>
   </main>
