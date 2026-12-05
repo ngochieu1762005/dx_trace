@@ -20,9 +20,22 @@ import operationsBundle from '../examples/bundles/operations.json';
 const templates=[sample,purchase,quality,customer,{...sample,id:'maintenance_parallel',name:'Bảo trì · kiểm tra song song',orchestration:parallel}];
 import {csvText} from '../lib/inventory-view.mjs';
 import {workspaceUrl} from '../public/shared/workspace.mjs';
+
+const qualityPath = '/apps/quality/';
+const maintenancePath = '/maintenance';
+const maintenanceGuide = 'https://dxtrace.hieuds.com/docs/appkit/';
 export default function Platform({api,role,actor,selection=''}:any){
  const [view,setView]=useState<any>({models:[],records:[],summary:{total:0,overdue:0}}),[modelId,setModelId]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[source,setSource]=useState(JSON.stringify(sample,null,2)),[plan,setPlan]=useState<any>(null),[values,setValues]=useState<any>({}),[status,setStatus]=useState('all'),[selected,setSelected]=useState(''),[reason,setReason]=useState(''),[message,setMessage]=useState('');
  const [profile,setProfile]=useState<any>(null);
+ const [qualityAvailable,setQualityAvailable]=useState(false);
+ useEffect(()=>{
+   const controller=new AbortController();
+   const path=workspaceUrl(qualityPath,location.search);
+   fetch(path,{method:'HEAD',redirect:'error',cache:'no-store',signal:controller.signal})
+     .then(response=>{if(!controller.signal.aborted)setQualityAvailable(response.ok)})
+     .catch(()=>{if(!controller.signal.aborted)setQualityAvailable(false)});
+   return ()=>controller.abort();
+ },[]);
  const [offset,setOffset]=useState(0),[search,setSearch]=useState('');
  const [bpmnXml,setBpmnXml]=useState('');
  const [appSource,setAppSource]=useState(JSON.stringify(maintenanceApp,null,2)),[appPlan,setAppPlan]=useState<any>(null);
@@ -33,6 +46,12 @@ export default function Platform({api,role,actor,selection=''}:any){
  useEffect(()=>{const start=setTimeout(load,250);const t=setInterval(()=>{if(document.visibilityState==='visible')load()},30000);return()=>{clearTimeout(start);clearInterval(t);generation.current++}},[modelId,status,offset,search]);
  const run=async(fn:()=>Promise<any>)=>{setBusy(true);setError('');setMessage('');try{await fn()}catch(e:any){setError(e.message)}finally{setBusy(false)}};
  const mutate=async(path:string,body:any)=>{const fingerprint=JSON.stringify([path,body]);if(pending.current?.fingerprint!==fingerprint)pending.current={fingerprint,key:crypto.randomUUID()};const r=await api(path,body,pending.current.key);pending.current=null;await load();return r};
+ const modelApps=view.models.filter((m:any)=>{
+   const path=m.definition.application?.uiPath;
+   return path&&path!==qualityPath;
+ });
+ const portals=view.portals??[];
+ const needsMaintenanceGuide=role==='owner'&&view.page&&!portals.some((app:any)=>app.path===maintenancePath);
  const model=view.models.find((m:any)=>m.id===modelId)||view.models[0],def=model?.definition;
  const records=view.records.filter((r:any)=>r.model===model?.id&&(status==='all'||status==='overdue'?status==='all'||r.overdue:r.status===status));
  const record=view.records.find((r:any)=>r.id===selected&&r.model===model?.id);
@@ -41,14 +60,17 @@ export default function Platform({api,role,actor,selection=''}:any){
  return <div className="platform-console">
  <p className="muted">Nghiệp vụ mở rộng dùng chung tài khoản, quyền và nhật ký của kho hiện tại. Dữ liệu tự làm mới mỗi 30 giây.</p>
  {error&&<p role="alert" className="notice">{error}</p>}{message&&<p role="status" className="notice">{message}</p>}
- <div className="quick-actions"><div><h2>Hồ sơ cần xử lý</h2><p>{view.summary.total} hồ sơ được phép xem · {view.summary.overdue} quá hạn</p></div><button className="secondary" disabled={busy} onClick={()=>run(load)}>Làm mới</button></div>
- {(view.portals?.length>0||view.models.some((m:any)=>m.definition.application?.uiPath))&&
-  <section className="panel pad"><h2>Ứng dụng độc lập dùng chung DX-TRACE Core</h2>
-   <p className="muted">Những ứng dụng dưới đây có giao diện riêng, nhưng sử dụng lại danh tính, phân quyền, dữ liệu, API và workflow hiện có.</p>
-   <div className="actions">{view.models.filter((m:any)=>m.definition.application?.uiPath).map((m:any)=>
-    <a key={m.id} className="button secondary" href={workspaceUrl(m.definition.application.uiPath,location.search)}>{m.definition.name} · Mở ứng dụng <span aria-hidden="true">↗</span></a>
-   )}{view.portals?.map((app:any)=><a key={app.path} className="button secondary" href={workspaceUrl(app.path,location.search)}>{app.name} · Mở ứng dụng <span aria-hidden="true">↗</span></a>)}</div>
+ {(qualityAvailable||modelApps.length>0||portals.length>0||needsMaintenanceGuide)&&
+  <section className="panel pad" aria-labelledby="platform-apps-title">
+   <h2 id="platform-apps-title">Ứng dụng dùng chung DX-TRACE Core</h2>
+   <div className="actions">
+    {qualityAvailable&&<a className="button secondary" href={workspaceUrl(qualityPath,location.search)}>Quality Portal · Mở cổng kiểm định</a>}
+    {modelApps.map((m:any)=><a key={m.id} className="button secondary" href={workspaceUrl(m.definition.application.uiPath,location.search)}>{m.definition.name} · Mở ứng dụng</a>)}
+    {portals.map((app:any)=><a key={app.path} className="button secondary" href={workspaceUrl(app.path,location.search)}>{app.path===maintenancePath?'Cổng bảo trì':app.name} · Mở ứng dụng</a>)}
+    {needsMaintenanceGuide&&<a className="button secondary" href={maintenanceGuide}>Cổng bảo trì · Hướng dẫn cài bằng AppKit</a>}
+   </div>
   </section>}
+ <div className="quick-actions"><div><h2>Hồ sơ cần xử lý</h2><p>{view.summary.total} hồ sơ được phép xem · {view.summary.overdue} quá hạn</p></div><button className="secondary" disabled={busy} onClick={()=>run(load)}>Làm mới</button></div>
  {model?<><details className="panel pad"><summary>Danh mục và chất lượng dữ liệu</summary>
   <p className="muted">Thống kê trên toàn bộ hồ sơ bạn được phép đọc của mô hình đang chọn; không chỉ trang hiện tại.</p>
   <button className="secondary" disabled={busy} onClick={()=>run(async()=>setProfile(await api('catalog/'+encodeURIComponent(model.id)+'/profile')))}>Đo độ đầy đủ dữ liệu</button>
