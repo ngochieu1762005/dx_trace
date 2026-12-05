@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 DX-TRACE contributors
+# SPDX-License-Identifier: MIT
+services:
+  core:
+    environment:
+      VOICE_DEVICE_HASH: ${VOICE_DEVICE_HASH:?}
+  voice:
+    build: ./voice
+    restart: unless-stopped
+    ports: ["127.0.0.1:8184:8094"]
+    networks: [appnet]
+    environment:
+      VOICE_DEVICE_KEY: ${VOICE_DEVICE_KEY:?}
+      VOICE_PAIR_KEY: ${VOICE_PAIR_KEY:?}
+      HF_HOME: /models
+    volumes: ["voice-model:/models"]
+volumes:
+  voice-model: {}
