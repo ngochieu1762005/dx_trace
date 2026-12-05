@@ -14,7 +14,7 @@ node selfhost/build.mjs
 mkdir -p "$(dirname "$dest")"
 stage=$(mktemp -d "$(dirname "$dest")/.dx-install.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
-mkdir -p "$stage"/{bin,app,selfhost/flowable,tools,node_modules,examples/maintenance}
+mkdir -p "$stage"/{bin,app,selfhost/flowable,tools,node_modules,examples/{maintenance,purchase,quality,customer}}
 mkdir -p "$stage/sdk"
 npm pack ./sdk --ignore-scripts --pack-destination "$stage/sdk" >/dev/null
 cp -R lib drizzle apps "$stage/"
@@ -23,7 +23,10 @@ cp -R selfhost/generated "$stage/selfhost/"
 cp selfhost/*.mjs "$stage/selfhost/"
 cp selfhost/flowable/*.xml selfhost/flowable/*.bpmn "$stage/selfhost/flowable/"
 cp tools/{dxtrace,app-cli,evidence-cli}.mjs "$stage/tools/"
-cp examples/maintenance/model.json "$stage/examples/maintenance/"
+for model in maintenance purchase quality customer; do
+    cp "examples/$model/model.json" "$stage/examples/$model/"
+done
+cp examples/maintenance/process.parallel.json "$stage/examples/maintenance/"
 cp LICENSE NOTICE THIRD_PARTY_NOTICES.md package.json "$stage/"
 cp -R LICENSES "$stage/"
 for dep in zod yaml; do cp -RL "node_modules/$dep" "$stage/node_modules/$dep"; done

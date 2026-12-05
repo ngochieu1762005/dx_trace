@@ -35,6 +35,7 @@
 import {withWorkspace} from './workspace-queue.mjs';
 import {env, getSessionUser} from '../selfhost/runtime.mjs';
 import {seedDemo,expandTraining,TRAINING_EDITION} from './demo.mjs';
+import {trainingOperations,TRAINING_OPERATIONS_EDITION} from './training-operations.mjs';
 import {initial,apply,DomainError,insights} from './domain.mjs';
 import {decisionSnapshot} from './evidence-capture.mjs';
 import {evidenceInsert} from './evidence-store.ts';
@@ -65,10 +66,25 @@ export async function memberArea(m:any,request:Request){
  if(training){
    for(let attempt=0;attempt<6;attempt++){
      const row=await read(workspace);
-     if(!row.data.demo || row.data.trainingEdition>=TRAINING_EDITION)break;
-     const next=expandTraining(row.data,new Date().toISOString());
-     const result=await q('UPDATE workspaces SET state=?,revision=revision+1 WHERE id=? AND revision=?',JSON.stringify(next),workspace,row.revision).run();
-     if(result.meta.changes)break;
+     const seedOperations=(row.data.trainingOperationsEdition??0)<TRAINING_OPERATIONS_EDITION;
+     if(!row.data.demo || (row.data.trainingEdition>=TRAINING_EDITION&&!seedOperations))break;
+     const now=new Date().toISOString();
+     const next=expandTraining(row.data,now);
+     const statements=[];
+     if(seedOperations){
+       const existing=new Set((await q('SELECT id FROM platform_models WHERE workspace=?',workspace).all()).results.map((model:any)=>model.id));
+       const seed=trainingOperations(now,existing);
+       const guard=' WHERE EXISTS (SELECT 1 FROM workspaces WHERE id=? AND revision=?)';
+       statements.push(
+         ...seed.models.map(model=>q('INSERT INTO platform_models(workspace,id,payload) SELECT ?,?,?'+guard,
+           workspace,model.id,JSON.stringify(model),workspace,row.revision)),
+         ...seed.records.map(record=>q('INSERT INTO platform_records(workspace,model,id,actor,status,updated,due_at,payload) SELECT ?,?,?,?,?,?,?,?'+guard,
+           workspace,record.model,record.id,record.createdBy,record.status,record.updated,record.dueAt||null,JSON.stringify(record),workspace,row.revision))
+       );
+       next.trainingOperationsEdition=TRAINING_OPERATIONS_EDITION;
+     }
+     statements.push(q('UPDATE workspaces SET state=?,revision=revision+1 WHERE id=? AND revision=?',JSON.stringify(next),workspace,row.revision));
+     if((await db().batch(statements)).at(-1).meta.changes)break;
    }
  }
  return {...m,organization:m.workspace,workspace};

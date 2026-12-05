@@ -30,6 +30,9 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {once} from 'node:events';
+import {DatabaseSync} from 'node:sqlite';
+import {seedDemo} from '../lib/demo.mjs';
+import {initial} from '../lib/domain.mjs';
 
 test('headless core preserves identity, isolation and integrated approvals',async()=>{
  const dir=await mkdtemp(path.join(tmpdir(),'dx-headless-'));
@@ -88,6 +91,15 @@ test('headless core preserves identity, isolation and integrated approvals',asyn
   for(const [name,role] of Object.entries(invitedRoles)){
    assert.equal((await api('members',{email:name+'@example.test',role})).status,200);
   }
+  // Simulate an already used training workspace before the new sample edition.
+  const database=new DatabaseSync(path.join(dir,'data','warehouse.sqlite'));
+  try{
+   const {workspace,id}=database.prepare('SELECT workspace,id FROM members WHERE email=?').get('owner@example.test');
+   const training=seedDemo(initial(),'2026-01-01T00:00:00Z');
+   training.name='Kho thực hành đã chỉnh sửa';
+   database.prepare('INSERT INTO workspaces(id,owner,state,created) VALUES(?,?,?,?)')
+    .run(workspace+':training',id,JSON.stringify(training),'2026-01-01T00:00:00Z');
+  }finally{database.close();}
   const waiting=await (await api('state?area=training')).json();
   assert.deepEqual(waiting.pendingInvitations,[
    {email:'checker@example.test',role:'warehouse'},
@@ -95,6 +107,25 @@ test('headless core preserves identity, isolation and integrated approvals',asyn
    {email:'supervisor@example.test',role:'manager'}
   ]);
   assert.deepEqual(waiting.members.map(m=>m.email),['owner@example.test']);
+  assert.equal(waiting.name,'Kho thực hành đã chỉnh sửa');
+  const trainingViews=await Promise.all([api('models?area=training'),api('models?area=training')]);
+  for(const response of trainingViews){
+   assert.equal(response.status,200);
+   const view=await response.json();
+   assert.equal(view.models.length,5);
+   assert.equal(view.records.length,15);
+   assert.equal(view.summary.overdue,1);
+   assert.equal(view.records.find(r=>r.id==='DEMO-OPS-P002').status,'escalated');
+   assert.equal(view.records.find(r=>r.id==='DEMO-OPS-S003').process.status,'completed');
+  }
+  const approve=await api('models/demo_maintenance/transition?area=training',
+   {id:'DEMO-OPS-M002',version:2,target:'approved'});
+  assert.equal(approve.status,200);
+  const refreshed=await (await api('models?area=training')).json();
+  assert.equal(refreshed.records.length,15);
+  assert.equal(refreshed.records.find(r=>r.id==='DEMO-OPS-M002').status,'approved');
+  assert.deepEqual((await (await api('models')).json()).models,[]);
+
   const otherOwner=await (await api('state',undefined,'another')).json();
   assert.deepEqual(otherOwner.pendingInvitations,[],'invitations are scoped to the organization');
   assert.equal((await (await api('export')).json()).pendingInvitations,undefined);

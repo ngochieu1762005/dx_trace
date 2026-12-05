@@ -42,6 +42,10 @@ COPY --from=build /app/selfhost/flowable selfhost/flowable
 COPY --from=build /app/lib lib
 COPY --from=build /app/apps apps
 COPY --from=build /app/app/api app/api
+COPY --from=build /app/examples/maintenance/model.json /app/examples/maintenance/process.parallel.json examples/maintenance/
+COPY --from=build /app/examples/purchase/model.json examples/purchase/
+COPY --from=build /app/examples/quality/model.json examples/quality/
+COPY --from=build /app/examples/customer/model.json examples/customer/
 COPY --from=build /app/package.json .
 COPY --from=build /app/LICENSE .
 # This image runs either the isolated core or the presentation server via Compose command.
