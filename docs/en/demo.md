@@ -6,7 +6,7 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Prepare the final submission
 
-Use the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). For a Git checkout, compare `git rev-parse HEAD` with `git rev-list -n 1 v0.3.1`. For release downloads, run `sha256sum -c SHA256SUMS`. Select the training workspace and use a Keycloak deployment with two authorized accounts for the approval step.
+Use the [v0.3.2 release](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2). For a Git checkout, compare `git rev-parse HEAD` with `git rev-list -n 1 v0.3.2`. For release downloads, run `sha256sum -c SHA256SUMS`. Select the training workspace and use a Keycloak deployment with two authorized accounts for the approval step.
 
 ## Suggested sequence
 
@@ -20,7 +20,7 @@ Use the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/ta
 
 ## Explore the expanded training warehouse
 
-A fresh training warehouse on both v0.3.1 and `main` has 64 lots, 184 shipments, 22 partners, 17 probes and 344 readings. The v0.3.1 release uses dataset edition 3 with six SOPs. Main uses edition 4 with 18 SOPs. Dates are relative to the initial seed, and upgrades retain recorded operator changes.
+A fresh training warehouse on v0.3.2 has 64 lots, 184 shipments, 22 partners, 17 probes and 344 readings. The v0.3.2 release uses dataset edition 4 with 18 SOPs. Dates are relative to the initial seed, and upgrades retain recorded operator changes.
 
 | Open a case | Follow the records |
 | --- | --- |

@@ -6,6 +6,16 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 Nhật ký thay đổi của DX-TRACE.
 
+## [0.3.2] — 2026-12-06
+
+- In hồ sơ truy xuất lô A4 hoặc lưu PDF, kèm mã QR và bảng phân phối theo điểm nhận.
+- Nhập nội dung SOP từ PDF có lớp chữ, DOCX hoặc ảnh bằng OCR tiếng Việt và tiếng Anh trên trình duyệt. Chủ kho và quản lý có thể sửa hoặc xóa tài liệu theo quyền.
+- Kho thực hành có 18 SOP khi khởi tạo. Quản lý kho xem được thành viên đang chờ đăng nhập lần đầu.
+- Giao diện kho có lối vào Quality Portal và Cổng bảo trì. Trang giới thiệu song ngữ có sơ đồ Headless Core và diễn giải kịch bản thu hồi lô SUA-005.
+- Mẫu trợ lý thoại ESP32 chạy qua dịch vụ VPS tùy chọn. Phần nhận câu đánh thức và phát âm thanh cần kiểm tra trên thiết bị thật.
+
+[Ghi chú v0.3.2](docs/releases/RELEASE_NOTES_v0.3.2.md)
+
 ## [0.3.1] — 2026-12-05
 
 - Hồ sơ lô qua QR, đối soát hàng trả theo điểm nhận và gửi bù số đo ESP32 khi có lại Wi-Fi.

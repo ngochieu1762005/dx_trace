@@ -10,7 +10,7 @@ Kịch bản dành cho người lần đầu xem DX-TRACE, dự kiến 12–15 p
 
 ## Chuẩn bị
 
-1. Dùng [bản phát hành v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1). Với bản sao Git, chạy `git rev-parse HEAD` và đối chiếu với `git rev-list -n 1 v0.3.1`. Với gói tải về, đối chiếu `sha256sum -c SHA256SUMS`.
+1. Dùng [bản phát hành v0.3.2](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2). Với bản sao Git, chạy `git rev-parse HEAD` và đối chiếu với `git rev-list -n 1 v0.3.2`. Với gói tải về, đối chiếu `sha256sum -c SHA256SUMS`.
 2. Chạy theo [README](../README.md#quick-setup). Demo cục bộ có danh tính owner, không cần Keycloak và không chứng minh SSO.
 3. Nếu trình diễn SSO/quyền, dùng bản Docker đã cấu hình và tài khoản thực của ít nhất hai vai trò. Không đưa mật khẩu vào slide hoặc repository.
 4. Kiểm tra camera/HTTPS trước buổi trình diễn. Chuẩn bị ảnh QR do chính hệ thống tạo để có phương án thay thế.
@@ -31,7 +31,7 @@ Mẫu AppKit nằm tại [bảo trì](../examples/maintenance/app.json) và [mua
 
 ## Khám phá kho mẫu mở rộng
 
-Khi khởi tạo, cả v0.3.1 và `main` có 64 lô, 184 phiếu giao nhận, 22 đối tác, 17 đầu dò và 344 số đo. Bản v0.3.1 dùng bộ dữ liệu phiên bản 3 với 6 SOP, còn `main` dùng phiên bản 4 với 18 SOP. Ngày nhập, hạn dùng và bàn giao được tính từ ngày tạo bộ mẫu. Khi nâng cấp kho đã dùng, hệ thống giữ thao tác của người dùng.
+Khi khởi tạo, v0.3.2 có 64 lô, 184 phiếu giao nhận, 22 đối tác, 17 đầu dò và 344 số đo. Bản v0.3.2 dùng bộ dữ liệu phiên bản 4 với 18 SOP. Ngày nhập, hạn dùng và bàn giao được tính từ ngày tạo bộ mẫu. Khi nâng cấp kho đã dùng, hệ thống giữ thao tác của người dùng.
 
 | Mở hồ sơ | Thao tác diễn tập |
 | --- | --- |
@@ -56,7 +56,7 @@ Nếu chỉ chạy `npm run demo` cục bộ, chưa có service thứ hai và kh
 
 Từ [hồ sơ dự thi](https://dxtrace.hieuds.com/olp/), mở trang kiểm chữ ký. Kiểm gói mẫu v0.3.0 để thấy chữ ký Ed25519 hợp lệ và 6/6 tệp khớp SHA-256. Chọn kiểm bản mẫu đã sửa và chỉ ra tệp `decision.json` sai mã băm. Gói này chứa dữ liệu tổng hợp.
 
-Trên bản cài v0.3.1, dùng [kịch bản AppKit CLI](demo-guide.md) để cài gói bảo trì, mở `/maintenance` và đối chiếu phiên bản bằng `dxtrace app list`. SDK JavaScript dùng để đọc hoặc ghi hồ sơ qua API khi ứng dụng có quyền.
+Trên bản cài v0.3.2, dùng [kịch bản AppKit CLI](demo-guide.md) để cài gói bảo trì, mở `/maintenance` và đối chiếu phiên bản bằng `dxtrace app list`. SDK JavaScript dùng để đọc hoặc ghi hồ sơ qua API khi ứng dụng có quyền.
 
 ## Đối soát bộ mẫu
 

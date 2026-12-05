@@ -10,7 +10,7 @@ DX-TRACE là nền tảng nguồn mở cho vận hành kho, truy xuất thực p
 
 ## Phát hành và hồ sơ OLP 2026
 
-[Gói phát hành v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Kịch bản trình diễn](../../docs/DEMO.md) · [Nghiệm thu](acceptance.vi.md) · [Đối chiếu sáu tiêu chí PoF](../../docs/olp-compliance.md)
+[Gói phát hành v0.3.2](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.2) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Kịch bản trình diễn](../../docs/DEMO.md) · [Nghiệm thu](acceptance.vi.md) · [Đối chiếu sáu tiêu chí PoF](../../docs/olp-compliance.md)
 
 ## Bắt đầu khám phá
 
@@ -36,7 +36,7 @@ DX-TRACE là nền tảng nguồn mở cho vận hành kho, truy xuất thực p
 
 | Phiên bản | Phạm vi |
 | --- | --- |
-| **v0.3.1** | Bản phát hành công khai để dựng lại và đối chiếu minh chứng. Kho thực hành có 6 SOP khi khởi tạo. |
+| **v0.3.2** | Bản phát hành công khai để dựng lại và đối chiếu minh chứng. Kho thực hành có 18 SOP khi khởi tạo. |
 | **Nhánh `main`** | Kho thực hành có 18 SOP khi khởi tạo. Có in hồ sơ A4, nhập văn bản từ PDF/DOCX, OCR ảnh và sửa/xóa SOP theo quyền. Overlay thoại ESP32 cần cấu hình riêng. |
 | **Bản đang chạy trên VPS** | Xác nhận tag hoặc commit đã triển khai trong biên bản; mã phiên bản ở lề trái chỉ nhận diện bản dựng tài liệu. Nghiệm thu SSO, phân quyền, cách ly kho và phục hồi trên đúng môi trường. |
 
