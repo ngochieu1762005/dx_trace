@@ -4,15 +4,13 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # Tài liệu DX-TRACE
 
-DX-TRACE v0.3.1 dùng Apache APISIX làm cổng API mặc định. Dịch vụ Flowable tùy chọn thực thi quy trình thẩm định. [Kiến trúc tích hợp](../../docs/THIRD-PARTY-CORE-MIGRATION.md).
-
-Nền tảng chuyển đổi số nguồn mở cho chuỗi cung ứng, truy xuất thực phẩm và điều phối thu hồi. Một lõi dùng chung cho danh tính, dữ liệu, phân quyền và quy trình nghiệp vụ.
+DX-TRACE là nền tảng nguồn mở cho vận hành kho, truy xuất thực phẩm, kiểm định và điều phối thu hồi. Giao diện kho, Quality Portal và các ứng dụng AppKit dùng chung Headless Core để kiểm tra danh tính, quyền truy cập, dữ liệu và quy trình.
 
 ![Kiến trúc DX-TRACE](../../docs/assets/architecture-current.svg)
 
-## Đánh giá bản dự thi OLP 2026
+## Phát hành và hồ sơ OLP 2026
 
-[Hồ sơ và tệp phát hành v0.3.1](https://dxtrace.hieuds.com/olp/) · [Kịch bản trình diễn](../../docs/DEMO.md) · [Nghiệm thu](acceptance.vi.md) · [Đối chiếu sáu tiêu chí PoF](../../docs/olp-compliance.md)
+[Gói phát hành v0.3.1](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Kịch bản trình diễn](../../docs/DEMO.md) · [Nghiệm thu](acceptance.vi.md) · [Đối chiếu sáu tiêu chí PoF](../../docs/olp-compliance.md)
 
 ## Bắt đầu khám phá
 
@@ -30,13 +28,19 @@ Nền tảng chuyển đổi số nguồn mở cho chuỗi cung ứng, truy xu�
 | API Gateway | Apache APISIX, chính sách truy cập và cách ly Core |
 | Headless Core | Nghiệp vụ, dữ liệu, quyền và audit |
 | AppKit | Biểu mẫu khai báo, workflow và gói nghiệp vụ |
-| Process Runtime | Runtime cũ + Flowable OSS tùy chọn |
-| Data Governance | Catalog, truy vết cảm biến, kho lạnh kiểm SHA-256 |
+| Thực thi quy trình | Bộ thực thi tích hợp cho kho và AppKit, kèm Flowable OSS tùy chọn cho luồng được cấu hình |
+| Quản trị dữ liệu | Danh mục mô hình, truy vết số đo và bản xuất dữ liệu lạnh có mã băm SHA-256 |
 | Quality Portal | Ứng dụng kiểm định độc lập |
 
 ## Phiên bản và minh chứng
 
-Tài liệu được dựng từ mã nguồn hiện tại, không đồng nghĩa mọi thay đổi trên main đã có trong v0.3.1 hoặc đã được triển khai trên VPS. PostgreSQL có công cụ chuyển đổi được kiểm thử; runtime vẫn dùng SQLite. SSO thực tế cần nghiệm thu riêng. Xem [ma trận minh chứng](../../docs/EVIDENCE.md), [CI](https://github.com/ngochieu1762005/dx_trace/actions) và [releases](https://github.com/ngochieu1762005/dx_trace/releases).
+| Phiên bản | Phạm vi |
+| --- | --- |
+| **v0.3.1** | Bản phát hành công khai để dựng lại và đối chiếu minh chứng. Kho thực hành có 6 SOP khi khởi tạo. |
+| **Nhánh `main`** | Kho thực hành có 18 SOP khi khởi tạo. Có in hồ sơ A4, nhập văn bản từ PDF/DOCX, OCR ảnh và sửa/xóa SOP theo quyền. Overlay thoại ESP32 cần cấu hình riêng. |
+| **Bản đang chạy trên VPS** | Xác nhận tag hoặc commit đã triển khai trong biên bản; mã phiên bản ở lề trái chỉ nhận diện bản dựng tài liệu. Nghiệm thu SSO, phân quyền, cách ly kho và phục hồi trên đúng môi trường. |
+
+Core lưu dữ liệu nghiệp vụ bằng SQLite WAL. Công cụ PostgreSQL phục vụ diễn tập chuyển dữ liệu ngoại tuyến. Compose dùng APISIX làm cổng API mặc định, còn Flowable thực thi các quy trình đã cấu hình khi bật overlay. Xem [bản đồ kiến trúc](architecture-map.md), [ma trận minh chứng](../../docs/EVIDENCE.md) và [lịch sử phát hành](../../docs/releases/README.md).
 
 ## Giấy phép
 

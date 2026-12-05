@@ -4,11 +4,17 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 -->
 # DX-TRACE system architecture
 
-**Release v0.2.0:** Apache APISIX 3.21.0 is the default Compose gateway. Optional Flowable OSS 7.2.0 executes an independent review process; existing warehouse and AppKit workflows keep their legacy runtime. The [v0.2.0 integration job](https://github.com/ngochieu1762005/dx_trace/actions/runs/45970871898/job/140410713418) passed; production acceptance remains separate. [Integration](third-party-core-migration.md).
+Compose uses Apache APISIX 3.21.0 as its default API gateway. Core runs warehouse rules and built-in AppKit workflows. The optional Flowable OSS 7.2.0 overlay runs configured processes for independent reviews, Quality Portal recalls and maintenance handovers. [Integration guide](third-party-core-migration.md) · [Deployment acceptance](acceptance.md).
 
 ![Deployment architecture with browser, IoT device and voice service routes](../../docs/assets/architecture-current-en.svg)
 
 The diagram describes the Compose deployment on `main`. Base Compose runs Caddy as a container. The Ubuntu override uses the host Caddy and loopback bindings for the application and identity entry points. The product and documentation sites are static files served by the host. [Base Compose](../../selfhost/compose.yaml) · [Ubuntu override](../../selfhost/compose.ubuntu-edge.yaml)
+
+## Inside the Headless Core
+
+![Internal Core layers from request validation through policy, workflows and persistent storage](../assets/headless-core.svg)
+
+[Core architecture and verification](architecture.md).
 
 ## Request paths
 
@@ -18,7 +24,7 @@ The diagram describes the Compose deployment on `main`. Base Compose runs Caddy 
 | Quality Portal | App retrieves static files from `quality-portal:8090`. The browser calls the same-origin `/api`. | Existing warehouse session and Core permissions for inspections, review and quarantine. |
 | `POST /api/ingest` | Caddy → App → API gateway → Core | Core validates the device Bearer credential and resolves the warehouse. |
 | Optional voice device | Caddy → Voice Service → App → API gateway → Core via /api/device-assistant | A pairing key for Voice Service and a warehouse-scoped device key for Core. [ESP32 setup](../../examples/esp32/DXTraceVoice/README.md) |
-| External API | Operator-configured HTTPS route → `external-api:8093` → API gateway → Core | Optional Keycloak JWT resource server with client and model policies for read access. |
+| External API | Operator-configured HTTPS route → `external-api:8093` → API gateway → Core | Optional Keycloak JWT resource server. Client policy limits workspace, area, models and scopes. v1 is read-only. v2 supports authorised record creation and transitions. [External API v2 and SDK](external-api-v2.md). |
 | Identity host | Caddy → Keycloak | Realm `warehouse` and its OIDC endpoints. |
 
 The App shares `appnet` with the API gateway, and the gateway shares `privcore` with Core. The gateway replaces the application credential with its separate Core credential before forwarding. The Ubuntu configuration publishes OAuth2 Proxy on loopback 8180, Keycloak on 8181 and the App device ingress on 8182. The optional external API binds loopback 8183. Gateway and Core have no published host ports in the standard configuration.

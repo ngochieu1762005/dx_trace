@@ -9,6 +9,6 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 - Trợ lý tra cứu lô, phiếu giao nhận, sự cố, đối tác, thiết bị và nhật ký trong kho đang mở. Câu hỏi về hạn dùng dùng trực tiếp ngày hết hạn của lô. Có thể cấu hình OpenRouter hoặc Groq cho phần diễn giải.
 - Gói phát hành gồm mã nguồn, SDK, SBOM, SHA256SUMS, nhật ký cài đặt ngoài thư mục nguồn và gói bằng chứng mô phỏng kèm khóa kiểm tra.
 
-## Verify the final submission
+## Kiểm tra gói v0.3.0
 
-Download the assets from the v0.3.0 release into one directory and run `sha256sum -c SHA256SUMS`. Extract the source archive and follow the README to start the training workspace. The evidence sample is synthetic.
+Tải tệp đính kèm của [v0.3.0](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.0) vào cùng một thư mục và chạy `sha256sum -c SHA256SUMS`. Giải nén gói nguồn và làm theo README của tag v0.3.0 để mở Kho thực hành. Gói bằng chứng dùng dữ liệu mô phỏng.

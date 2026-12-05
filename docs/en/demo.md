@@ -20,7 +20,7 @@ Use the [v0.3.1 release](https://github.com/ngochieu1762005/dx_trace/releases/ta
 
 ## Explore the expanded training warehouse
 
-Training data edition 4 starts with 64 lots, 184 shipments, 22 partners, 17 probes, 344 readings and 18 SOPs. Dates are relative to the initial seed or upgrade. Existing practice records and operator changes are retained.
+A fresh training warehouse on both v0.3.1 and `main` has 64 lots, 184 shipments, 22 partners, 17 probes and 344 readings. The v0.3.1 release uses dataset edition 3 with six SOPs. Main uses edition 4 with 18 SOPs. Dates are relative to the initial seed, and upgrades retain recorded operator changes.
 
 | Open a case | Follow the records |
 | --- | --- |
@@ -31,11 +31,17 @@ Training data edition 4 starts with 64 lots, 184 shipments, 22 partners, 17 prob
 
 From the warehouse overview, **Mở hướng dẫn diễn tập** opens the case guide. The seven-day chart counts shipment records by UTC creation date. The dispatch shortlist shows the earliest-expiring active lots with stock available.
 
-![v0.3.0 training warehouse showing delivered, returned and outstanding units by destination](../assets/training-recall-v0.3.0.webp)
+![SUA-005 in the training warehouse on main, showing delivered, returned and outstanding units by destination](../assets/dxtrace-recall.webp)
 
 ## Sample records in Extended Operations
 
 Open Extended Operations in the training warehouse as an owner or manager. Five models contain 15 records, including overdue maintenance request `DEMO-OPS-M001`, escalated purchase request `DEMO-OPS-P002`, and parallel maintenance example `DEMO-OPS-S002`. The records use synthetic identities. Use an authorized account to review a maintenance request and confirm the status change.
+
+## SOP library
+
+Open **Documents** and search by title, code or content. Compare the quarantine SOP with the SUA-005 recall. On `main`, try [importing text from PDF, DOCX or an image](warehouse-guide.md#import-text-from-pdf-docx-or-an-image).
+
+![SOP library in the training warehouse on main](../assets/dxtrace-documents.webp)
 
 ## Evidence
 

@@ -31,7 +31,7 @@ Mẫu AppKit nằm tại [bảo trì](../examples/maintenance/app.json) và [mua
 
 ## Khám phá kho mẫu mở rộng
 
-Kho thực hành phiên bản dữ liệu 4 có 64 lô, 184 phiếu giao nhận, 22 đối tác, 17 đầu dò và 344 lần đo và 18 SOP khi khởi tạo. Các ngày nhập, hạn dùng và bàn giao được tính từ ngày tạo bộ mẫu. Với kho đã dùng, dữ liệu ban đầu và thao tác của người dùng được giữ lại khi nâng cấp.
+Khi khởi tạo, cả v0.3.1 và `main` có 64 lô, 184 phiếu giao nhận, 22 đối tác, 17 đầu dò và 344 số đo. Bản v0.3.1 dùng bộ dữ liệu phiên bản 3 với 6 SOP, còn `main` dùng phiên bản 4 với 18 SOP. Ngày nhập, hạn dùng và bàn giao được tính từ ngày tạo bộ mẫu. Khi nâng cấp kho đã dùng, hệ thống giữ thao tác của người dùng.
 
 | Mở hồ sơ | Thao tác diễn tập |
 | --- | --- |

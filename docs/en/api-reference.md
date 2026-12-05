@@ -12,7 +12,7 @@ The static reference documents the HTTP endpoints, authentication and constraint
 
 | Method and path | Access | Description and constraints |
 | --- | --- | --- |
-| `GET /api/health` | public | Health only; not SSO readiness. |
+| `GET /api/health` | Core health endpoint | Returns `status`, `version` and `database`. Standard public ingress still applies its sign-in policy. |
 | `GET /api/state` | session | Workspace snapshot; abbreviated example. |
 | `GET /api/export` | session | JSON attachment; not a full backup. |
 | `GET /api/platform` | session | Includes identity, built-in applications and workflow. |
@@ -40,12 +40,16 @@ The static reference documents the HTTP endpoints, authentication and constraint
 | `POST /api/members/{id}/role` | owner | Cannot change owner; role may be disabled. |
 | `POST /api/devices` | manager | Credential returned once; store securely. |
 | `POST /api/devices/{id}/revoke` | manager | Disables device credential. |
-| `POST /api/ingest` | device | Bearer device credential; time within 10 minutes; same ID and body for retries. |
+| `POST /api/ingest` | device | Bearer device credential. Send `id`, `temperature` and `recorded` within 10 minutes, and reuse them on retry. HTTP 202 with `workflowPending` means the lot is quarantined and the Flowable workflow awaits sync. |
 | `GET /api/sensor-history/{deviceId}` | session | Up to 100 readings per page. |
-| `POST /api/documents` | writer | Content up to 20000 characters. |
+| `POST /api/documents` | writer | `title` and `content` up to 20,000 characters. |
+| `POST /api/documents/{id}/update` | owner or manager | `version`, `title` and `content`. Available on `main`. |
+| `POST /api/documents/{id}/delete` | owner or manager | `version`. Available on `main`. |
 | `POST /api/assistant` | session | Question 2–2000 chars; optional external LLM; no business writes. |
-| `POST /api/files` | writer | Multipart file + entity; PNG/JPEG/PDF up to 5 MiB. |
+| `POST /api/files` | writer | Multipart `file` and `entity`, where `entity` is a lot or incident ID. PNG/JPEG/PDF up to 5 MiB. |
 | `GET /api/files/{id}` | session | Binary attachment; 423 when the attachment is unavailable. |
+
+Document writes require an `Idempotency-Key`. Update and delete require the current version. Older documents without a version use 1. On 409, reload the document from `GET /api/state` and check the latest changes.
 
 ## AppKit & catalog
 
@@ -59,6 +63,8 @@ The static reference documents the HTTP endpoints, authentication and constraint
 | `POST /api/apps/bundle-install` | owner | Use exact baseVersions from plan; no partial writes. |
 | `GET /api/catalog` | session | Metadata, declared lineage and access. |
 | `GET /api/catalog/{id}/profile` | model | Counts scoped to authorized records; no raw values. |
+
+YAML package lifecycle and portal discovery use `/api/packages` and `/api/portals`. See the [package and portal guide](../../docs/APPKIT.md) for revisions and compatibility rules.
 
 ## Models & workflow
 
@@ -86,7 +92,9 @@ The static reference documents the HTTP endpoints, authentication and constraint
 | `GET /api/audit-ledger` | manager | At most 100 events after sequence cursor. |
 | `GET /api/audit-ledger/verify` | manager | Compare external checkpoint for historical verification. |
 | `GET /api/audit-ledger/export` | manager | JSON bundle up to 10 MiB. |
-| `GET /api/metrics` | manager | Prometheus text; manager/owner only. |
+| `GET /api/metrics` | manager | Prometheus metrics scoped to the workspace. |
+| `GET /api/evidence` | manager | Decision list, signing status and `nextBefore` cursor. |
+| `GET /api/evidence/{id}/export` | manager | Gzip archive for a decision signed at capture time. |
 
 ## API conventions
 

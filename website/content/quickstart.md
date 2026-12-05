@@ -14,11 +14,12 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 ## Chạy trên máy cá nhân
 
-Tải **Source code (zip)** từ [trang phát hành](https://github.com/ngochieu1762005/dx_trace/releases) rồi giải nén, hoặc dùng Git để lấy nhánh phát triển.
+Để tái lập đúng bản phát hành, tải [gói nguồn v0.3.1 và SHA256SUMS](https://github.com/ngochieu1762005/dx_trace/releases/tag/v0.3.1) hoặc dùng Git theo lệnh dưới đây. Muốn thử tính năng được ghi là **có trên main**, thay lệnh `git switch --detach v0.3.1` bằng `git switch main`.
 
 ```bash
 git clone https://github.com/ngochieu1762005/dx_trace.git
 cd dx_trace
+git switch --detach v0.3.1
 ```
 
 Trên Windows, macOS hoặc Linux, mở terminal tại thư mục có `package.json` và chạy:

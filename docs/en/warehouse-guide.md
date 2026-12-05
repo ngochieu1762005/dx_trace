@@ -27,9 +27,13 @@ Receive 50 units and reserve 12. With no other movements there should be 38 avai
 
 ## Print a lot traceability report
 
-Open **Traceability**, choose a lot, and select **Print report** to print on A4 or save a PDF. The report includes the lot details, destination reconciliation, dispatch slips and related incidents. It shows the last sync time and provides a QR link for authorized users to reopen the lot in the correct warehouse.
+**Available on `main`.** Open **Traceability**, choose a lot, and select **Print report** to print on A4 or save a PDF. The report includes the lot details, destination reconciliation, dispatch slips and related incidents. It shows the last sync time and provides a QR link for authorized users to reopen the lot in the correct warehouse.
 
 ## Import text from PDF, DOCX, or an image
+
+**Available on `main`.**
+
+![SOP library in the training warehouse on main](../assets/dxtrace-documents.webp)
 
 Open **Documents → Add document** and select a file up to 10 MB. The browser recognizes Vietnamese and English text in JPG, PNG, and WebP images using OCR. Use a sharp, well-lit image with the text upright. PDFs require selectable text and can contain up to 100 pages. For a scanned PDF, use a separate image of each page to run OCR.
 

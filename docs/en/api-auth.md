@@ -14,6 +14,7 @@ Browser session endpoints require authorized same-origin credentials. Device ing
 | 400/422 | Invalid command or payload |
 | 401/403 | Missing identity or denied access |
 | 404 | Missing resource |
+| 202 | Ingestion with `workflowPending`: the lot is quarantined and Flowable sync is pending |
 | 409 | Stale version or invalid state |
 | 413/423 | Size limit or quarantine |
 | 429 | Rate limit |
