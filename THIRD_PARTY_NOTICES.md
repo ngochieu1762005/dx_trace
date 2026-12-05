@@ -13,6 +13,7 @@ Mã nguồn do dự án phát hành áp dụng MIT theo `LICENSE`. Thư viện, 
 | Nhóm | Nguồn và thông báo cần giữ |
 | --- | --- |
 | Thư viện npm trực tiếp | Bảng tên, phiên bản, giấy phép tại [DEPENDENCIES](DEPENDENCIES.md); giữ LICENSE/NOTICE đi kèm gói khi phân phối theo điều khoản của gói |
+| Trích chữ tài liệu | PDF.js (Apache-2.0) và fflate (MIT). Bản dựng ứng dụng đi kèm giấy phép trong `/licenses/` |
 | Thư viện gián tiếp | [Lockfile](pnpm-lock.yaml) và [danh mục](docs/DEPENDENCIES.md); giấy phép cần kiểm theo bản gói thực tế, không suy ra từ thư viện cha |
 | Runtime và container | Dùng bản phân phối upstream qua Docker; điều khoản của Node.js, hệ điều hành và các gói trong image vẫn áp dụng |
 | Google Sans | [LICENSE.txt](public/fonts/google-sans/LICENSE.txt) đi cùng font, khai báo SIL OFL 1.1; giữ thông báo khi phân phối font |

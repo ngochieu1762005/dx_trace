@@ -47,3 +47,7 @@ Dùng mã lô hoặc QR để mở hồ sơ. Đối chiếu nhà cung cấp, phi
 Trong Kho thực hành, tạo hai lô cùng sản phẩm với mã lô và hạn dùng khác nhau. Quét mã vạch trên bao bì để nhận diện sản phẩm, rồi đối chiếu mã lô và hạn dùng trước khi chọn hàng để giao. Khi cần truy xuất một lần nhập cụ thể, quét tem QR của lô đó. Nếu tra cứu bên ngoài thiếu tên hàng, đọc nhãn và nhập thủ công.
 
 Để kiểm tra lượng giữ, nhập 50 hộp, lập phiếu giữ 12 hộp và xem lại tồn khả dụng. Nếu chưa có nghiệp vụ khác, còn 38 hộp khả dụng. Hủy phiếu trước khi giao rồi kiểm tra lại 50 hộp. Với phiếu đã giao, xem hướng dẫn nhận trả trong hồ sơ thu hồi.
+
+## Thêm tài liệu từ PDF hoặc DOCX
+
+Mở **Tài liệu → Thêm tài liệu → Nhập PDF hoặc DOCX**. Chọn tệp tối đa 10 MB và xem lại chữ trong ô nội dung trước khi lưu. PDF cần có lớp chữ có thể bôi chọn và giới hạn 100 trang. Nếu có sẵn nội dung trong ô, chữ trích xuất được thêm xuống dưới. Mỗi tài liệu lưu tối đa 20.000 ký tự. Trình duyệt trích chữ trên máy người dùng và chỉ gửi tiêu đề cùng nội dung đã duyệt khi lưu.

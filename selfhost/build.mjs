@@ -34,5 +34,12 @@
  */
 import { build } from 'vite';
 import path from 'node:path';
+import {copyFile,mkdir} from 'node:fs/promises';
 const out='selfhost/generated';
 await build({configFile:false,root:'selfhost/ui',publicDir:path.resolve('public'),resolve:{alias:{'@':process.cwd()}},oxc:{jsx:{runtime:'automatic'}},css:{postcss:{plugins:[]}},build:{outDir:path.resolve(out,'web'),emptyOutDir:true}});
+
+const licenses = path.resolve(out,'web','licenses');
+await mkdir(licenses,{recursive:true});
+for (const dependency of ['pdfjs-dist','fflate']) {
+ await copyFile(path.join('node_modules',dependency,'LICENSE'),path.join(licenses,dependency+'.txt'));
+}

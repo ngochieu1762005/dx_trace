@@ -25,6 +25,10 @@ Create two practice lots for the same product with different lot codes and expir
 
 Receive 50 units and reserve 12. With no other movements there should be 38 available. Cancel the undelivered reservation and check that 50 are available again. For a completed delivery, follow the return procedure in the recall guide.
 
+## Import a document from PDF or DOCX
+
+Open **Documents → Add document** and select a PDF or DOCX up to 10 MB. Review the extracted text before saving. PDFs require selectable text and can contain up to 100 pages. The import appends text to any existing draft. Each saved document can contain up to 20,000 characters. Extraction is local to the browser, and saving sends only the title and reviewed text.
+
 ## Full source and translation status
 
 This English edition is a curated guide, not a line-for-line translation. For exact implementation details, see the [canonical source](../../website/content/warehouse-guide.md).

@@ -18,9 +18,12 @@ Nguồn chuẩn: [package.json](../package.json), [pnpm-lock.yaml](../pnpm-lock.
 | @zxing/library | 0.23.0 | Bộ giải mã và cấu hình |
 | qrcode | 1.5.4 | Sinh tem |
 | Zod | 3.25.76 | Kiểm đầu vào |
+| PDF.js | 6.5.438 | Đọc lớp chữ PDF trên trình duyệt |
+| fflate | 0.8.3 | Đọc XML trong DOCX |
+| YAML | 2.8.2 | Đọc cấu hình AppKit |
 | Vite | 8.0.13 | Build frontend (devDependency) |
 
-Tổng **7 dependencies + 1 devDependency**, tức 8 gói trực tiếp khi tính React và React DOM riêng. Lockfile chứa **126 cặp tên–phiên bản**, bao gồm binary tùy chọn cho nhiều OS/CPU; số gói cài trên một máy có thể khác.
+Tổng **10 dependencies + 1 devDependency**, tức 11 gói trực tiếp khi tính React và React DOM riêng. Lockfile chứa **141 cặp tên–phiên bản**, bao gồm binary tùy chọn cho nhiều OS/CPU; số gói cài trên một máy có thể khác.
 
 ## Runtime và dịch vụ
 
@@ -40,15 +43,15 @@ Cài bằng `npx --yes pnpm@11.25.0 install --frozen-lockfile`. Danh mục dư�
 | `@emnapi/runtime` | 1.10.0 | Gián tiếp | — |
 | `@emnapi/wasi-threads` | 1.2.1 | Gián tiếp | — |
 | `@esbuild/aix-ppc64` | 0.28.0 | Gián tiếp | aix, ppc64 |
-| `@esbuild/android-arm64` | 0.28.0 | Gián tiếp | android, arm64 |
 | `@esbuild/android-arm` | 0.28.0 | Gián tiếp | android, arm |
+| `@esbuild/android-arm64` | 0.28.0 | Gián tiếp | android, arm64 |
 | `@esbuild/android-x64` | 0.28.0 | Gián tiếp | android, x64 |
 | `@esbuild/darwin-arm64` | 0.28.0 | Gián tiếp | darwin, arm64 |
 | `@esbuild/darwin-x64` | 0.28.0 | Gián tiếp | darwin, x64 |
 | `@esbuild/freebsd-arm64` | 0.28.0 | Gián tiếp | freebsd, arm64 |
 | `@esbuild/freebsd-x64` | 0.28.0 | Gián tiếp | freebsd, x64 |
-| `@esbuild/linux-arm64` | 0.28.0 | Gián tiếp | linux, arm64 |
 | `@esbuild/linux-arm` | 0.28.0 | Gián tiếp | linux, arm |
+| `@esbuild/linux-arm64` | 0.28.0 | Gián tiếp | linux, arm64 |
 | `@esbuild/linux-ia32` | 0.28.0 | Gián tiếp | linux, ia32 |
 | `@esbuild/linux-loong64` | 0.28.0 | Gián tiếp | linux, loong64 |
 | `@esbuild/linux-mips64el` | 0.28.0 | Gián tiếp | linux, mips64el |
@@ -70,6 +73,18 @@ Cài bằng `npx --yes pnpm@11.25.0 install --frozen-lockfile`. Danh mục dư�
 | `@jridgewell/source-map` | 0.3.11 | Gián tiếp | — |
 | `@jridgewell/sourcemap-codec` | 1.5.5 | Gián tiếp | — |
 | `@jridgewell/trace-mapping` | 0.3.31 | Gián tiếp | — |
+| `@napi-rs/canvas-android-arm64` | 1.2.1 | Gián tiếp | android, arm64 |
+| `@napi-rs/canvas-darwin-arm64` | 1.2.1 | Gián tiếp | darwin, arm64 |
+| `@napi-rs/canvas-darwin-x64` | 1.2.1 | Gián tiếp | darwin, x64 |
+| `@napi-rs/canvas-linux-arm-gnueabihf` | 1.2.1 | Gián tiếp | linux, arm |
+| `@napi-rs/canvas-linux-arm64-gnu` | 1.2.1 | Gián tiếp | linux, arm64 |
+| `@napi-rs/canvas-linux-arm64-musl` | 1.2.1 | Gián tiếp | linux, arm64 |
+| `@napi-rs/canvas-linux-riscv64-gnu` | 1.2.1 | Gián tiếp | linux, riscv64 |
+| `@napi-rs/canvas-linux-x64-gnu` | 1.2.1 | Gián tiếp | linux, x64 |
+| `@napi-rs/canvas-linux-x64-musl` | 1.2.1 | Gián tiếp | linux, x64 |
+| `@napi-rs/canvas-win32-arm64-msvc` | 1.2.1 | Gián tiếp | win32, arm64 |
+| `@napi-rs/canvas-win32-x64-msvc` | 1.2.1 | Gián tiếp | win32, x64 |
+| `@napi-rs/canvas` | 1.2.1 | Gián tiếp | — |
 | `@napi-rs/wasm-runtime` | 1.1.4 | Gián tiếp | — |
 | `@oxc-project/types` | 0.130.0 | Gián tiếp | — |
 | `@rolldown/binding-android-arm64` | 1.0.1 | Gián tiếp | android, arm64 |
@@ -108,6 +123,7 @@ Cài bằng `npx --yes pnpm@11.25.0 install --frozen-lockfile`. Danh mục dư�
 | `emoji-regex` | 8.0.0 | Gián tiếp | — |
 | `esbuild` | 0.28.0 | Gián tiếp | — |
 | `fdir` | 6.5.0 | Gián tiếp | — |
+| `fflate` | 0.8.3 | Trực tiếp | — |
 | `find-up` | 4.1.0 | Gián tiếp | — |
 | `fsevents` | 2.3.3 | Gián tiếp | darwin |
 | `get-caller-file` | 2.0.5 | Gián tiếp | — |
@@ -132,6 +148,7 @@ Cài bằng `npx --yes pnpm@11.25.0 install --frozen-lockfile`. Danh mục dư�
 | `p-locate` | 4.1.0 | Gián tiếp | — |
 | `p-try` | 2.2.0 | Gián tiếp | — |
 | `path-exists` | 4.0.0 | Gián tiếp | — |
+| `pdfjs-dist` | 6.5.438 | Trực tiếp | — |
 | `picocolors` | 1.1.1 | Gián tiếp | — |
 | `picomatch` | 4.0.4 | Gián tiếp | — |
 | `pngjs` | 5.0.0 | Gián tiếp | — |
@@ -159,6 +176,7 @@ Cài bằng `npx --yes pnpm@11.25.0 install --frozen-lockfile`. Danh mục dư�
 | `which-module` | 2.0.1 | Gián tiếp | — |
 | `wrap-ansi` | 6.2.0 | Gián tiếp | — |
 | `y18n` | 4.0.3 | Gián tiếp | — |
+| `yaml` | 2.8.2 | Trực tiếp | — |
 | `yargs-parser` | 18.1.3 | Gián tiếp | — |
 | `yargs` | 15.4.1 | Gián tiếp | — |
 | `zod` | 3.25.76 | Trực tiếp | — |

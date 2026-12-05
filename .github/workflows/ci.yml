@@ -65,6 +65,7 @@ jobs:
             sleep .25
           done
           DX_EVIDENCE_SCREENSHOT_DIR="$RUNNER_TEMP/evidence-ui" python selfhost/scripts/evidence-browser-smoke.py
+          python selfhost/scripts/document-import-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
