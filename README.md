@@ -5,18 +5,76 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 # DX-TRACE
 
-**Nền tảng DX-OS Open-Core cho truy xuất nguồn gốc, vận hành kho và kiểm chứng quyết định nghiệp vụ.** Giao diện kho, cổng kiểm định và các ứng dụng AppKit dùng chung danh tính, dữ liệu, quyền truy cập và quy trình trên Headless Core.
+**Lõi nguồn mở để xây ứng dụng nghiệp vụ theo kiến trúc DX-OS.** DX-TRACE cung cấp định danh, API, dữ liệu, quy trình và bằng chứng quyết định qua một Headless Core. Kho và truy xuất, Quality Portal và cổng bảo trì minh họa cách nhiều ứng dụng dùng chung các dịch vụ đó.
 
 [![CI](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ngochieu1762005/dx_trace?label=release&color=1769e0)](https://github.com/ngochieu1762005/dx_trace/releases)
 [![License MIT](https://img.shields.io/badge/license-MIT-21834d)](LICENSE)
 
-[English](README.en.md) · [Ứng dụng](https://app.dxtrace.hieuds.com/) · [Tài liệu](https://dxtrace.hieuds.com/docs/) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/) · [Ảnh tính năng](#applications) · [Cài đặt nhanh](#quick-setup) · [Kiến trúc](#architecture)
+[English](README.en.md) · [Trang giới thiệu](https://dxtrace.hieuds.com/) · [Cài đặt nhanh](#quick-setup) · [Dịch vụ lõi](#features) · [Kiến trúc](#architecture) · [Ảnh tính năng](#applications) · [Tài liệu](https://dxtrace.hieuds.com/docs/) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/)
 
 <a id="introduction"></a>
+
+<a id="quick-setup"></a>
+<a id="requirements"></a>
+
+## Cài đặt nhanh
+
+Cần **Node.js 24**, Git và trình duyệt hiện đại. Các lệnh sau chạy bản phát hành **v0.3.1**. Để xem các thay đổi mới hơn, bỏ lệnh `git switch` và ghi lại SHA của checkout khi báo lỗi hoặc trình diễn.
+
+```bash
+git clone https://github.com/ngochieu1762005/dx_trace.git
+cd dx_trace
+git switch --detach v0.3.1
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+npm run demo
+```
+
+Mở [Kho thực hành](http://127.0.0.1:8080/?area=training#overview). Demo chạy trên loopback với tài khoản chủ kho giả lập. Dùng [Docker Compose](selfhost/README.md) để nghiệm thu Keycloak, APISIX và Core tách tiến trình. Nếu Ubuntu đã dùng Caddy trên máy chủ, xem [cấu hình Ubuntu](selfhost/DEPLOY_SAAS_UBUNTU.md).
+
 <a id="features"></a>
 
-## Một lô hàng đi qua DX-TRACE như thế nào?
+## Dịch vụ của Headless Core
+
+| Dịch vụ | Chức năng dùng chung |
+| --- | --- |
+| [Định danh và phân quyền](docs/GATEWAY-AND-SSO.md) | Đăng nhập qua Keycloak, kiểm quyền theo vai trò và phạm vi hồ sơ của từng không gian. |
+| [Cổng API](website/content/architecture-map.md) | Apache APISIX áp chính sách tuyến và chuyển lưu lượng từ App đến Core trên mạng riêng. |
+| [Dữ liệu và hồ sơ](docs/PLATFORM-ASSURANCE.md) | Mô hình khai báo, API theo mô hình, danh mục dữ liệu và truy vết số đo cảm biến. |
+| [Quy trình và tác vụ](docs/PROCESS-RUNTIME.md) | Chuyển bước theo vai trò, lưu thời hạn và hỗ trợ tập con BPMN; có overlay Flowable cho các luồng tích hợp. |
+| [AppKit, API v2 và SDK](docs/EXTERNAL-API-V2.md) | Cài gói mô hình và tích hợp ứng dụng qua API với phạm vi quyền của từng client. |
+| [Bằng chứng quyết định](docs/BUSINESS-DECISION-PROOF.md) | Lưu tác nhân, chính sách, dữ liệu đầu vào và kết quả; gói đã ký có thể kiểm chứng ngoại tuyến. |
+
+<a id="architecture"></a>
+
+## Kiến trúc
+
+[![Sơ đồ triển khai DX-TRACE với Caddy, APISIX, ứng dụng, thiết bị IoT và Headless Core](docs/assets/architecture-current.svg)](website/content/architecture-map.md)
+
+### Headless Core
+
+[![Sơ đồ Headless Core từ cổng API đến phân quyền, workflow, Evidence và lưu trữ](docs/assets/headless-core.svg)](docs/HEADLESS-CORE.md)
+
+Keycloak và OAuth2 Proxy xác thực phiên. App chuyển yêu cầu qua APISIX. Core chỉ nhận API từ mạng riêng, xác định workspace và kiểm quyền trước khi xử lý. Core sở hữu SQLite WAL và kho tệp theo workspace. AppKit cung cấp mô hình và luồng nghiệp vụ khai báo, còn overlay Flowable phục vụ các quy trình BPMN được tích hợp.
+
+[Bản đồ Headless Core](docs/HEADLESS-CORE.md) · [Đối chiếu yêu cầu đề thi](REQUIREMENTS.md) · [Bốn nguyên lý DX-OS và phạm vi triển khai](docs/DXOS-GOVERNANCE.md) · [API v2 và SDK](docs/EXTERNAL-API-V2.md)
+
+<a id="technologies"></a>
+
+## Thành phần triển khai
+
+| Thành phần | Vai trò |
+| --- | --- |
+| Keycloak · OAuth2 Proxy | Định danh OIDC và phiên đăng nhập của ứng dụng. |
+| Apache APISIX | Cổng API và chính sách lưu lượng giữa App và Core. |
+| Node.js · SQLite WAL | Xử lý nghiệp vụ, kiểm quyền và lưu hồ sơ của từng không gian. |
+| PostgreSQL | Lưu danh tính Keycloak và dữ liệu Flowable khi bật overlay. |
+| Flowable OSS | Chạy quy trình thẩm định, thu hồi hoặc bàn giao đã cấu hình. |
+| AppKit · SDK TypeScript | Cài gói nghiệp vụ và truy cập API tích hợp. |
+
+## Ứng dụng chạy trên lõi
+
+### Một lô hàng đi qua DX-TRACE như thế nào?
 
 Nhập lô và tạo tem QR. Khi hàng đã được phân phối, dữ liệu đầu dò hoặc phiếu kiểm định có thể dẫn tới cách ly. Người có quyền phê duyệt thu hồi, đối chiếu hàng đã giao và đã nhận trả ở từng điểm nhận, rồi xuất hồ sơ kiểm chứng quyết định.
 
@@ -95,35 +153,7 @@ Mở ứng dụng cài từ gói AppKit, tạo và xử lý hồ sơ bảo trì.
 
 Xem [kịch bản diễn tập SUA-005](docs/DEMO.md), [thư viện SOP mẫu](docs/DEMO.md#thư-viện-sop) và [hướng dẫn cài ứng dụng AppKit](docs/demo-guide.md).
 
-<a id="quick-setup"></a>
-<a id="requirements"></a>
-
-## Cài đặt nhanh
-
-Cần **Node.js 24**, Git và trình duyệt hiện đại. Các lệnh sau chạy bản phát hành **v0.3.1**. Để xem các thay đổi mới hơn, bỏ lệnh `git switch` và ghi lại SHA của checkout khi báo lỗi hoặc trình diễn.
-
-```bash
-git clone https://github.com/ngochieu1762005/dx_trace.git
-cd dx_trace
-git switch --detach v0.3.1
-npx --yes pnpm@11.25.0 install --frozen-lockfile
-npm run demo
-```
-
-Mở [Kho thực hành](http://127.0.0.1:8080/?area=training#overview). Demo chạy trên loopback với tài khoản chủ kho giả lập. Dùng [Docker Compose](selfhost/README.md) để nghiệm thu Keycloak, APISIX và Core tách tiến trình. Nếu Ubuntu đã dùng Caddy trên máy chủ, xem [cấu hình Ubuntu](selfhost/DEPLOY_SAAS_UBUNTU.md).
-
-<a id="architecture"></a>
-<a id="technologies"></a>
-
-## Kiến trúc
-
-[![Sơ đồ triển khai DX-TRACE với Caddy, APISIX, ứng dụng, thiết bị IoT và Headless Core](docs/assets/architecture-current.svg)](website/content/architecture-map.md)
-
-### Headless Core
-
-[![Sơ đồ Headless Core từ cổng API đến phân quyền, workflow, Evidence và lưu trữ](docs/assets/headless-core.svg)](docs/HEADLESS-CORE.md)
-
-Keycloak và OAuth2 Proxy xác thực phiên. App chuyển yêu cầu qua APISIX. Core chỉ nhận API từ mạng riêng, xác định workspace và kiểm quyền trước khi xử lý. Core sở hữu SQLite WAL và kho tệp theo workspace. AppKit cung cấp mô hình và luồng nghiệp vụ khai báo, còn overlay Flowable phục vụ các quy trình BPMN được tích hợp.
+## H-P-D-I trong DX-TRACE
 
 | Năng lực H-P-D-I | Minh họa trong DX-TRACE |
 | --- | --- |
@@ -131,8 +161,6 @@ Keycloak và OAuth2 Proxy xác thực phiên. App chuyển yêu cầu qua APISIX
 | **P · Quy trình** | SOP, kiểm định, cách ly, duyệt thu hồi và đối soát; AppKit dùng lại các quy tắc quy trình. |
 | **D · Dữ liệu** | Số đo gắn với lô, bảng điều hành, lịch sử sự kiện và nguồn dữ liệu đầu vào của quyết định. |
 | **I · Trí tuệ** | Phát hiện vượt ngưỡng bằng quy tắc, tính phạm vi thu hồi, OCR và trợ lý tra cứu. Sinh văn bản bằng LLM là tùy chọn. |
-
-[Bản đồ Headless Core](docs/HEADLESS-CORE.md) · [Đối chiếu yêu cầu đề thi](REQUIREMENTS.md) · [Bốn nguyên lý DX-OS và phạm vi triển khai](docs/DXOS-GOVERNANCE.md) · [API v2 và SDK](docs/EXTERNAL-API-V2.md)
 
 <a id="detailed-setup"></a>
 

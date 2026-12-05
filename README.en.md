@@ -8,23 +8,63 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 
 # DX-TRACE
 
-An open-source headless DX-OS for building digital applications and verifying business decisions. Trace, Quality and Maintenance share identity, data, workflow and evidence services.
+**An open-source headless core for business applications.** DX-TRACE provides identity, APIs, data, workflows and decision evidence through one Headless Core. The warehouse, Quality Portal and maintenance portal demonstrate how different applications share those services.
 
 [![CI](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ngochieu1762005/dx_trace/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-21834d)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/ngochieu1762005/dx_trace)](https://github.com/ngochieu1762005/dx_trace/releases)
 
-[Developer Platform v0.2.0 · External API, SDK and record-scoped evidence](docs/en/external-api-v2.md)
-
-[Product](https://dxtrace.hieuds.com/en/) · [Application](https://app.dxtrace.hieuds.com/) · [Documentation](https://dxtrace.hieuds.com/docs/en/) · [API Reference](https://dxtrace.hieuds.com/docs/en/api-reference/)
+[Product](https://dxtrace.hieuds.com/en/) · [Quick start](#quick-start) · [Core services](#platform-capabilities) · [Architecture](#architecture) · [Applications](#warehouse-overview) · [Documentation](https://dxtrace.hieuds.com/docs/en/)
 
 </div>
 
-**Đặng Nhật Minh** and **Nguyễn Ngọc Hiếu** developed DX-TRACE together. Both study Data Science at the **University of Science and Technology of Hanoi (USTH)**.
+## Quick start
+
+```bash
+git clone https://github.com/ngochieu1762005/dx_trace.git
+cd dx_trace
+git switch --detach v0.3.1
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+npm run demo
+```
+
+Use Node.js 24 and open [the local practice warehouse](http://127.0.0.1:8080/?area=training#overview). The loopback demo uses a synthetic owner. Use the Docker deployment to test Keycloak SSO and the independently deployed Quality Portal.
+
+For real deployment, read [Docker Compose](docs/en/selfhost.md), [host Caddy](docs/en/ubuntu.md) and [operations](docs/en/operations.md). Never rerun setup on an existing deployment or delete production volumes.
+
+## Platform capabilities
+
+| Service | What the Core provides |
+| --- | --- |
+| [Identity and access](docs/en/gateway-sso.md) | Keycloak single sign-on and workspace-scoped permissions. |
+| [API gateway](docs/en/architecture-map.md) | APISIX policy enforcement between the application and Core. |
+| [Data and records](docs/en/data-catalog.md) | Declarative models, generated APIs, a catalog and sensor lineage. |
+| [Workflows and tasks](docs/en/process-runtime.md) | Role-checked transitions, persisted deadlines and a defined BPMN subset. Optional Flowable handles configured workflows. |
+| [AppKit, API v2 and SDK](docs/en/external-api-v2.md) | Install application packages and integrate with client-scoped permissions. |
+| [Decision evidence](docs/en/business-decision-proof.md) | Bind decisions to their actors, policies and inputs. Verify signed archives offline. |
+
+## Architecture
+
+[![Application and device routes through Caddy and APISIX to Core](docs/assets/architecture-current-en.svg)](docs/en/architecture-map.md)
+
+[![Internal Headless Core layers](docs/assets/headless-core.svg)](docs/HEADLESS-CORE.md)
+
+The application forwards Core requests through APISIX on private networks. Core authorises business operations and writes to the workspace's SQLite database and attachment store.
+
+## Deployment components
+
+| Component | Role |
+| --- | --- |
+| Keycloak · OAuth2 Proxy | OIDC identity and application sessions. |
+| Apache APISIX | Private API gateway and route policies. |
+| Node.js · SQLite WAL | Business APIs, authorisation and workspace records. |
+| PostgreSQL | Keycloak identity storage and optional Flowable storage. |
+| Flowable OSS | Configured review, recall and handover processes. |
+| AppKit · TypeScript SDK | Package installation and client access to the integration API. |
 
 ## Warehouse overview
 
-[![DX-TRACE training warehouse showing dispatch activity, lots to ship next and the SUA-005 recall](docs/assets/warehouse-overview.png)](https://dxtrace.hieuds.com/docs/en/demo/)
+[![DX-TRACE training warehouse showing dispatch activity, lots to ship next and the SUA-005 recall](docs/assets/dxtrace-overview.webp)](https://dxtrace.hieuds.com/docs/en/demo/)
 
 **SUA-005 · Practice warehouse.** Of the 50 boxes shipped, 17 have been returned and 33 still need to be recovered.
 
@@ -42,15 +82,26 @@ A store has already received part of a lot when an inspection fails. The warehou
 
 [Operating workflow](docs/en/operating-workflows.md) · [Quality Portal](docs/en/quality-portal.md) · [Audit verification](docs/en/audit.md)
 
-### Trace and recall a lot in v0.3.0
+<a id="trace-and-recall-a-lot-in-v030"></a>
 
-[![SUA-005 traceability record showing delivery destinations and the lot QR label](docs/assets/training-trace-v0.3.0.webp)](docs/en/demo.md#suggested-sequence)
+### Trace and recall a lot
+
+[![SUA-005 traceability record showing delivery destinations and the lot QR label](docs/assets/dxtrace-qr.webp)](docs/en/demo.md#suggested-sequence)
 
 **Lot traceability.** The QR label opens the SUA-005 record, where the operator can review the supplier, shipments and incident.
 
-[![SUA-005 recall reconciliation for Tay Ho, Long Bien and Thanh Xuan](docs/assets/training-recall-v0.3.0.webp)](docs/en/demo.md#explore-the-expanded-training-warehouse)
+[![SUA-005 recall reconciliation for Tay Ho, Long Bien and Thanh Xuan](docs/assets/dxtrace-recall.webp)](docs/en/demo.md#explore-the-expanded-training-warehouse)
 
 **Recall reconciliation.** The training lot has 33 units still at delivery destinations and a separate 12-unit reservation at the warehouse.
+
+### Independent applications
+
+| Quality Portal | Maintenance portal |
+| --- | --- |
+| [![Sample inspection record and intake form](docs/assets/dxtrace-quality.webp)](docs/en/quality-portal.md) | [![Maintenance application with a sample equipment request](docs/assets/dxtrace-maintenance.webp)](docs/demo-guide.md) |
+| A separately deployed frontend that shares the warehouse session and Core permissions. | An AppKit package provides a separate portal route and uses the same Core data and workflows. |
+
+[All screenshots from the practice warehouse on main](README.md#applications).
 
 ### Reproduce the checks
 
@@ -121,42 +172,6 @@ The [VFOSSA OLP 2026 open-source competition specification, sections 1 and 4](ht
 
 [Work through the H-P-D-I case](docs/en/hdpi.md). This is a capability map with limits, not certification of full competition compliance.
 
-
-## Architecture
-
-![Architecture](docs/assets/architecture-current-en.svg)
-
-| Layer | Implementation |
-| --- | --- |
-| Identity | Keycloak + OAuth2 Proxy |
-| Edge | Caddy / HTTPS |
-| Presentation | React application and Quality Portal |
-| Policy | Isolated API Gateway with distinct service credentials |
-| Core | Node.js 24, domain rules, AppKit, process runtime, audit |
-| Storage | SQLite and content-addressed attachments |
-| Deployment | Docker Compose; optional external OIDC API |
-
-## Platform capabilities
-
-- Declarative AppKit v1 model installation and v2 atomic multi-model bundles.
-- Model-generated forms, role-specific record scope, conditional validation and data-quality profiles.
-- Finite-state workflows and a documented parallel/timer orchestration subset.
-- Traceability by lot, QR and barcode; shipment reservation, quarantine and recall reconciliation.
-- Optional device ingestion, scanning and signed webhook notifications.
-- Audit-chain verification, external checkpoints, backup verification and release SBOMs.
-
-## Quick start
-
-```bash
-git clone https://github.com/ngochieu1762005/dx_trace.git
-cd dx_trace
-npx --yes pnpm@11.25.0 install --frozen-lockfile
-npm run demo
-```
-
-Open the loopback address shown in the terminal. This local demo uses synthetic identity; it is not production SSO.
-
-For real deployment, read [Docker Compose](docs/en/selfhost.md), [host Caddy](docs/en/ubuntu.md) and [operations](docs/en/operations.md). Never rerun setup on an existing deployment or delete production volumes.
 
 ## Build applications
 
