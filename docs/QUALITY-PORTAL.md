@@ -73,17 +73,19 @@ automatically update a running VPS.**
 
 ## Demonstration (two genuine users)
 
-1. Log in as the warehouse owner, visit `/apps/quality/`, and click
-   **Kiểm tra kế hoạch và cài ứng dụng**. The client calls
+1. Log in as the warehouse owner. In the warehouse overview, choose
+   **Ứng dụng dùng chung → Quality Portal · Mở cổng kiểm định**, or visit
+   `/apps/quality/` directly. The link appears when the portal is available.
+   In the portal, choose **Kiểm tra kế hoạch và cài ứng dụng**. The client calls
    `POST /api/apps/plan` before `POST /api/apps/install`, using its own
    idempotency key. Installation is rejected for non-owner roles.
 2. Log in as staff with `warehouse` role. Create the record
    `LOT-QA-001`, then transition **Bản nháp → Chờ thẩm định**.
 3. Verify the creator cannot approve their own record. Log in with
    a **different** manager account and approve it.
-4. Open **Nghiệp vụ mở rộng** in the warehouse UI. The installed app appears
-   via the AppKit manifest and links back to `/apps/quality/`. Both UIs
-   access the **same persisted record**, shared roles, audit ledger and model.
+4. Return to **Nghiệp vụ mở rộng** in the warehouse UI and open the inspection
+   model. Both UIs access the **same persisted record**, shared roles, audit
+   ledger and model.
 5. Stop only the frontend: `docker compose stop quality-portal`.
    The portal returns a 503, but the warehouse and Core API remain operational.
    Restore with `docker compose start quality-portal`.

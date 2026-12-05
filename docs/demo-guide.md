@@ -15,7 +15,7 @@ dxtrace app install ./maintenance
 dxtrace app list
 ```
 
-Mở `/maintenance` (thêm `?area=training` khi demo trong kho thực hành), tạo phiếu, chuyển sang submitted. Đăng nhập bằng tài khoản quản lý khác trong cùng workspace để duyệt. Tăng `metadata.version` trong `maintenance/app.yaml` lên `1.1.0` rồi chạy:
+Trong đúng kho đã cài gói, vào **Tổng quan → Ứng dụng dùng chung → Cổng bảo trì · Mở ứng dụng**. Có thể mở trực tiếp `/maintenance` và thêm `?area=training` nếu dùng Kho thực hành. Tạo phiếu rồi gửi duyệt. Đăng nhập bằng tài khoản quản lý khác trong cùng workspace để duyệt. Tăng `metadata.version` trong `maintenance/app.yaml` lên `1.1.0` rồi chạy:
 
 ```sh
 dxtrace app upgrade maintenance
