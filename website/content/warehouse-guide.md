@@ -51,3 +51,5 @@ Trong Kho thực hành, tạo hai lô cùng sản phẩm với mã lô và hạn
 ## Thêm tài liệu từ PDF hoặc DOCX
 
 Mở **Tài liệu → Thêm tài liệu → Nhập PDF hoặc DOCX**. Chọn tệp tối đa 10 MB và xem lại chữ trong ô nội dung trước khi lưu. PDF cần có lớp chữ có thể bôi chọn và giới hạn 100 trang. Nếu có sẵn nội dung trong ô, chữ trích xuất được thêm xuống dưới. Mỗi tài liệu lưu tối đa 20.000 ký tự. Trình duyệt trích chữ trên máy người dùng và chỉ gửi tiêu đề cùng nội dung đã duyệt khi lưu.
+
+Chủ không gian hoặc quản lý có thể mở một tài liệu trong kho hiện tại rồi chọn **Chỉnh sửa** hoặc **Xóa tài liệu**. Xác nhận để xóa. Nếu tài liệu vừa được người khác cập nhật, mở lại tài liệu để xem phiên bản mới trước khi thao tác.

@@ -298,7 +298,7 @@ async function route(req:Request){try{
   return json({ok:true});
  }
  if(kind==='members'&&!key){if(c.role!=='owner')throw new DomainError('Chỉ chủ không gian được cấp quyền',403);const body=z.object({email:z.string().email(),role:z.enum(['manager','warehouse','viewer'])}).parse(b);if(await q('SELECT id FROM members WHERE lower(email)=?',body.email.toLowerCase()).first())throw new DomainError('Tài khoản đã thuộc một không gian khác',409);await q('INSERT INTO invitations(email,workspace,role) VALUES(?,?,?)',body.email.toLowerCase(),c.organization,body.role).run();return json({ok:true})}
- const commands:any={workflow:key?'workflow.transition':'workflow.create',partners:'partner.create',lots:'lot.create',shipments:key?'shipment.'+action:'shipment.create',incidents:key?'incident.'+action:'incident.create',documents:'document.create',workspace:'workspace.rename'};
+ const commands:any={workflow:key?'workflow.transition':'workflow.create',partners:'partner.create',lots:'lot.create',shipments:key?'shipment.'+action:'shipment.create',incidents:key?'incident.'+action:'incident.create',documents:!key?'document.create':['update','delete'].includes(action)?'document.'+action:null,workspace:'workspace.rename'};
  if(!commands[kind])throw new DomainError('Không tìm thấy API',404);return json(await change(c,commands[kind],key?{...b,id:key}:b,requestId));
  }catch(e:any){if(e instanceof DomainError||e instanceof PlatformError)return json({error:e.message},e.status);if(e instanceof z.ZodError)return json({error:e.issues.map(i=>i.message).join('; ')},422);console.error('API failure',e.name,String(e.message).slice(0,180));return json({error:'Không thể xử lý yêu cầu. Vui lòng thử lại.'},500)}}
 export const GET=route;export const POST=route;

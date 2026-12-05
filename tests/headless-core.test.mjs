@@ -135,6 +135,24 @@ test('headless core preserves identity, isolation and integrated approvals',asyn
   const afterLogin=await (await api('state')).json();
   assert.ok(afterLogin.members.some(m=>m.email==='checker@example.test'&&m.role==='warehouse'));
   assert.deepEqual(afterLogin.pendingInvitations,waiting.pendingInvitations.slice(1));
+  const document=await (await api('documents',{title:'SOP cũ',content:'Mẫu thử chỉnh sửa'})).json();
+  const editPath='documents/'+document.id+'/update';
+  const deletePath='documents/'+document.id+'/delete';
+  const edit={title:'SOP mới',content:'Nội dung đã chỉnh sửa',version:1};
+  assert.equal((await api(editPath,edit,'checker')).status,403);
+  assert.equal((await api(deletePath,{version:1},'checker')).status,403);
+  assert.equal((await api(editPath,edit,'another')).status,404);
+  assert.equal((await api(editPath,edit,'supervisor')).status,200);
+  const updatedDoc=(await (await api('state')).json()).documents.find(item=>item.id===document.id);
+  assert.equal(updatedDoc.title,edit.title);
+  assert.equal(updatedDoc.content,edit.content);
+  assert.equal(updatedDoc.version,2);
+  assert.equal((await api(deletePath,{version:1})).status,409);
+  assert.equal((await api(deletePath,{version:2},'supervisor')).status,200);
+  const afterDelete=await (await api('state')).json();
+  assert.ok(!afterDelete.documents.some(item=>item.id===document.id));
+  assert.ok(afterDelete.events.some(item=>item.entity===document.id&&item.action==='document.delete'));
+
   const platform=await (await api('platform')).json();
   assert.deepEqual(platform.applications.map(x=>x.id),['trace','requests']);
   const draftRes=await api('workflow',{title:'Review stock policy',content:'Shared DX-OS workflow'});

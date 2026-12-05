@@ -4,7 +4,8 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initial} from '../lib/domain.mjs';
+import {initial, apply} from '../lib/domain.mjs';
+import {addTrainingDocuments} from '../lib/training-documents.mjs';
 import {seedDemo, expandTraining, TRAINING_EDITION} from '../lib/demo.mjs';
 import {recallImpact} from '../lib/impact.mjs';
 import {resolveScan} from '../lib/scan.mjs';
@@ -79,4 +80,14 @@ test('training SOPs refresh unmodified samples once and preserve local documents
   assert.match(state.documents.find(doc=>doc.id==='NET-SOP-3').content,/còn 33/);
   const after = structuredClone(state);
   assert.deepEqual(expandTraining(state,'2026-07-01T00:00:00Z'),after);
+});
+
+test('a deleted training SOP is not restored by a later data refresh', () => {
+  const state = seedDemo(initial(), now);
+  const id = 'DEMO-SOP-1';
+  const {state:edited} = apply(state, 'document.delete', {id,version:1},
+    {role:'manager',actor:'reviewer@example.test',now,entity:'EV-DELETE'});
+  addTrainingDocuments(edited, '2026-06-01T00:00:00Z');
+  assert.equal(edited.documents.length,17);
+  assert.ok(!edited.documents.some(doc=>doc.id===id));
 });
