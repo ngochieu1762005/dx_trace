@@ -14,7 +14,7 @@ const now = '2026-05-02T01:00:00.000Z';
 test('training network reconciles lot, shipment, incident and sensor histories', () => {
   const state = seedDemo(initial(), now);
   assert.deepEqual([state.lots.length, state.shipments.length, state.partners.length,
-    state.devices.length, state.readings.length, state.incidents.length, state.documents.length], [64,184,22,17,344,4,18]);
+    state.devices.length, state.readings.length, state.incidents.length, state.documents.length], [71,214,22,17,344,4,18]);
   for (const table of ['lots','partners','shipments','readings','incidents','events','devices','documents']) {
     const ids = state[table].map(row => row.id);
     assert.equal(new Set(ids).size, ids.length, table);
@@ -59,6 +59,41 @@ test('upgrading an edited training workspace is repeatable and skips codes in us
   const live = initial();
   expandTraining(live, now);
   assert.deepEqual(live, initial());
+});
+
+test('edition 5 adds recent shipments to an existing training warehouse once', () => {
+  const state = seedDemo(initial(), '2026-04-01T12:00:00.000Z');
+  const isFixture = row => row.id.startsWith('DEMO-DISPATCH-');
+  state.lots = state.lots.filter(row => !isFixture(row));
+  state.shipments = state.shipments.filter(row => !isFixture(row));
+  state.trainingEdition = 4;
+  const originalLots = structuredClone(state.lots);
+  const originalShipments = structuredClone(state.shipments);
+  expandTraining(state, now);
+
+  const recent = state.shipments.filter(isFixture);
+  const lots = state.lots.filter(isFixture);
+  assert.equal(recent.length, 30);
+  assert.equal(lots.length, 7);
+  assert.deepEqual(state.lots.filter(row => !isFixture(row)), originalLots);
+  assert.deepEqual(state.shipments.filter(row => !isFixture(row)), originalShipments);
+  const counts = new Map();
+  for (const row of recent) {
+    const date = row.created.slice(0, 10);
+    counts.set(date, (counts.get(date) || 0) + 1);
+    assert.ok(state.partners.some(partner => partner.id === row.destination && partner.kind === 'destination'));
+    const lot = lots.find(candidate => candidate.id === row.lot);
+    assert.ok(lot.created <= row.created && row.created <= row.updated && row.updated <= now);
+    assert.ok(date < lot.expiry);
+  }
+  assert.deepEqual([...counts.entries()].sort().map(([,count]) => count), [3,5,4,6,4,5,3]);
+  assert.equal(recent.filter(row => row.status === 'reserved').length, 2);
+  for (const lot of lots) {
+    const allocated = recent.filter(row => row.lot === lot.id).reduce((sum,row) => sum + row.quantity, 0);
+    assert.ok(allocated < lot.quantity);
+  }
+  const after = structuredClone(state);
+  assert.deepEqual(expandTraining(state, '2026-06-01T00:00:00Z'), after);
 });
 
 test('training SOPs refresh unmodified samples once and preserve local documents', () => {

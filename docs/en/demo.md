@@ -22,6 +22,8 @@ Use the [v0.3.2 release](https://github.com/ngochieu1762005/dx_trace/releases/ta
 
 A fresh training warehouse on v0.3.2 has 64 lots, 184 shipments, 22 partners, 17 probes and 344 readings. The v0.3.2 release uses dataset edition 4 with 18 SOPs. Dates are relative to the initial seed, and upgrades retain recorded operator changes.
 
+On `main`, dataset edition 5 adds seven lots and 30 sample shipments across the seven UTC dates ending on creation or upgrade. The overview chart and Shipments page display the same records. A freshly seeded warehouse has 71 lots and 214 shipments.
+
 | Open a case | Follow the records |
 | --- | --- |
 | **DAU-101 · Strawberries** | Find the last three readings above 6 °C, then inspect the quarantine and destinations. |
