@@ -11,9 +11,21 @@ DX-TRACE project authors: Đặng Nhật Minh, Nguyễn Ngọc Hiếu
 [![Release](https://img.shields.io/github/v/release/ngochieu1762005/dx_trace?label=release&color=1769e0)](https://github.com/ngochieu1762005/dx_trace/releases)
 [![License MIT](https://img.shields.io/badge/license-MIT-21834d)](LICENSE)
 
-[English](README.en.md) · [Trang giới thiệu](https://dxtrace.hieuds.com/) · [Cài đặt nhanh](#quick-setup) · [Dịch vụ lõi](#features) · [Kiến trúc](#architecture) · [Ảnh tính năng](#applications) · [Tài liệu](https://dxtrace.hieuds.com/docs/) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/)
+[English](README.en.md) · [Trang giới thiệu](https://dxtrace.hieuds.com/) · [Dùng thử](#live-demo) · [Cài đặt nhanh](#quick-setup) · [Dịch vụ lõi](#features) · [Kiến trúc](#architecture) · [Ảnh tính năng](#applications) · [Tài liệu](https://dxtrace.hieuds.com/docs/) · [Hồ sơ OLP](https://dxtrace.hieuds.com/olp/)
 
 <a id="introduction"></a>
+
+<a id="live-demo"></a>
+
+## Tài khoản dùng thử
+
+[Mở DX-TRACE](https://app.dxtrace.hieuds.com/), đăng nhập bằng một tài khoản dưới đây rồi chọn **Kho thực hành** để trải nghiệm với dữ liệu mẫu.
+
+| Vai trò | Email đăng nhập | Mật khẩu dùng thử |
+| --- | --- | --- |
+| Quản lý | `manager@dxtrace.com` | `DxManager!2026#B8` |
+| Nhân viên kho | `staff@dxtrace.com` | `DxStaff!2026#C9` |
+| Chỉ xem | `viewer@dxtrace.com` | `DxViewer!2026#D6` |
 
 <a id="quick-setup"></a>
 <a id="requirements"></a>
