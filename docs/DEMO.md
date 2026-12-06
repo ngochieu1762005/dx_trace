@@ -33,6 +33,8 @@ Mẫu AppKit nằm tại [bảo trì](../examples/maintenance/app.json) và [mua
 
 Khi khởi tạo, v0.3.2 có 64 lô, 184 phiếu giao nhận, 22 đối tác, 17 đầu dò và 344 số đo. Bản v0.3.2 dùng bộ dữ liệu phiên bản 4 với 18 SOP. Ngày nhập, hạn dùng và bàn giao được tính từ ngày tạo bộ mẫu. Khi nâng cấp kho đã dùng, hệ thống giữ thao tác của người dùng.
 
+Trên `main`, bộ dữ liệu phiên bản 5 bổ sung 7 lô và 30 phiếu xuất mẫu rải trong 7 ngày UTC tính đến lần đầu khởi tạo hoặc nâng cấp. Mở **Tổng quan → Nhịp giao nhận** và **Giao nhận** để xem cùng bộ phiếu. Khi mới khởi tạo, tổng số là 71 lô và 214 phiếu giao nhận.
+
 | Mở hồ sơ | Thao tác diễn tập |
 | --- | --- |
 | **DAU-101 · Dâu tây Đà Lạt** | Trong Thiết bị, xem ba lần đo cuối vượt 6 °C. Mở hồ sơ lô để đối chiếu trạng thái cách ly và điểm nhận. |
